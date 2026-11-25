@@ -65,8 +65,7 @@ checked against an allowlist with `cargo deny`.
 Please **do not use public issues, pull requests or discussions** for security problems. Report
 them confidentially by e-mail to the address given in the [legal notice](legal-notice.html) – with
 a description, the affected version or commit and, if possible, a proof of concept. A confidential
-reporting channel on GitHub and a security policy in the repository will follow with the first
-release.
+reporting channel on GitHub and a security policy in the repository will follow.
 
 The usual rules of coordinated disclosure apply: receipt is acknowledged, the issue is assessed
 jointly, fixed and then published with credit to the reporter, if desired.

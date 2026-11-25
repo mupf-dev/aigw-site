@@ -39,7 +39,8 @@ Zustand (Circuit Breaker, Health Checks); die Übersichtsseite zeigt zusätzlich
 - **Modellgruppen** mit öffentlichem Namen und Aliasen (z. B. `gpt-4o`, `openai/gpt-4o`) und
   beliebig vielen **Deployments** dahinter: Anbieter, Endpunkt, Anbieter-Modell, Zugangsdaten,
   Gewicht, Priorität, eigene Kapazität in RPM und TPM.
-- **Strategien:** gewichtet, geringste Latenz, geringste Last, geringste Kosten.
+- **Strategien:** gewichtet, geringste Latenz, geringste Last, geringste Kosten und
+  `budget-balanced` (gleichmäßige Verteilung nach Budgetverbrauch, siehe unten).
 - **Prioritätsgruppen:** etwa reservierte Kapazität (PTU) vor nutzungsbasierter Abrechnung.
 - **Retries** nur vor dem ersten Byte an den Client, mit exponentiellem Backoff und Beachtung von
   `Retry-After`; **Fallback-Ketten** über Modellgruppen hinweg, wahlweise nur für bestimmte
@@ -60,6 +61,17 @@ Zustand (Circuit Breaker, Health Checks); die Übersichtsseite zeigt zusätzlich
   je Anfrage und je 1000 Tokens, Aufschlüsselung nach Eingabe, Cache und Ausgabe, Ersparnis durch
   Caching, Plugin-Kosten, Budget-Prognose bis zum Periodenende und Chargeback-Export als CSV oder
   JSON (mit Kostenstelle) – auch über die Admin-API.
+- **Budget je Deployment und Account-Rotation:** Jedes Deployment kann ein eigenes Budget
+  tragen (Betrag, Zeitraum oder Gesamtguthaben, Warn- und Umschaltgrenze in Prozent, strikt mit
+  Reservierung der geschätzten Kosten oder weich). So lassen sich mehrere Anbieter-Accounts, etwa
+  mit Prepaid-Guthaben, hinter einer Modellgruppe bündeln: Ist ein Account erschöpft, überspringt
+  das Routing ihn ohne Fehler für den Client – **nacheinander** über Prioritäten oder
+  **gleichmäßig verteilt** mit der Strategie `budget-balanced`. Meldet der Anbieter selbst ein
+  leeres Guthaben oder ein erreichtes Ausgabenlimit, wechselt ai-gw ebenfalls sofort zum nächsten
+  Account. Erst wenn alle erschöpft sind, antwortet ai-gw mit `429 deployment_budget_exhausted`.
+  Nachladen heißt: Betrag erhöhen, wirksam per Hot Reload. Verbrauch und Prognose stehen in der
+  Admin-UI und der Admin-API, dazu Webhook-Ereignisse (`budget.warning`, `budget.exhausted`)
+  und Metriken je Deployment.
 - **Team-Grenzen:** Team-Admins verwalten Keys und Budgets im Rahmen ihres Teams.
 
 ## Guardrails und Plugins {#guardrails}
@@ -70,7 +82,11 @@ Organisation, Team, Key und Modellgruppe gebunden – mit Vererbung, Reihenfolge
 `prompt-filter`, `prompt-leak`, `content-safety`, `link-guard`, `language`, `schema-guard`
 (prüft strukturierte Ausgaben gegen ihr JSON-Schema), `header`, `request-transform`, `webhook`
 und `cache`. Eigene Logik lässt sich als signiertes
-[WASM-Plugin](doku/wasm-plugins.html) in einer Sandbox ausführen.
+[WASM-Plugin](doku/wasm-plugins.html) in einer Sandbox ausführen – signiert mit eigenem
+Ed25519-Schlüssel oder schlüssellos über **Sigstore** (geprüft offline gegen eine erlaubte
+Identität, etwa den Release-Workflow eines Repositorys). Auf Wunsch gilt eine
+**Vier-Augen-Freigabe**: Ein hochgeladenes Modul wird erst wirksam, wenn ein zweiter globaler
+Admin es freigibt.
 
 Drei **Guardrail-Profile** (Basis, Streng, Offen) dienen als Startpunkt und zeigen vor dem
 Anwenden einen Diff. Details: [Guardrails & Sicherheit](sicherheit.html).
@@ -127,8 +143,14 @@ Token wirkt genau wie der Key, dem die Identität zugeordnet ist. Mehr:
   LISTEN/NOTIFY), verschlüsselter Snapshot-Cache für den Start ohne Datenbank.
 - **Container-Image** distroless, ohne Root, mit schreibgeschütztem Dateisystem und Healthcheck,
   für amd64 und arm64; Docker-Compose-Beispiele mit Postgres, Redis und OpenTelemetry-Collector,
-  Kubernetes-Grundgerüst, Betriebshandbuch und geprüfte Beispielkonfigurationen.
+  Kubernetes-Grundgerüst, Helm-Chart, Betriebshandbuch und geprüfte Beispielkonfigurationen.
+- **Releases** mit Binaries für linux amd64 und arm64, Multi-Arch-Image, `SHA256SUMS`, SBOM
+  und über Sigstore signierten Attestierungen (prüfbar mit `gh attestation verify`), siehe
+  [Schnellstart](schnellstart.html#release).
+- **Tokenizer:** Die tiktoken-Rangtabellen von OpenAI sind nicht eingebettet; `aigw tokenizer
+  fetch` lädt sie und prüft ihre SHA-256-Summen (auch als Init-Container im Helm-Chart), ohne
+  sie schätzt eine Heuristik.
 - **Werkzeuge:** `aigw keygen`, `aigw config check`, `aigw config rekey` (Rotation des
-  Master-Keys), `aigw audit verify`, `aigw healthcheck`.
+  Master-Keys), `aigw audit verify`, `aigw healthcheck`, `aigw tokenizer fetch|verify`.
 
 Einstieg: [Schnellstart](schnellstart.html) · Hintergründe: [Architektur](architektur.html).

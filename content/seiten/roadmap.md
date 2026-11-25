@@ -1,23 +1,28 @@
 title: Status & Roadmap
-summary: Wo ai-gw im November 2026 steht – was umgesetzt ist, was bis zum ersten Release fehlt und welche Themen danach anstehen.
+summary: Wo ai-gw im November 2026 steht – Release v0.1.0, was umgesetzt ist und welche Themen als Nächstes anstehen.
 toc: ja
 ---
 ## Stand im November 2026 {#stand}
 
-ai-gw ist seit November 2026 öffentlich. Der geplante Funktionsumfang der ersten Version 0.1
-ist **umgesetzt und getestet**: Datenebene mit OpenAI- und Anthropic-Eingang, alle genannten
+ai-gw ist seit November 2026 öffentlich; am 2026-11-25 ist mit **v0.1.0** das erste Release
+erschienen. Der geplante Funktionsumfang der ersten Version ist **umgesetzt und getestet**: Datenebene mit OpenAI- und Anthropic-Eingang, alle genannten
 Anbieter, Routing und Resilienz, Mandanten, Limits und Budgets, Plugin-Kette mit Guardrails,
 Antwort-Cache, MCP-Gateway, Admin-API und Admin-UI, GitOps, Beobachtung, SQLite und Postgres,
 Container-Image. Seitdem sind unter anderem WASM-Plugins mit Signaturen, Tool-Inventar und
 Tool-Richtlinien, weitere Guardrails (`prompt-leak`, `link-guard`, `language`, `schema-guard`,
 unsichtbare Zeichen), Guardrail-Profile, Microsoft Entra ID an vielen Stellen,
 Workload-/Agent-Identitäten (Microsoft Entra Agent ID), die Kostenanalyse mit Budget-Prognose und
-Chargeback-Export sowie das Container-Image für arm64 hinzugekommen. Das vollständige
+Chargeback-Export, Budgets je Deployment mit Account-Rotation, Sigstore-Signaturen und
+Vier-Augen-Freigabe für WASM-Module, das Container-Image für arm64, das Helm-Chart und die
+Release-Lieferung mit Attestierungen hinzugekommen. Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
-> **Noch kein Release.** Es gibt noch keine veröffentlichte Version und keine fertigen
-> Container-Images; gebaut wird aus dem Quellcode. Bis 1.0 können sich Konfiguration,
-> Manifest-Format (`aigw/v1alpha1`) und Admin-API zwischen Minor-Versionen inkompatibel ändern.
+> **Release v0.1.0 veröffentlicht (2026-11-25).** Die erste Version gibt es als Binaries für
+> linux amd64 und arm64, als Multi-Arch-Container-Image und mit Helm-Chart, alle Artefakte mit
+> Prüfsummen, SBOM und Sigstore-Attestierungen:
+> [Release v0.1.0 auf GitHub](https://github.com/mupf-dev/ai-gw/releases/tag/v0.1.0) ·
+> [Installation](schnellstart.html#release). Bis 1.0 können sich Konfiguration, Manifest-Format
+> (`aigw/v1alpha1`) und Admin-API zwischen Minor-Versionen inkompatibel ändern.
 
 ## Umgesetzt {#umgesetzt}
 
@@ -25,22 +30,32 @@ Chargeback-Export sowie das Container-Image für arm64 hinzugekommen. Das vollst
 |---|---|
 | Endpunkte | Chat Completions, Messages, Responses, Embeddings, Bilder, Audio, Models; Streaming mit Backpressure |
 | Anbieter | OpenAI, Azure OpenAI, Claude in Azure AI Foundry, Anthropic, AWS Bedrock, Gemini, Vertex AI, Mistral, Ollama, vLLM, OpenAI-kompatibel |
-| Routing | Modellgruppen, vier Strategien, Prioritäten, Retries, Fallbacks, Circuit Breaker, Health Checks |
+| Routing | Modellgruppen, fünf Strategien (darunter `budget-balanced`), Prioritäten, Retries, Fallbacks, Circuit Breaker, Health Checks |
 | Zugriff | Organisationen, Teams, Nutzer, virtuelle Keys, Workload-/Agent-Identitäten (JWT, Entra Agent ID) |
-| Limits und Kosten | Anfrage-, Token- und Parallelitäts-Limits, Budgets, Preise mit Vorschlägen, drei Zähler-Backends, Kostenanalyse mit Prognose und Chargeback-Export |
+| Limits und Kosten | Anfrage-, Token- und Parallelitäts-Limits, Budgets, Budgets je Deployment mit Account-Rotation, Preise mit Vorschlägen, drei Zähler-Backends, Kostenanalyse mit Prognose und Chargeback-Export |
 | Guardrails | `pii`, `prompt-filter`, `prompt-leak`, `link-guard`, `language`, `schema-guard`, `content-safety`, Profile |
-| Erweiterung | Plugin-Kette, Webhooks, WASM-Plugins in der Sandbox mit Ed25519-Signaturen |
+| Erweiterung | Plugin-Kette, Webhooks, WASM-Plugins in der Sandbox mit Ed25519- oder Sigstore-Signaturen und Vier-Augen-Freigabe |
 | Tools und MCP | MCP-Gateway mit Freigaben, Tool-Inventar, Tool-Richtlinien |
 | Cache | exakt (RAM, Redis) und semantisch (HNSW, pgvector, Redis Search) |
-| Betrieb | Admin-UI, Admin-API (OpenAPI), OIDC und Rollen, GitOps, Audit-Log mit Hash-Kette, Prometheus, OpenTelemetry, Compose, Kubernetes |
+| Betrieb | Admin-UI, Admin-API (OpenAPI), OIDC und Rollen, GitOps, Audit-Log mit Hash-Kette, Prometheus, OpenTelemetry, Compose, Kubernetes, Helm-Chart |
 | Leistung | Lastmessungen und Vergleich mit LiteLLM unter gleichen Bedingungen ([Messwerte](doku/leistung.html)) |
 
-## Bis zum ersten Release {#release}
+## Release v0.1.0 {#release}
 
-- Release 0.1.0 mit fertigen Container-Images für amd64 und arm64.
-- Rechtliche Bestätigung der Lizenz der eingebetteten Tokenizer-Tabellen (MIT); sie lassen sich
-  bereits abschalten.
-- Sicherheitsrichtlinie und vertraulicher Meldeweg im Repository.
+Die Phase „Release“ ist abgeschlossen:
+
+- **Lieferung:** Binaries `ai-gw-0.1.0-linux-amd64.tar.gz` und `…-linux-arm64.tar.gz` (glibc ≥
+  2.34), Multi-Arch-Container-Image mit den Tags `0.1.0`, `0.1` und `latest`, Helm-Chart
+  `deploy/helm/ai-gw`.
+- **Prüfbarkeit:** `SHA256SUMS`, SBOM (CycloneDX), SLSA-Build-Provenance und SBOM-Attestierung
+  über Sigstore, prüfbar mit `gh attestation verify`; gebaut ausschließlich vom
+  Release-Workflow des Repositorys, Archive reproduzierbar.
+- **Tokenizer-Tabellen:** Statt die tiktoken-Tabellen von OpenAI einzubetten, lädt
+  `aigw tokenizer fetch` sie bei Bedarf und prüft ihre SHA-256-Summen.
+- **Lizenz:** Code unter FSL-1.1-ALv2, Plugin-Schnittstelle (WIT) und Beispiel-Plugins unter
+  Apache-2.0, Dokumentation unter CC BY 4.0.
+
+Download und Notizen: [Release v0.1.0 auf GitHub](https://github.com/mupf-dev/ai-gw/releases/tag/v0.1.0).
 
 ## Danach {#danach}
 
@@ -51,8 +66,11 @@ Themen, die in den Konzepten als offen oder „später“ markiert sind – ohne
 - **MCP-Gateway:** Sessions über mehrere Instanzen, Wiederaufnahme von SSE-Strömen, OAuth zum
   Upstream, Freigaben auf Ressourcen- und Prompt-Ebene, Plugin-Kette auf Tool-Argumente und
   -Ergebnisse.
-- **WASM-Plugins:** keyless-Signaturen mit Transparenz-Log zusätzlich zu eigenen Schlüsseln,
-  Freigabe im Vier-Augen-Prinzip, weitere Host-Funktionen, asynchrone Ausführung.
+- **WASM-Plugins:** Sigstore-Prüfung auch für Rekor v2 und RFC-3161-Zeitstempel (TSA), weitere
+  Host-Funktionen, asynchrone Ausführung.
+- **Budgets:** ein gemeinsames Budget je Anbieter-Account über mehrere Deployments hinweg (heute
+  hängt das Budget am einzelnen Deployment).
+- **Sicherheitsrichtlinie** und vertraulicher Meldeweg direkt im Repository.
 - **Leistung:** schnellerer Stream-Pfad (weniger kleine Allokationen je Chunk), gebündelte
   Zähler-Aufrufe für Redis, Request-Log-Writer auf eigenem Kern.
 - **Logs:** optionales Backend für sehr große Log-Mengen.

@@ -1,5 +1,5 @@
 title: WASM plugins
-summary: Custom plugin logic as a WebAssembly component – in a sandbox inside the gateway process, with limits for CPU, time and memory, hot reload and optional mandatory Ed25519 signatures.
+summary: Custom plugin logic as a WebAssembly component – in a sandbox inside the gateway process, with limits for CPU, time and memory, hot reload, optional mandatory signatures (Ed25519 or Sigstore) and four-eyes approval.
 group: konzept
 order: 30
 quelle: Concept 17 “WASM plugins” and measurements
@@ -68,6 +68,18 @@ gateway's async workers, so that a slow module does not hold up other requests.
   stays outside the gateway, for example in the build system; `aigw wasm keygen` and `aigw wasm sign`
   help with this. This also protects against write access to the database or a compromised
   admin account.
+- **Sigstore (keyless):** instead of managing a key, the build signs with a short-lived
+  certificate bound to an OIDC identity – typically a repository's release workflow – for example
+  with `cosign sign-blob --bundle`. ai-gw then trusts an **identity** (issuer and subject as
+  regular expressions, matched in full) and verifies the bundle **offline** against a supplied
+  trust root: certificate chain, certificate transparency proof, signed timestamp and inclusion
+  proof of the transparency log. There are no network calls at runtime. Verification happens at
+  the same points as with Ed25519; `aigw wasm verify-sigstore` checks a bundle in advance.
+- **Four-eyes approval:** optionally (default in the profile `wasm.profile: strict`, which also
+  requires a signature) an uploaded module only takes effect once **another** global admin
+  approves it; until then it waits in the UI under “awaiting approval”. Admin API keys count as
+  their creator. Submission, approval and rejection are recorded in the audit log, and each
+  module shows its origin (uploaded and approved by).
 - Modules from the startup configuration enable a “YAML only” mode; a mismatching hash or
   a missing signature prevents startup.
 
@@ -120,5 +132,5 @@ The repository contains the example plugin `keyword-guard` (block or mask keywor
 set response headers) and test plugins. Prometheus metrics count calls by
 result, errors by type, duration, fuel consumed, compilations and rejected signatures.
 
-Conceivable later: keyless signatures with a transparency log, approval under the four-eyes principle, further
+Conceivable later: Sigstore verification for Rekor v2 and RFC 3161 timestamps as well, further
 host functions and asynchronous execution.

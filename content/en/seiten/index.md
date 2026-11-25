@@ -7,7 +7,7 @@ de: index
 <section class="hero" aria-labelledby="hero-titel">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Source available · Rust · FSL-1.1 · Pre-release</p>
+      <p class="eyebrow">Source available · Rust · FSL-1.1 · Release v0.1.0</p>
       <h1 id="hero-titel">One endpoint.<br><span class="hl">Every model.</span></h1>
       <p class="lead"><strong>ai-gw</strong> is a self-hosted AI gateway: applications and agents speak an OpenAI- or Anthropic-compatible API, and ai-gw routes the requests to OpenAI, Azure OpenAI, Anthropic, AWS Bedrock, Gemini, Mistral, Ollama, vLLM and more – with keys per team, limits, budgets, guardrails and a complete request log. Gateway, admin API and admin UI ship as one binary.</p>
       <div class="buttons">
@@ -159,16 +159,17 @@ de: index
     <div>
       <p class="eyebrow">Try it</p>
       <h2 id="start-cta">Your first request in five minutes.</h2>
-      <p>Build the image, generate a master key, start the container – the admin UI walks you through organization, credentials, model group and API key. Or apply everything as YAML.</p>
+      <p>Get the binary or container image from the release (or build it yourself), generate a master key, start – the admin UI walks you through organization, credentials, model group and API key. Or apply everything as YAML.</p>
       <div class="buttons">
         <a class="btn primary" href="quickstart.html">Quickstart</a>
+        <a class="btn" href="https://github.com/mupf-dev/ai-gw/releases/tag/v0.1.0" rel="noopener">Release v0.1.0</a>
         <a class="btn" href="https://github.com/mupf-dev/ai-gw" rel="noopener">Repository on GitHub</a>
         <a class="btn" href="contribute.html">Contribute</a>
       </div>
     </div>
     <div class="status">
       <p><span class="tag">Status · November 2026</span></p>
-      <p>The feature set of the first version (0.1) is implemented and tested; the first release with ready-made container images is still to come. Until 1.0, configuration and admin API may change incompatibly.</p>
+      <p>The first release <strong>v0.1.0</strong> was published on 2026-11-25: binaries for linux amd64 and arm64, a multi-arch container image and a Helm chart, with checksums, SBOM and Sigstore attestations. Until 1.0, configuration and admin API may change incompatibly.</p>
       <p><a href="roadmap.html">Status &amp; roadmap</a></p>
     </div>
   </div>

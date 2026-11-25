@@ -40,7 +40,8 @@ breakers, health checks) per provider and endpoint; the overview page also shows
 - **Model groups** with a public name and aliases (e.g. `gpt-4o`, `openai/gpt-4o`) and any number
   of **deployments** behind them: provider, endpoint, provider model, credentials, weight,
   priority, own capacity in RPM and TPM.
-- **Strategies:** weighted, least latency, least busy, lowest cost.
+- **Strategies:** weighted, least latency, least busy, lowest cost and `budget-balanced`
+  (even distribution by budget consumption, see below).
 - **Priority groups:** for example reserved capacity (PTU) before pay-as-you-go.
 - **Retries** only before the first byte reaches the client, with exponential backoff and respect
   for `Retry-After`; **fallback chains** across model groups, optionally only for certain error
@@ -61,6 +62,17 @@ breakers, health checks) per provider and endpoint; the overview page also shows
   cost per request and per 1,000 tokens, a breakdown into input, cache and output, savings from
   caching, plugin costs, a budget forecast to the end of the period and a chargeback export as CSV
   or JSON (with cost center) – also via the admin API.
+- **Budget per deployment and account rotation:** every deployment can carry its own budget
+  (amount, period or total balance, warning and switch thresholds in percent, strict with
+  reservation of the estimated costs or soft). This lets you bundle several provider accounts,
+  for example with prepaid credit, behind one model group: once an account is exhausted, routing
+  skips it without an error for the client – **one after another** via priorities or **evenly
+  distributed** with the `budget-balanced` strategy. If the provider itself reports an empty
+  balance or a reached spend limit, ai-gw also switches to the next account immediately. Only when
+  all are exhausted does ai-gw answer with `429 deployment_budget_exhausted`. Topping up means
+  raising the amount, effective via hot reload. Consumption and forecast are shown in the admin UI
+  and the admin API, plus webhook events (`budget.warning`, `budget.exhausted`) and metrics per
+  deployment.
 - **Team boundaries:** team admins manage keys and budgets within their team's limits.
 
 ## Guardrails and plugins {#guardrails}
@@ -70,7 +82,9 @@ organization, team, key and model-group level – with inheritance, ordering, lo
 overrides and a defined failure behavior. Built-ins include `pii`, `prompt-filter`,
 `prompt-leak`, `content-safety`, `link-guard`, `language`, `schema-guard` (validates structured
 output against its JSON schema), `header`, `request-transform`, `webhook` and `cache`. Custom logic can run as a signed [WASM plugin](docs/wasm-plugins.html) in a
-sandbox.
+sandbox – signed with your own Ed25519 key or keyless via **Sigstore** (verified offline against
+an allowed identity, such as a repository's release workflow). Optionally a **four-eyes
+approval** applies: an uploaded module only takes effect once a second global admin approves it.
 
 Three **guardrail profiles** (basic, strict, open) serve as a starting point and show a diff
 before they are applied. Details: [Guardrails & security](security.html).
@@ -127,8 +141,14 @@ the key its identity is mapped to. More: [Workload and agent identities](docs/wo
   encrypted snapshot cache for starting without a database.
 - **Container image** distroless, non-root, with a read-only file system and health check, for
   amd64 and arm64; Docker Compose examples with Postgres, Redis and an OpenTelemetry collector, a
-  Kubernetes baseline, an operations handbook and validated example configurations.
+  Kubernetes baseline, a Helm chart, an operations handbook and validated example configurations.
+- **Releases** with binaries for linux amd64 and arm64, a multi-arch image, `SHA256SUMS`, an SBOM
+  and attestations signed via Sigstore (verifiable with `gh attestation verify`), see
+  [Quickstart](quickstart.html#release).
+- **Tokenizer:** OpenAI's tiktoken rank tables are not embedded; `aigw tokenizer fetch` downloads
+  them and checks their SHA-256 sums (also as an init container in the Helm chart); without them a
+  heuristic estimates.
 - **Tools:** `aigw keygen`, `aigw config check`, `aigw config rekey` (master key rotation),
-  `aigw audit verify`, `aigw healthcheck`.
+  `aigw audit verify`, `aigw healthcheck`, `aigw tokenizer fetch|verify`.
 
 Get started: [Quickstart](quickstart.html) · Background: [Architecture](architecture.html).

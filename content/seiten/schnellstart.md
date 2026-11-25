@@ -1,13 +1,63 @@
 title: Schnellstart
-summary: ai-gw mit Docker starten, die Admin-UI öffnen, einen Anbieter anbinden und den ersten Request senden – dazu Docker Compose mit Postgres und Redis, Kubernetes und Betrieb ohne Container.
+summary: ai-gw aus dem Release installieren (Binary, Container-Image, Helm) oder mit Docker aus den Quellen starten, die Admin-UI öffnen, einen Anbieter anbinden und den ersten Request senden – dazu Docker Compose mit Postgres und Redis, Kubernetes und Betrieb ohne Container.
 toc: ja
 ---
-> **Vorabversion.** Fertige Container-Images werden mit dem ersten Release veröffentlicht. Bis
-> dahin wird das Image aus dem Repository gebaut (Docker mit BuildKit). Bis 1.0 können sich
+> **Release v0.1.0** (2026-11-25) ist die erste veröffentlichte Version. Bis 1.0 können sich
 > Konfiguration, Manifest-Format und Admin-API inkompatibel ändern – das
 > [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) nennt solche Änderungen.
 
-## 1. Image bauen und starten {#starten}
+## Installation aus dem Release {#release}
+
+Jeder Release auf der [Release-Seite](https://github.com/mupf-dev/ai-gw/releases/tag/v0.1.0)
+liefert fertige Binaries, ein Container-Image und das Helm-Chart im Quellstand des Tags. Alle
+Artefakte sind über Sigstore attestiert (SLSA-Build-Provenance und SBOM).
+
+| Artefakt | Inhalt |
+|---|---|
+| `ai-gw-0.1.0-linux-amd64.tar.gz`, `ai-gw-0.1.0-linux-arm64.tar.gz` | Binary `aigw` mit eingebetteter Admin-UI (glibc ≥ 2.34: Debian 12+, Ubuntu 22.04+, RHEL/Alma/Rocky 9+), Beispielkonfiguration `config/aigw.example.yaml`, Lizenz, Lizenzübersicht, Changelog |
+| Container-Image | Multi-Arch (amd64 + arm64), distroless, nicht-root; Tags `0.1.0`, `0.1` und `latest` |
+| `SHA256SUMS` | Prüfsummen der Archive und des SBOM |
+| `ai-gw-0.1.0.cdx.json` | SBOM (CycloneDX) |
+| `ai-gw-0.1.0.provenance.sigstore.json` | SLSA-Build-Provenance der Archive (Sigstore-Bundle) |
+
+**Binary** (linux amd64 oder arm64):
+
+```sh
+V=0.1.0; A=amd64                                          # oder arm64
+curl -fLO https://github.com/mupf-dev/ai-gw/releases/download/v$V/ai-gw-$V-linux-$A.tar.gz
+curl -fLO https://github.com/mupf-dev/ai-gw/releases/download/v$V/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing && tar -xzf ai-gw-$V-linux-$A.tar.gz
+./ai-gw-$V-linux-$A/aigw keygen --out master-key
+AIGW_MASTER_KEY="$(cat master-key)" ./ai-gw-$V-linux-$A/aigw serve \
+  -c ai-gw-$V-linux-$A/config/aigw.example.yaml           # SQLite ./aigw.db, :4000/:4001
+```
+
+Die Herkunft lässt sich zusätzlich mit `gh attestation verify` (GitHub CLI) prüfen – für die
+Archive wie für das Image. Die vollständigen Befehle mit Repository-Angabe stehen in den
+Notizen auf der Release-Seite und im README; sie bestätigen, dass ein Artefakt aus dem
+Release-Workflow des Repositorys stammt.
+
+**Container-Image:** Name und Tags stehen auf der Release-Seite und im README. Gestartet wird es
+wie in [Abschnitt 1](#starten), nur mit dem Release-Image statt des selbst gebauten
+`ai-gw:dev`.
+
+**Helm** (Kubernetes ≥ 1.29): Das Chart liegt im Repository unter `deploy/helm/ai-gw` und wird
+aus dem Quellstand des Tags installiert. Es legt keine Secrets an; der Master-Key (erzeugt mit
+`aigw keygen --out master-key`) kommt aus einem vorhandenen Secret:
+
+```sh
+git clone --branch v0.1.0 https://github.com/mupf-dev/ai-gw.git && cd ai-gw
+kubectl create namespace aigw
+kubectl -n aigw create secret generic aigw-master-key --from-file=master-key=./master-key
+helm install ai-gw ./deploy/helm/ai-gw -n aigw --set masterKey.existingSecret=aigw-master-key
+```
+
+> **Tokenizer-Tabellen.** Binary und Image enthalten die tiktoken-Rangtabellen von OpenAI
+> nicht. `aigw tokenizer fetch` lädt sie einmalig und prüft ihre SHA-256-Summen (im Container:
+> `tokenizer fetch` mit dem Daten-Volume, im Helm-Chart per Wert `tokenizer.fetch.enabled` als
+> Init-Container). Ohne Tabellen schätzt ai-gw die Tokens für GPT-Modelle per Heuristik.
+
+## 1. Aus den Quellen bauen und starten {#starten}
 
 ```sh
 git clone https://github.com/mupf-dev/ai-gw.git && cd ai-gw
@@ -22,8 +72,9 @@ docker run -d --name aigw --read-only --cap-drop ALL --security-opt no-new-privi
 docker logs aigw 2>&1 | grep Bootstrap-Token             # einmaliges Admin-Token
 ```
 
-Das Image ist distroless, läuft ohne Root mit schreibgeschütztem Dateisystem und bringt einen
-Healthcheck mit; es lässt sich für amd64 und arm64 bauen. Der Master-Key verschlüsselt alle
+Wer das Release-Image nutzt, überspringt `git clone` und `docker build` und setzt dessen Namen
+statt `ai-gw:dev` ein. Das Image ist distroless, läuft ohne Root mit schreibgeschütztem
+Dateisystem und bringt einen Healthcheck mit; es lässt sich für amd64 und arm64 bauen. Der Master-Key verschlüsselt alle
 gespeicherten Zugangsdaten – getrennt von Datenbank-Backups aufbewahren. Statt der
 Umgebungsvariablen ist eine Datei als Docker- oder Kubernetes-Secret besser
 (`AIGW_SECRETS__MASTER_KEY_FILE`).
@@ -125,9 +176,15 @@ Deployment mit zwei Replikaten (nicht-root, schreibgeschütztes Dateisystem), Se
 und Steuerebene, Probes auf `/healthz` und `/readyz` sowie ein PodDisruptionBudget. Den Master-Key
 als Secret einbinden, die Steuerebene nur intern veröffentlichen.
 
+Bequemer ist das **Helm-Chart** `deploy/helm/ai-gw` (siehe [oben](#release)): Werte für Image,
+Startkonfiguration, vorhandene Secrets für Master-Key und Datenbank-URL, Persistenz für SQLite,
+optional Ingress und ServiceMonitor. Mit SQLite läuft genau eine Instanz; für mehrere Replikate
+Postgres und Redis verwenden.
+
 ## Ohne Container {#binary}
 
-ai-gw ist ein einzelnes Binary. Gebaut wird es mit der Rust-Toolchain aus dem Repository (die
+ai-gw ist ein einzelnes Binary – fertig für linux amd64 und arm64 aus dem
+[Release](#release) oder selbst gebaut mit der Rust-Toolchain aus dem Repository (die
 Admin-UI vorher mit pnpm); danach genügen `aigw keygen`, `aigw config check` und `aigw serve`,
 gern als systemd-Dienst mit großzügigem Limit für Dateideskriptoren.
 

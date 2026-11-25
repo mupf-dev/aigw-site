@@ -1,5 +1,5 @@
 title: WASM-Plugins
-summary: Eigene Plugin-Logik als WebAssembly-Komponente – in einer Sandbox im Gateway-Prozess, mit Grenzen für CPU, Zeit und Speicher, Hot Reload und optionaler Ed25519-Signaturpflicht.
+summary: Eigene Plugin-Logik als WebAssembly-Komponente – in einer Sandbox im Gateway-Prozess, mit Grenzen für CPU, Zeit und Speicher, Hot Reload, optionaler Signaturpflicht (Ed25519 oder Sigstore) und Vier-Augen-Freigabe.
 group: konzept
 order: 30
 quelle: Konzept 17 „WASM-Plugins“ und Messwerte
@@ -67,6 +67,19 @@ asynchronen Worker des Gateways, damit ein langsames Modul keine anderen Anfrage
   bleibt außerhalb des Gateways, etwa im Build-System; `aigw wasm keygen` und `aigw wasm sign`
   helfen dabei. Das schützt auch gegen Schreibzugriff auf die Datenbank oder ein übernommenes
   Admin-Konto.
+- **Sigstore (schlüssellos):** Statt einen Schlüssel zu verwalten, signiert der Build mit einem
+  kurzlebigen Zertifikat, das an eine OIDC-Identität gebunden ist – typischerweise den
+  Release-Workflow eines Repositorys –, etwa mit `cosign sign-blob --bundle`. ai-gw vertraut
+  dann einer **Identität** (Aussteller und Subjekt als reguläre Ausdrücke, vollständig
+  verglichen) und prüft das Bundle **offline** gegen ein mitgeliefertes Trust-Root:
+  Zertifikatskette, Certificate-Transparency-Nachweis, signierten Zeitstempel und
+  Inclusion-Proof des Transparenz-Logs. Zur Laufzeit gibt es keine Netzaufrufe. Geprüft wird an
+  denselben Stellen wie bei Ed25519; `aigw wasm verify-sigstore` prüft ein Bundle vorab.
+- **Vier-Augen-Freigabe:** Auf Wunsch (Standard im Profil `wasm.profile: strict`, das außerdem
+  eine Signatur verlangt) wird ein hochgeladenes Modul erst wirksam, wenn ein **anderer**
+  globaler Admin es freigibt; bis dahin wartet es in der UI unter „Wartet auf Freigabe“.
+  Admin-API-Keys zählen als ihr Ersteller. Einreichen, Freigeben und Verwerfen stehen im
+  Audit-Log, je Modul ist die Herkunft (hochgeladen bzw. freigegeben von) sichtbar.
 - Module aus der Startkonfiguration ermöglichen den Modus „nur YAML“; ein abweichender Hash oder
   eine fehlende Signatur verhindert den Start.
 
@@ -119,5 +132,5 @@ Das Repository enthält das Beispiel-Plugin `keyword-guard` (Stichwörter blocki
 maskieren, Antwort-Header setzen) und Test-Plugins. Prometheus-Metriken zählen Aufrufe nach
 Ergebnis, Fehler nach Art, Dauer, verbrauchtes Fuel, Kompilierungen und abgelehnte Signaturen.
 
-Später denkbar: keyless-Signaturen mit Transparenz-Log, Freigabe im Vier-Augen-Prinzip, weitere
+Später denkbar: Sigstore-Prüfung auch für Rekor v2 und RFC-3161-Zeitstempel, weitere
 Host-Funktionen und asynchrone Ausführung.

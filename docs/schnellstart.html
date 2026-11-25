@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schnellstart · ai-gw</title>
-<meta name="description" content="ai-gw mit Docker starten, die Admin-UI öffnen, einen Anbieter anbinden und den ersten Request senden – dazu Docker Compose mit Postgres und Redis, Kubernetes und Betrieb ohne Container.">
+<meta name="description" content="ai-gw aus dem Release installieren (Binary, Container-Image, Helm) oder mit Docker aus den Quellen starten, die Admin-UI öffnen, einen Anbieter anbinden und den ersten Request senden – dazu Docker Compose mit Postgres und Redis, Kubernetes und Betrieb ohne Container.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ai-gw">
 <meta property="og:title" content="Schnellstart · ai-gw">
-<meta property="og:description" content="ai-gw mit Docker starten, die Admin-UI öffnen, einen Anbieter anbinden und den ersten Request senden – dazu Docker Compose mit Postgres und Redis, Kubernetes und Betrieb ohne Container.">
+<meta property="og:description" content="ai-gw aus dem Release installieren (Binary, Container-Image, Helm) oder mit Docker aus den Quellen starten, die Admin-UI öffnen, einen Anbieter anbinden und den ersten Request senden – dazu Docker Compose mit Postgres und Redis, Kubernetes und Betrieb ohne Container.">
 <meta property="og:image" content="https://mupf-dev.github.io/aigw-site/assets/img/ui/uebersicht-dunkel.webp">
 <meta property="og:locale" content="de_DE">
 <meta name="theme-color" content="#0e1115">
@@ -39,8 +39,27 @@
   </div>
 </header>
 <main id="inhalt" tabindex="-1">
-<header class="page-head"><div class="wrap"><p class="eyebrow">AI-Gateway</p><h1>Schnellstart</h1><p class="lead">ai-gw mit Docker starten, die Admin-UI öffnen, einen Anbieter anbinden und den ersten Request senden – dazu Docker Compose mit Postgres und Redis, Kubernetes und Betrieb ohne Container.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Inhalt dieser Seite"><p class="toc-title">Auf dieser Seite</p><ol><li><a href="#starten">1. Image bauen und starten</a></li><li><a href="#admin-ui">2. Admin-UI öffnen</a></li><li><a href="#yaml">3. Oder alles als YAML</a></li><li><a href="#request">4. Erster Request</a></li><li><a href="#compose">Docker Compose mit Postgres und Redis</a></li><li><a href="#kubernetes">Kubernetes</a></li><li><a href="#binary">Ohne Container</a></li><li><a href="#weiter">Nächste Schritte</a></li></ol></nav><div class="content"><article class="doc"><blockquote><p><strong>Vorabversion.</strong> Fertige Container-Images werden mit dem ersten Release veröffentlicht. Bis dahin wird das Image aus dem Repository gebaut (Docker mit BuildKit). Bis 1.0 können sich Konfiguration, Manifest-Format und Admin-API inkompatibel ändern – das <a href="https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md" rel="noopener">Changelog</a> nennt solche Änderungen.</p></blockquote>
-<h2 id="starten">1. Image bauen und starten<a class="anchor" href="#starten" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<header class="page-head"><div class="wrap"><p class="eyebrow">AI-Gateway</p><h1>Schnellstart</h1><p class="lead">ai-gw aus dem Release installieren (Binary, Container-Image, Helm) oder mit Docker aus den Quellen starten, die Admin-UI öffnen, einen Anbieter anbinden und den ersten Request senden – dazu Docker Compose mit Postgres und Redis, Kubernetes und Betrieb ohne Container.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Inhalt dieser Seite"><p class="toc-title">Auf dieser Seite</p><ol><li><a href="#release">Installation aus dem Release</a></li><li><a href="#starten">1. Aus den Quellen bauen und starten</a></li><li><a href="#admin-ui">2. Admin-UI öffnen</a></li><li><a href="#yaml">3. Oder alles als YAML</a></li><li><a href="#request">4. Erster Request</a></li><li><a href="#compose">Docker Compose mit Postgres und Redis</a></li><li><a href="#kubernetes">Kubernetes</a></li><li><a href="#binary">Ohne Container</a></li><li><a href="#weiter">Nächste Schritte</a></li></ol></nav><div class="content"><article class="doc"><blockquote><p><strong>Release v0.1.0</strong> (2026-11-25) ist die erste veröffentlichte Version. Bis 1.0 können sich Konfiguration, Manifest-Format und Admin-API inkompatibel ändern – das <a href="https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md" rel="noopener">Changelog</a> nennt solche Änderungen.</p></blockquote>
+<h2 id="release">Installation aus dem Release<a class="anchor" href="#release" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Jeder Release auf der <a href="https://github.com/mupf-dev/ai-gw/releases/tag/v0.1.0" rel="noopener">Release-Seite</a> liefert fertige Binaries, ein Container-Image und das Helm-Chart im Quellstand des Tags. Alle Artefakte sind über Sigstore attestiert (SLSA-Build-Provenance und SBOM).</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Artefakt</th><th scope="col">Inhalt</th></tr></thead><tbody><tr><td><code>ai-gw-0.1.0-linux-amd64.tar.gz</code>, <code>ai-gw-0.1.0-linux-arm64.tar.gz</code></td><td>Binary <code>aigw</code> mit eingebetteter Admin-UI (glibc ≥ 2.34: Debian 12+, Ubuntu 22.04+, RHEL/Alma/Rocky 9+), Beispielkonfiguration <code>config/aigw.example.yaml</code>, Lizenz, Lizenzübersicht, Changelog</td></tr><tr><td>Container-Image</td><td>Multi-Arch (amd64 + arm64), distroless, nicht-root; Tags <code>0.1.0</code>, <code>0.1</code> und <code>latest</code></td></tr><tr><td><code>SHA256SUMS</code></td><td>Prüfsummen der Archive und des SBOM</td></tr><tr><td><code>ai-gw-0.1.0.cdx.json</code></td><td>SBOM (CycloneDX)</td></tr><tr><td><code>ai-gw-0.1.0.provenance.sigstore.json</code></td><td>SLSA-Build-Provenance der Archive (Sigstore-Bundle)</td></tr></tbody></table></div>
+<p><strong>Binary</strong> (linux amd64 oder arm64):</p>
+<pre><span class="code-lang">sh</span><code class="lang-sh">V=0.1.0; A=amd64                                          # oder arm64
+curl -fLO https://github.com/mupf-dev/ai-gw/releases/download/v$V/ai-gw-$V-linux-$A.tar.gz
+curl -fLO https://github.com/mupf-dev/ai-gw/releases/download/v$V/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing &amp;&amp; tar -xzf ai-gw-$V-linux-$A.tar.gz
+./ai-gw-$V-linux-$A/aigw keygen --out master-key
+AIGW_MASTER_KEY="$(cat master-key)" ./ai-gw-$V-linux-$A/aigw serve \
+  -c ai-gw-$V-linux-$A/config/aigw.example.yaml           # SQLite ./aigw.db, :4000/:4001</code></pre>
+<p>Die Herkunft lässt sich zusätzlich mit <code>gh attestation verify</code> (GitHub CLI) prüfen – für die Archive wie für das Image. Die vollständigen Befehle mit Repository-Angabe stehen in den Notizen auf der Release-Seite und im README; sie bestätigen, dass ein Artefakt aus dem Release-Workflow des Repositorys stammt.</p>
+<p><strong>Container-Image:</strong> Name und Tags stehen auf der Release-Seite und im README. Gestartet wird es wie in <a href="#starten">Abschnitt 1</a>, nur mit dem Release-Image statt des selbst gebauten <code>ai-gw:dev</code>.</p>
+<p><strong>Helm</strong> (Kubernetes ≥ 1.29): Das Chart liegt im Repository unter <code>deploy/helm/ai-gw</code> und wird aus dem Quellstand des Tags installiert. Es legt keine Secrets an; der Master-Key (erzeugt mit <code>aigw keygen --out master-key</code>) kommt aus einem vorhandenen Secret:</p>
+<pre><span class="code-lang">sh</span><code class="lang-sh">git clone --branch v0.1.0 https://github.com/mupf-dev/ai-gw.git &amp;&amp; cd ai-gw
+kubectl create namespace aigw
+kubectl -n aigw create secret generic aigw-master-key --from-file=master-key=./master-key
+helm install ai-gw ./deploy/helm/ai-gw -n aigw --set masterKey.existingSecret=aigw-master-key</code></pre>
+<blockquote><p><strong>Tokenizer-Tabellen.</strong> Binary und Image enthalten die tiktoken-Rangtabellen von OpenAI nicht. <code>aigw tokenizer fetch</code> lädt sie einmalig und prüft ihre SHA-256-Summen (im Container: <code>tokenizer fetch</code> mit dem Daten-Volume, im Helm-Chart per Wert <code>tokenizer.fetch.enabled</code> als Init-Container). Ohne Tabellen schätzt ai-gw die Tokens für GPT-Modelle per Heuristik.</p></blockquote>
+<h2 id="starten">1. Aus den Quellen bauen und starten<a class="anchor" href="#starten" aria-label="Link zu diesem Abschnitt">#</a></h2>
 <pre><span class="code-lang">sh</span><code class="lang-sh">git clone https://github.com/mupf-dev/ai-gw.git &amp;&amp; cd ai-gw
 docker build -t ai-gw:dev .                              # Image bauen (BuildKit)
 docker run --rm ai-gw:dev keygen &gt; aigw-master-key       # Master-Key erzeugen
@@ -51,7 +70,7 @@ docker run -d --name aigw --read-only --cap-drop ALL --security-opt no-new-privi
   -e AIGW_SECRET_OPENAI_API_KEY="sk-…" \
   -v aigw-data:/data ai-gw:dev
 docker logs aigw 2&gt;&amp;1 | grep Bootstrap-Token             # einmaliges Admin-Token</code></pre>
-<p>Das Image ist distroless, läuft ohne Root mit schreibgeschütztem Dateisystem und bringt einen Healthcheck mit; es lässt sich für amd64 und arm64 bauen. Der Master-Key verschlüsselt alle gespeicherten Zugangsdaten – getrennt von Datenbank-Backups aufbewahren. Statt der Umgebungsvariablen ist eine Datei als Docker- oder Kubernetes-Secret besser (<code>AIGW_SECRETS__MASTER_KEY_FILE</code>).</p>
+<p>Wer das Release-Image nutzt, überspringt <code>git clone</code> und <code>docker build</code> und setzt dessen Namen statt <code>ai-gw:dev</code> ein. Das Image ist distroless, läuft ohne Root mit schreibgeschütztem Dateisystem und bringt einen Healthcheck mit; es lässt sich für amd64 und arm64 bauen. Der Master-Key verschlüsselt alle gespeicherten Zugangsdaten – getrennt von Datenbank-Backups aufbewahren. Statt der Umgebungsvariablen ist eine Datei als Docker- oder Kubernetes-Secret besser (<code>AIGW_SECRETS__MASTER_KEY_FILE</code>).</p>
 <p>Port 4000 ist die <strong>Datenebene</strong> für Anwendungen, Port 4001 die <strong>Steuerebene</strong> mit Admin-UI, Admin-API und Metriken. Beide hier nur an <code>127.0.0.1</code> gebunden.</p>
 <h2 id="admin-ui">2. Admin-UI öffnen<a class="anchor" href="#admin-ui" aria-label="Link zu diesem Abschnitt">#</a></h2>
 <p><code>http://localhost:4001/admin/</code> mit dem Bootstrap-Token öffnen. Das Token erlischt automatisch, sobald sich ein globaler Admin per OIDC angemeldet hat oder ein Admin-API-Key mit Rolle <code>admin</code> existiert. In der UI nacheinander anlegen:</p>
@@ -106,8 +125,9 @@ docker compose up -d
 docker compose ps                                        # aigw: healthy</code></pre>
 <h2 id="kubernetes">Kubernetes<a class="anchor" href="#kubernetes" aria-label="Link zu diesem Abschnitt">#</a></h2>
 <p><code>deploy/kubernetes/</code> enthält ein kustomize-Grundgerüst: ConfigMap mit der Startkonfiguration, Deployment mit zwei Replikaten (nicht-root, schreibgeschütztes Dateisystem), Services für Daten- und Steuerebene, Probes auf <code>/healthz</code> und <code>/readyz</code> sowie ein PodDisruptionBudget. Den Master-Key als Secret einbinden, die Steuerebene nur intern veröffentlichen.</p>
+<p>Bequemer ist das <strong>Helm-Chart</strong> <code>deploy/helm/ai-gw</code> (siehe <a href="#release">oben</a>): Werte für Image, Startkonfiguration, vorhandene Secrets für Master-Key und Datenbank-URL, Persistenz für SQLite, optional Ingress und ServiceMonitor. Mit SQLite läuft genau eine Instanz; für mehrere Replikate Postgres und Redis verwenden.</p>
 <h2 id="binary">Ohne Container<a class="anchor" href="#binary" aria-label="Link zu diesem Abschnitt">#</a></h2>
-<p>ai-gw ist ein einzelnes Binary. Gebaut wird es mit der Rust-Toolchain aus dem Repository (die Admin-UI vorher mit pnpm); danach genügen <code>aigw keygen</code>, <code>aigw config check</code> und <code>aigw serve</code>, gern als systemd-Dienst mit großzügigem Limit für Dateideskriptoren.</p>
+<p>ai-gw ist ein einzelnes Binary – fertig für linux amd64 und arm64 aus dem <a href="#release">Release</a> oder selbst gebaut mit der Rust-Toolchain aus dem Repository (die Admin-UI vorher mit pnpm); danach genügen <code>aigw keygen</code>, <code>aigw config check</code> und <code>aigw serve</code>, gern als systemd-Dienst mit großzügigem Limit für Dateideskriptoren.</p>
 <h2 id="weiter">Nächste Schritte<a class="anchor" href="#weiter" aria-label="Link zu diesem Abschnitt">#</a></h2>
 <ul><li><strong>Anmeldung per OIDC</strong> (Microsoft Entra ID, Keycloak oder ein anderer IdP) einrichten und Rollen an IdP-Gruppen binden.</li><li><strong>Guardrail-Profil</strong> „Basis“ global oder je Team anwenden: <a href="sicherheit.html">Guardrails &amp; Sicherheit</a>.</li><li><strong>Limits und Budgets</strong> je Team setzen, Preise prüfen.</li><li><strong>Monitoring</strong> über <code>/metrics</code> und OpenTelemetry anbinden.</li><li><strong>Härtung</strong> nach <a href="doku/betrieb.html">Betrieb und Härtung</a>.</li></ul></article></div></div>
 </main>

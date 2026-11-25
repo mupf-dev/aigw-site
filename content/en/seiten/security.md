@@ -124,7 +124,8 @@ apply per team and key down to individual tools. More: [Tool policies](docs/tool
   CSRF tokens, a role model with team boundaries, a one-time bootstrap token valid only until the
   first admin.
 - **Sandboxed plugins:** WASM modules without file system, network or environment, with limits on
-  CPU, time and memory and optional Ed25519 signature enforcement – see
+  CPU, time and memory, optional signature enforcement (Ed25519 or Sigstore) and four-eyes
+  approval – see
   [WASM plugins](docs/wasm-plugins.html).
 - **Traceability:** audit log with hash chain, verifiable via API, UI and `aigw audit verify`.
 - **Supply chain:** `cargo deny` with license and advisory checks, pinned UI dependencies with a

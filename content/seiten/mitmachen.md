@@ -65,8 +65,7 @@ werden mit `cargo deny` gegen eine Positivliste geprüft.
 Bitte **keine öffentlichen Issues, Pull Requests oder Diskussionen** für Sicherheitsprobleme.
 Meldungen bitte vertraulich per E-Mail an die im [Impressum](impressum.html) genannte Adresse –
 mit Beschreibung, betroffener Version bzw. Commit und, wenn möglich, einem Nachweis. Ein
-vertraulicher Meldeweg direkt auf GitHub und eine Sicherheitsrichtlinie im Repository folgen mit
-dem ersten Release.
+vertraulicher Meldeweg direkt auf GitHub und eine Sicherheitsrichtlinie im Repository folgen.
 
 Es gelten die üblichen Regeln koordinierter Offenlegung: Eingang wird bestätigt, die Lücke
 gemeinsam bewertet, behoben und danach mit Dank an die meldende Person veröffentlicht, sofern

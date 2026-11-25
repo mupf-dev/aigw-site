@@ -126,7 +126,8 @@ bis auf einzelne Tools. Mehr: [Tool-Richtlinien](doku/tool-richtlinien.html),
 - **Admin-Zugang:** OIDC mit PKCE, Session-Cookies mit `__Host-`-Präfix, `SameSite=Strict` und
   CSRF-Token, Rollenmodell mit Team-Grenzen, einmaliges Bootstrap-Token nur bis zum ersten Admin.
 - **Plugins in der Sandbox:** WASM-Module ohne Dateisystem, Netz und Umgebung, mit Grenzen für
-  CPU, Zeit und Speicher und optionaler Ed25519-Signaturpflicht – siehe
+  CPU, Zeit und Speicher, optionaler Signaturpflicht (Ed25519 oder Sigstore) und
+  Vier-Augen-Freigabe – siehe
   [WASM-Plugins](doku/wasm-plugins.html).
 - **Nachvollziehbarkeit:** Audit-Log mit Hash-Kette, prüfbar per API, UI und `aigw audit verify`.
 - **Lieferkette:** `cargo deny` mit Lizenz- und Advisory-Prüfung, festgelegte UI-Abhängigkeiten
