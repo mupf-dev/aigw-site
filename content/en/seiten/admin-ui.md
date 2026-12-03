@@ -100,3 +100,7 @@ Ctrl+K jumps to pages, actions, models or keys – without leaving the keyboard.
   <figcaption>Command palette (Ctrl+K).</figcaption>
 </figure>
 :::
+
+## Runs and approvals {#laeufe}
+
+On the main branch, next release – no screenshots yet: the **“Runs”** page lists agent runs with search by trigger, agent and period, with state and flags, revocation per run and a kill switch per key or team; the run detail shows the timeline of LLM and tool calls, approvals and egress connections, exportable as JSON or NDJSON. The **“Approvals”** page shows open requests for writing tool calls with readable arguments, hash and expiry; approving or rejecting takes a comment and follows the four-eyes principle. Tool classification is maintained in the MCP server form. More under [Connecting agents under control](features.html#agenten).

@@ -99,3 +99,7 @@ Mit Strg+K springt man zu Seiten, Aktionen, Modellen oder Keys – ohne die Hand
   <figcaption>Befehlspalette (Strg+K).</figcaption>
 </figure>
 :::
+
+## Läufe und Freigaben {#laeufe}
+
+Auf dem Hauptzweig, nächster Release – noch ohne Aufnahmen: Die Seite **„Läufe“** listet Agentenläufe mit Suche nach Auslöser, Agent und Zeitraum, mit Zustand und Flags, Sperren je Lauf und Not-Aus je Key oder Team; das Lauf-Detail zeigt die Zeitleiste aus LLM- und Tool-Aufrufen, Freigaben und Egress-Verbindungen, exportierbar als JSON oder NDJSON. Die Seite **„Freigaben“** zeigt offene Anträge schreibender Werkzeugaufrufe mit lesbaren Argumenten, Hash und Ablauf; Freigeben oder Ablehnen geht mit Kommentar nach dem Vier-Augen-Prinzip. Im Formular des MCP-Servers wird die Einstufung der Werkzeuge gepflegt. Mehr unter [Agenten kontrolliert anbinden](funktionen.html#agenten).

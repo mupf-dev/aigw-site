@@ -37,7 +37,7 @@ Release-Lieferung mit Attestierungen hinzugekommen. Nach dem Release läuft Phas
 | Guardrails | `pii`, `prompt-filter`, `prompt-leak`, `link-guard`, `language`, `schema-guard`, `content-safety`, Profile |
 | Erweiterung | Plugin-Kette, Webhooks, WASM-Plugins in der Sandbox mit Ed25519- oder Sigstore-Signaturen und Vier-Augen-Freigabe |
 | Tools und MCP | MCP-Gateway mit Freigaben, Tool-Inventar, Tool-Richtlinien; nach v0.1.0 auf dem Hauptzweig: eingebauter Server `aigw` mit `web_fetch`, Einstufung der Werkzeuge, Tool-Richtlinien mit Bedingungen auch auf `/mcp` |
-| Agenten-Egress | nach v0.1.0 auf dem Hauptzweig: Egress-Proxy (`CONNECT` ohne TLS-Aufbruch, Domainlisten je Team/Key, SNI-Abgleich, SSRF-Schutz), Rollen `llm`/`mcp`/`egress` für getrennten Betrieb, Laufkennung mit Not-Aus und Laufzustand |
+| Agenten-Egress | nach v0.1.0 auf dem Hauptzweig: Egress-Proxy (`CONNECT` ohne TLS-Aufbruch, Domainlisten je Team/Key, SNI-Abgleich, SSRF-Schutz), Rollen `llm`/`mcp`/`egress` für getrennten Betrieb, Laufkennung mit Not-Aus und Laufzustand, Freigabe schreibender Aufrufe, Zeitleiste je Lauf |
 | Cache | exakt (RAM, Redis) und semantisch (HNSW, pgvector, Redis Search) |
 | Betrieb | Admin-UI, Admin-API (OpenAPI), OIDC und Rollen, GitOps, Audit-Log mit Hash-Kette, Prometheus, OpenTelemetry, Compose, Kubernetes, Helm-Chart |
 | Leistung | Lastmessungen und Vergleich mit LiteLLM unter gleichen Bedingungen ([Messwerte](doku/leistung.html)) |
@@ -73,10 +73,11 @@ Lauf erkennbar, begrenzbar und nachvollziehbar ist. Das Gateway wird zum Tool-Ga
 | Laufkennung je Agentenlauf mit kurzlebigem Run-Token, Sperre einzeln und Not-Aus je Key/Team, CLI `aigw run-token` | **umgesetzt** (Hauptzweig) |
 | Einstufung der Werkzeuge (Herkunft der Inhalte, Wirkung nach außen) | **umgesetzt** (Hauptzweig) |
 | Laufzustand – fremde oder vertrauliche Inhalte gelesen – mit Regeln, Profil `strict`, Abflusssperre für vertrauliche Läufe, Ablehnungen als Sicherheitsereignis | **umgesetzt** (Hauptzweig) |
-| Freigabe schreibender Aufrufe, gebunden an einen Hash der Parameter | in Arbeit |
-| Prüfung von Tool-Ergebnissen | in Arbeit |
-| Traceability-Zeitleiste je Lauf und Seite „Läufe“ in der Admin-UI | in Arbeit |
-| Anbindung von Claude Code | in Arbeit |
+| Freigabe schreibender Aufrufe, gebunden an einen Hash der Parameter (RFC 8785, SHA-256), Vier-Augen-Prinzip, genau einmal ausgeführt | **umgesetzt** (Hauptzweig) |
+| Traceability-Zeitleiste je Lauf mit Export (JSON/NDJSON) und einem OTel-Trace je Lauf | **umgesetzt** (Hauptzweig) |
+| Admin-UI: Seiten „Läufe“ (mit Not-Aus) und „Freigaben“, Einstufung im MCP-Server-Formular | **umgesetzt** (Hauptzweig) |
+| Prüfung von Tool-Ergebnissen (PII-Maskierung, Signal für eingeschleuste Anweisungen) | in Arbeit |
+| Anbindung von Claude Code (Rezept, Ende-zu-Ende-Test) | in Arbeit |
 
 Die umgesetzten Teile beschreibt [Agenten kontrolliert anbinden](funktionen.html#agenten); sie
 erscheinen mit dem nächsten Release. Im Egress-Proxy ersetzt die Laufkennung den API-Key in der

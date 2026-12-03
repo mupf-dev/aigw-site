@@ -171,11 +171,36 @@ Laufzustand), nie nach Inhalten:
   `aigw_run_policy_denials_total` und Webhook `run.policy_denied` – mit Werkzeug, Regel,
   Einstufung und Zustand, nie mit Argumenten. Je Lauf entsteht eine **append-only Folge von
   Ereignissen** (Ausstellung, Zustandswechsel, Tool-Aufrufe, Ablehnungen, Verbindungen über den
-  Egress-Proxy) – nur Metadaten, keine Inhalte.
+  Egress-Proxy, Freigaben) – nur Metadaten, keine Inhalte; ein Datenbank-Trigger verhindert
+  nachträgliches Ändern oder Löschen.
+- **Freigabe schreibender Aufrufe, gebunden an die Parameter:** Verlangt eine Regel eine
+  Freigabe, entsteht ein Antrag mit Lauf, Werkzeug, Einstufung, Regel und den Argumenten – in
+  kanonischer Form (JSON Canonicalization Scheme, RFC 8785) und mit ihrem SHA-256-Hash. Der Agent
+  erfährt „Freigabe ausstehend“; identische Wiederholungen erzeugen keinen zweiten Antrag.
+  Entscheiden darf nach dem **Vier-Augen-Prinzip** weder das Subjekt des Laufs noch der Inhaber
+  des Keys. Nach der Freigabe führt der identische Aufruf **genau einmal** aus – mit genau den
+  Argumenten, die der Mensch gesehen hat, auch über mehrere Instanzen hinweg. Geänderte
+  Argumente brauchen einen neuen Antrag, gesperrte oder abgelaufene Läufe führen nie aus, offene
+  Anträge verfallen (Standard 24 Stunden). Die Webhooks `approval.requested` und
+  `approval.decided` – etwa für eine Anbindung an Chat oder Ticketsystem – tragen nur Hash und
+  Link, **keine Argumente**; die sieht nur, wer in der Admin-UI angemeldet ist. Entscheidungen
+  stehen im Audit-Log.
+- **Traceability je Lauf:** Eine **Zeitleiste** verknüpft über die Lauf-ID alles, was zu einem
+  Lauf gehört – Lauf-Ereignisse, LLM-Aufrufe mit Modell, Tokens, Kosten und Guardrail-Treffern,
+  Tool-Aufrufe mit Einstufung, Entscheidung und Dauer, Freigaben und Egress-Verbindungen.
+  Läufe lassen sich nach Auslöser (etwa allen Läufen zu einem Ticket), Agent, Zeitraum und
+  Ablehnungen suchen; die Zeitleiste lässt sich als JSON oder NDJSON für ein SIEM exportieren,
+  jeder Export wird auditiert. In OpenTelemetry bildet jeder Lauf **einen Trace** mit
+  Trace-ID = Lauf-ID – über alle Instanzen hinweg, ohne Abstimmung.
+- **Admin-UI:** Die Seite **„Läufe“** zeigt Läufe mit Suche, Zustand und Flags, mit Sperren je
+  Lauf und Not-Aus je Key oder Team; das Lauf-Detail zeigt die Zeitleiste mit Export. Die Seite
+  **„Freigaben“** listet offene Anträge mit lesbaren Argumenten, Hash und Ablauf und nimmt
+  Freigabe oder Ablehnung mit Kommentar entgegen. Die Einstufung der Werkzeuge lässt sich im
+  Formular des MCP-Servers pflegen.
 
-Noch in Arbeit sind die Freigabe schreibender Aufrufe gebunden an einen Hash der Parameter, die
-Zeitleiste je Lauf mit einer Seite „Läufe“ in der Admin-UI, die Prüfung von Tool-Ergebnissen
-und die fertige Anbindung von Claude Code; Stand in der [Roadmap](roadmap.html#phase-16).
+Noch in Arbeit sind die Prüfung von Tool-Ergebnissen (Maskierung personenbezogener Daten,
+Signal für eingeschleuste Anweisungen) und die fertige Anbindung von Claude Code (Rezept,
+Ende-zu-Ende-Test); Stand in der [Roadmap](roadmap.html#phase-16).
 
 ## Agent- und Workload-Identitäten {#identitaeten}
 

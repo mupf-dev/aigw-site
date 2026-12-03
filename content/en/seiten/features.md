@@ -165,11 +165,34 @@ content:
 - **Denials as security events:** log entry, the `aigw_run_policy_denials_total` metric and the
   `run.policy_denied` webhook – with tool, rule, classification and state, never with arguments.
   Each run gets an **append-only sequence of events** (issuance, state changes, tool calls,
-  denials, connections through the egress proxy) – metadata only, no content.
+  denials, connections through the egress proxy, approvals) – metadata only, no content; a
+  database trigger prevents later changes or deletion.
+- **Approval of writing calls, bound to the parameters:** when a rule requires an approval, a
+  request is created with run, tool, classification, rule and the arguments – in canonical form
+  (JSON Canonicalization Scheme, RFC 8785) and with their SHA-256 hash. The agent is told
+  “approval pending”; identical retries do not create a second request. Following the
+  **four-eyes principle**, neither the run's subject nor the key owner may decide. After
+  approval, the identical call executes **exactly once** – with exactly the arguments the human
+  saw, even across several instances. Changed arguments need a new request, revoked or expired
+  runs never execute, open requests expire (default 24 hours). The webhooks
+  `approval.requested` and `approval.decided` – for example to connect a chat or ticket system –
+  carry only the hash and a link, **no arguments**; only those signed in to the admin UI see them.
+  Decisions are recorded in the audit log.
+- **Traceability per run:** a **timeline** links everything that belongs to a run via its run
+  ID – run events, LLM calls with model, tokens, costs and guardrail hits, tool calls with
+  classification, decision and duration, approvals and egress connections. Runs can be searched
+  by trigger (for example all runs for a ticket), agent, period and denials; the timeline can be
+  exported as JSON or NDJSON for a SIEM, and every export is audited. In OpenTelemetry each run
+  forms **one trace** with trace ID = run ID – across all instances, without coordination.
+- **Admin UI:** the **“Runs”** page lists runs with search, state and flags, with revocation per
+  run and a kill switch per key or team; the run detail shows the timeline with export. The
+  **“Approvals”** page lists open requests with readable arguments, hash and expiry and takes
+  approval or rejection with a comment. Tool classification can be maintained in the MCP server
+  form.
 
-Still in progress: approval of writing calls bound to a hash of the parameters, the timeline per
-run with a “Runs” page in the admin UI, checking of tool results and the finished Claude Code
-integration; status in the [roadmap](roadmap.html#phase-16).
+Still in progress: checking of tool results (masking of personal data, a signal for injected
+instructions) and the finished Claude Code integration (recipe, end-to-end test); status in the
+[roadmap](roadmap.html#phase-16).
 
 ## Agent and workload identities {#identitaeten}
 

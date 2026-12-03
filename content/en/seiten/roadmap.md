@@ -37,7 +37,7 @@ release, phase 16 “run control” for agents is under way ([see below](#phase-
 | Guardrails | `pii`, `prompt-filter`, `prompt-leak`, `link-guard`, `language`, `schema-guard`, `content-safety`, profiles |
 | Extensibility | plugin chain, webhooks, sandboxed WASM plugins with Ed25519 or Sigstore signatures and four-eyes approval |
 | Tools and MCP | MCP gateway with grants, tool inventory, tool policies; on the main branch after v0.1.0: built-in `aigw` server with `web_fetch`, tool classification, tool policies with conditions also on `/mcp` |
-| Agent egress | on the main branch after v0.1.0: egress proxy (`CONNECT` without breaking TLS, domain lists per team/key, SNI matching, SSRF protection), roles `llm`/`mcp`/`egress` for separate operation, run ID with kill switch and run state |
+| Agent egress | on the main branch after v0.1.0: egress proxy (`CONNECT` without breaking TLS, domain lists per team/key, SNI matching, SSRF protection), roles `llm`/`mcp`/`egress` for separate operation, run ID with kill switch and run state, approval of writing calls, timeline per run |
 | Cache | exact (RAM, Redis) and semantic (HNSW, pgvector, Redis Search) |
 | Operations | admin UI, admin API (OpenAPI), OIDC and roles, GitOps, audit log with hash chain, Prometheus, OpenTelemetry, Compose, Kubernetes, Helm chart |
 | Performance | load measurements and a comparison with LiteLLM under equal conditions ([measurements](docs/performance.html)) |
@@ -73,10 +73,11 @@ models, tools and all other outbound traffic.
 | Run ID per agent run with a short-lived run token, individual revocation and kill switch per key/team, CLI `aigw run-token` | **implemented** (main branch) |
 | Classification of tools (origin of content, external effect) | **implemented** (main branch) |
 | Run state – untrusted or confidential content read – with rules, `strict` profile, exfiltration block for confidential runs, denials as security events | **implemented** (main branch) |
-| Approval of writing calls, bound to a hash of the parameters | in progress |
-| Checking of tool results | in progress |
-| Traceability timeline per run and “Runs” page in the admin UI | in progress |
-| Claude Code integration | in progress |
+| Approval of writing calls, bound to a hash of the parameters (RFC 8785, SHA-256), four-eyes principle, executed exactly once | **implemented** (main branch) |
+| Traceability timeline per run with export (JSON/NDJSON) and one OTel trace per run | **implemented** (main branch) |
+| Admin UI: “Runs” (with kill switch) and “Approvals” pages, classification in the MCP server form | **implemented** (main branch) |
+| Checking of tool results (PII masking, signal for injected instructions) | in progress |
+| Claude Code integration (recipe, end-to-end test) | in progress |
 
 The implemented parts are described under [Connecting agents under control](features.html#agenten);
 they ship with the next release. In the egress proxy, the run ID replaces the API key in the proxy

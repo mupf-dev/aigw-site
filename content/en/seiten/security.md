@@ -134,6 +134,11 @@ out** for this (on the main branch, next release):
   reach only targets on a dedicated allow list, and other tools with an external effect are
   blocked in the `strict` profile; once it has read untrusted content, writing tools need an
   approval there. Every denial is a security event (log, metric, webhook).
+- **Approval bound to the parameters:** a human does not approve “the tool” but exactly one
+  call – identified by the SHA-256 hash of the canonical arguments. It executes exactly once and
+  with exactly the arguments shown; changing the arguments requires a new request. Neither the
+  run's subject nor the key owner may decide (four-eyes principle), and webhook notifications
+  contain no arguments.
 
 The principle: **decisions are based on metadata, not on content** – on the tool, its
 classification and the run state. Injected text may lure the agent into making a call, but it

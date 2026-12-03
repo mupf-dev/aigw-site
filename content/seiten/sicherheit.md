@@ -138,6 +138,11 @@ dafür auf einen **einzigen kontrollierten Weg nach außen** (auf dem Hauptzweig
   außen sind im Profil `strict` gesperrt; hat er fremde Inhalte gelesen, brauchen schreibende
   Werkzeuge dort eine Freigabe. Jede Ablehnung ist ein Sicherheitsereignis (Log, Metrik,
   Webhook).
+- **Freigabe an die Parameter gebunden:** Ein Mensch gibt nicht „das Werkzeug“ frei, sondern
+  genau einen Aufruf – erkannt am SHA-256-Hash der kanonischen Argumente. Ausgeführt wird genau
+  einmal und genau mit den gezeigten Argumenten; wer die Argumente ändert, braucht einen neuen
+  Antrag. Laufsubjekt und Key-Inhaber dürfen nicht selbst entscheiden (Vier-Augen-Prinzip), und
+  Benachrichtigungen per Webhook enthalten keine Argumente.
 
 Das Prinzip: **Entschieden wird nach Metadaten, nicht nach Inhalt** – nach Werkzeug, seiner
 Einstufung und dem Laufzustand. Ein eingeschleuster Text kann den Agenten zwar zu einem Aufruf
