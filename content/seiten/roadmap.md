@@ -36,8 +36,8 @@ Release-Lieferung mit Attestierungen hinzugekommen. Nach dem Release läuft Phas
 | Limits und Kosten | Anfrage-, Token- und Parallelitäts-Limits, Budgets, Budgets je Deployment mit Account-Rotation, Preise mit Vorschlägen, drei Zähler-Backends, Kostenanalyse mit Prognose und Chargeback-Export |
 | Guardrails | `pii`, `prompt-filter`, `prompt-leak`, `link-guard`, `language`, `schema-guard`, `content-safety`, Profile |
 | Erweiterung | Plugin-Kette, Webhooks, WASM-Plugins in der Sandbox mit Ed25519- oder Sigstore-Signaturen und Vier-Augen-Freigabe |
-| Tools und MCP | MCP-Gateway mit Freigaben, Tool-Inventar, Tool-Richtlinien; nach v0.1.0 auf dem Hauptzweig: eingebauter Server `aigw` mit `web_fetch` |
-| Agenten-Egress | nach v0.1.0 auf dem Hauptzweig: Egress-Proxy (`CONNECT` ohne TLS-Aufbruch, Domainlisten je Team/Key, SNI-Abgleich, SSRF-Schutz), Rollen `llm`/`mcp`/`egress` für getrennten Betrieb |
+| Tools und MCP | MCP-Gateway mit Freigaben, Tool-Inventar, Tool-Richtlinien; nach v0.1.0 auf dem Hauptzweig: eingebauter Server `aigw` mit `web_fetch`, Einstufung der Werkzeuge, Tool-Richtlinien mit Bedingungen auch auf `/mcp` |
+| Agenten-Egress | nach v0.1.0 auf dem Hauptzweig: Egress-Proxy (`CONNECT` ohne TLS-Aufbruch, Domainlisten je Team/Key, SNI-Abgleich, SSRF-Schutz), Rollen `llm`/`mcp`/`egress` für getrennten Betrieb, Laufkennung mit Not-Aus und Laufzustand |
 | Cache | exakt (RAM, Redis) und semantisch (HNSW, pgvector, Redis Search) |
 | Betrieb | Admin-UI, Admin-API (OpenAPI), OIDC und Rollen, GitOps, Audit-Log mit Hash-Kette, Prometheus, OpenTelemetry, Compose, Kubernetes, Helm-Chart |
 | Leistung | Lastmessungen und Vergleich mit LiteLLM unter gleichen Bedingungen ([Messwerte](doku/leistung.html)) |
@@ -70,17 +70,17 @@ Lauf erkennbar, begrenzbar und nachvollziehbar ist. Das Gateway wird zum Tool-Ga
 | Egress-Proxy für Paketquellen, git und Downloads – Allowlist je Team/Key, SNI-Abgleich, SSRF-Schutz, Proxy-Anmeldung mit API-Key oder JWT, Limits, Metriken | **umgesetzt** (Hauptzweig) |
 | Eingebauter MCP-Server `aigw` mit `web_fetch` | **umgesetzt** (Hauptzweig) |
 | Rollen `server.roles` für getrennten Betrieb von LLM- und Tool-Gateway | **umgesetzt** (Hauptzweig) |
-| Laufkennung je Agentenlauf mit kurzlebigem Run-Token und Not-Aus | in Arbeit |
-| Einstufung der Werkzeuge (Herkunft der Inhalte, Wirkung nach außen) | in Arbeit |
-| Laufzustand – fremde oder vertrauliche Inhalte gelesen – mit Regeln, etwa einer Abflusssperre für vertrauliche Läufe | in Arbeit |
-| Freigabe schreibender Aufrufe, gebunden an einen Hash der Parameter | geplant |
-| Prüfung von Tool-Ergebnissen | geplant |
-| Traceability-Zeitleiste je Lauf | geplant |
-| Oberfläche in der Admin-UI und Anbindung von Claude Code | geplant |
+| Laufkennung je Agentenlauf mit kurzlebigem Run-Token, Sperre einzeln und Not-Aus je Key/Team, CLI `aigw run-token` | **umgesetzt** (Hauptzweig) |
+| Einstufung der Werkzeuge (Herkunft der Inhalte, Wirkung nach außen) | **umgesetzt** (Hauptzweig) |
+| Laufzustand – fremde oder vertrauliche Inhalte gelesen – mit Regeln, Profil `strict`, Abflusssperre für vertrauliche Läufe, Ablehnungen als Sicherheitsereignis | **umgesetzt** (Hauptzweig) |
+| Freigabe schreibender Aufrufe, gebunden an einen Hash der Parameter | in Arbeit |
+| Prüfung von Tool-Ergebnissen | in Arbeit |
+| Traceability-Zeitleiste je Lauf und Seite „Läufe“ in der Admin-UI | in Arbeit |
+| Anbindung von Claude Code | in Arbeit |
 
 Die umgesetzten Teile beschreibt [Agenten kontrolliert anbinden](funktionen.html#agenten); sie
-erscheinen mit dem nächsten Release. Der Egress-Proxy ist bereits auf die Laufkennung vorbereitet:
-Sobald sie kommt, ersetzt ein Run-Token den API-Key in der Proxy-URL.
+erscheinen mit dem nächsten Release. Im Egress-Proxy ersetzt die Laufkennung den API-Key in der
+Proxy-URL; so hängt auch der übrige ausgehende Verkehr am Laufzustand.
 
 ## Danach {#danach}
 

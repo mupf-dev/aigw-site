@@ -1,5 +1,5 @@
 title: Features
-summary: What ai-gw does today – endpoints and providers, routing, tenants and cost analysis, guardrails, cache, MCP gateway, egress proxy for agents, agent identities, observability, GitOps and operations.
+summary: What ai-gw does today – endpoints and providers, routing, tenants and cost analysis, guardrails, cache, MCP gateway, egress proxy and run control for agents, agent identities, observability, GitOps and operations.
 toc: ja
 de: funktionen
 ---
@@ -136,8 +136,40 @@ implemented on the main branch and ship with the next release:
   one component then does not open both lines of defense. The role is shown in `/readyz` and in
   the `aigw_server_role` metric.
 
-Next comes control over entire agent runs – a run ID with a kill switch, run state and approvals,
-see the [roadmap](roadmap.html#phase-16).
+On top of this sits **run control** – also on the main branch, next release. It decides on every
+tool call deterministically based on metadata (tool, classification, run state), never on
+content:
+
+- **Run ID per agent run:** `POST /v1/runs` issues a short-lived, signed run ID (agent, principal,
+  trigger such as a ticket or mail, validity). The agent sends it in the `x-aigw-run` header to
+  `/mcp` and the LLM endpoints, and as the password to the egress proxy; every instance verifies
+  it without a database lookup. A run can be **revoked individually**, and a **kill switch**
+  revokes all runs of a key or team – effective on all instances within one to two seconds, after
+  which the run gets neither tools nor models. The run ID appears in the request log, the log
+  explorer and OpenTelemetry. `aigw run-token` returns it as a header object for Claude Code's
+  `headersHelper` and keeps it stable for the whole run.
+- **Tool classification** on the `McpServer`, per tool pattern: origin of content
+  (`source: untrusted | internal | sensitive`) and effect (`effect: read | write | egress`).
+  Without it, the conservative default is `untrusted` + `write`. The tool inventory shows the
+  effective classification.
+- **Run state with set-only flags:** calling an untrusted tool marks the run as “untrusted content
+  read” (`tainted`) – already before execution –, a confidential result marks it as “confidential
+  content read” (`sensitive`) before the agent sees it. Runs with an untrusted trigger start out
+  `tainted`. Flags cannot be reset; if the state cannot be stored, the call is denied.
+- **Rules:** tool policies now also apply to `/mcp` and support conditions (`when`: run state,
+  classification, run ID required) and a scope (`appliesTo`: `llm`, `mcp`). The profile
+  `runs.profile: strict` enables built-in rules: untrusted content read + writing tool ⇒ approval
+  required; confidential content read + external effect ⇒ blocked. The egress proxy and
+  `web_fetch` follow the same run state and, in confidential runs, reach only targets on their
+  allow list. The default profile `compat` leaves existing setups unchanged.
+- **Denials as security events:** log entry, the `aigw_run_policy_denials_total` metric and the
+  `run.policy_denied` webhook – with tool, rule, classification and state, never with arguments.
+  Each run gets an **append-only sequence of events** (issuance, state changes, tool calls,
+  denials, connections through the egress proxy) – metadata only, no content.
+
+Still in progress: approval of writing calls bound to a hash of the parameters, the timeline per
+run with a “Runs” page in the admin UI, checking of tool results and the finished Claude Code
+integration; status in the [roadmap](roadmap.html#phase-16).
 
 ## Agent and workload identities {#identitaeten}
 

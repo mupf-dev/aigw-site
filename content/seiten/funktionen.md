@@ -1,5 +1,5 @@
 title: Funktionen
-summary: Was ai-gw heute kann – Endpunkte und Anbieter, Routing, Mandanten und Kostenanalyse, Guardrails, Cache, MCP-Gateway, Egress-Proxy für Agenten, Agent-Identitäten, Beobachtung, GitOps und Betrieb.
+summary: Was ai-gw heute kann – Endpunkte und Anbieter, Routing, Mandanten und Kostenanalyse, Guardrails, Cache, MCP-Gateway, Egress-Proxy und Lauf-Kontrolle für Agenten, Agent-Identitäten, Beobachtung, GitOps und Betrieb.
 toc: ja
 ---
 ai-gw ist ein eigenständiges AI-Gateway nach dem Vorbild bekannter Produkte wie LiteLLM, Kong AI
@@ -139,8 +139,43 @@ Bausteine sind auf dem Hauptzweig umgesetzt und erscheinen mit dem nächsten Rel
   eigenen Keys – ein Bruch in einer Komponente öffnet dann nicht beide Schutzlinien. Die Rolle
   steht in `/readyz` und in der Metrik `aigw_server_role`.
 
-Als Nächstes folgt die Kontrolle ganzer Agentenläufe – Laufkennung mit Not-Aus,
-Laufzustand und Freigaben, siehe [Roadmap](roadmap.html#phase-16).
+Darauf baut die **Lauf-Kontrolle** auf – ebenfalls auf dem Hauptzweig, nächster Release. Sie
+entscheidet über jeden Tool-Aufruf deterministisch nach Metadaten (Werkzeug, Einstufung,
+Laufzustand), nie nach Inhalten:
+
+- **Laufkennung je Agentenlauf:** `POST /v1/runs` stellt eine kurzlebige, signierte Kennung aus
+  (Agent, Auftraggeber, Auslöser wie Ticket oder Mail, Gültigkeit). Der Agent sendet sie im
+  Header `x-aigw-run` an `/mcp` und die LLM-Endpunkte sowie als Passwort an den Egress-Proxy;
+  jede Instanz prüft sie ohne Datenbankzugriff. Ein Lauf lässt sich **einzeln sperren**, ein
+  **Not-Aus** sperrt alle Läufe eines Keys oder Teams – wirksam auf allen Instanzen binnen ein bis
+  zwei Sekunden, danach bekommt der Lauf weder Werkzeuge noch Modelle. Die Lauf-ID steht im
+  Request-Log, im Log-Explorer und in OpenTelemetry. `aigw run-token` liefert die Kennung als
+  Header-Objekt für den `headersHelper` von Claude Code und hält sie über den Lauf hinweg stabil.
+- **Einstufung der Werkzeuge** am `McpServer`, je Tool-Muster: Herkunft der Inhalte
+  (`source: untrusted | internal | sensitive`) und Wirkung (`effect: read | write | egress`).
+  Ohne Angabe gilt konservativ `untrusted` + `write`. Das Tool-Inventar zeigt die wirksame
+  Einstufung.
+- **Laufzustand mit nur setzbaren Flags:** Ein Aufruf eines fremden Werkzeugs markiert den Lauf
+  als „fremde Inhalte gelesen“ (`tainted`) – schon vor der Ausführung –, ein vertrauliches
+  Ergebnis als „vertrauliche Inhalte gelesen“ (`sensitive`), bevor der Agent es sieht. Läufe
+  mit nicht vertrauenswürdigem Auslöser starten bereits `tainted`. Zurücksetzen ist nicht
+  möglich; kann der Zustand nicht gespeichert werden, wird abgelehnt.
+- **Regeln:** Tool-Richtlinien gelten jetzt auch für `/mcp` und kennen Bedingungen (`when`:
+  Laufzustand, Einstufung, Pflicht zur Laufkennung) sowie einen Geltungsbereich (`appliesTo`:
+  `llm`, `mcp`). Das Profil `runs.profile: strict` schaltet eingebaute Regeln ein: fremde
+  Inhalte gelesen + schreibendes Werkzeug ⇒ Freigabe erforderlich; vertrauliche Inhalte gelesen
+  + Wirkung nach außen ⇒ gesperrt. Egress-Proxy und `web_fetch` hängen am selben Laufzustand
+  und erreichen in vertraulichen Läufen nur noch Ziele aus ihrer Allowlist. Das Standardprofil
+  `compat` lässt bestehende Setups unverändert.
+- **Ablehnungen als Sicherheitsereignis:** Log-Eintrag, Metrik
+  `aigw_run_policy_denials_total` und Webhook `run.policy_denied` – mit Werkzeug, Regel,
+  Einstufung und Zustand, nie mit Argumenten. Je Lauf entsteht eine **append-only Folge von
+  Ereignissen** (Ausstellung, Zustandswechsel, Tool-Aufrufe, Ablehnungen, Verbindungen über den
+  Egress-Proxy) – nur Metadaten, keine Inhalte.
+
+Noch in Arbeit sind die Freigabe schreibender Aufrufe gebunden an einen Hash der Parameter, die
+Zeitleiste je Lauf mit einer Seite „Läufe“ in der Admin-UI, die Prüfung von Tool-Ergebnissen
+und die fertige Anbindung von Claude Code; Stand in der [Roadmap](roadmap.html#phase-16).
 
 ## Agent- und Workload-Identitäten {#identitaeten}
 

@@ -113,7 +113,7 @@ apply per team and key down to individual tools. More: [Tool policies](docs/tool
 
 An agent with tools can leak data not only through responses but through any outbound connection
 – and it reads content from sources nobody has vetted. ai-gw relies on a **single controlled way
-out** for this (on the main branch, after v0.1.0):
+out** for this (on the main branch, next release):
 
 - **Egress proxy:** the agent's sandbox is firewalled so that it reaches only the LLM gateway, the
   tool gateway and the proxy. Package registries, git and downloads go through an allow list per
@@ -129,9 +129,17 @@ out** for this (on the main branch, after v0.1.0):
 - **Separate lines of defense:** with the roles `llm` and `mcp`, model access and tool access can
   run in separate instances with their own keys and their own master key.
 
-Work in progress links this to the state of an agent run: once a run has read confidential
-content, it may reach only internal targets (exfiltration block). Status:
-[roadmap](roadmap.html#phase-16).
+- **Exfiltration block based on run state:** every agent run carries a run ID and a state with
+  set-only flags. Once a run has read confidential content, the egress proxy and `web_fetch`
+  reach only targets on a dedicated allow list, and other tools with an external effect are
+  blocked in the `strict` profile; once it has read untrusted content, writing tools need an
+  approval there. Every denial is a security event (log, metric, webhook).
+
+The principle: **decisions are based on metadata, not on content** – on the tool, its
+classification and the run state. Injected text may lure the agent into making a call, but it
+cannot talk the gateway's decision round via prompt injection. Implemented on the main branch,
+next release; details under [Connecting agents under control](features.html#agenten), status in
+the [roadmap](roadmap.html#phase-16).
 
 ## Security of the gateway {#gateway}
 
