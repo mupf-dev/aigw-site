@@ -1,11 +1,12 @@
 title: Funktionen
-summary: Was ai-gw heute kann – Endpunkte und Anbieter, Routing, Mandanten und Kostenanalyse, Guardrails, Cache, MCP-Gateway, Agent-Identitäten, Beobachtung, GitOps und Betrieb.
+summary: Was ai-gw heute kann – Endpunkte und Anbieter, Routing, Mandanten und Kostenanalyse, Guardrails, Cache, MCP-Gateway, Egress-Proxy für Agenten, Agent-Identitäten, Beobachtung, GitOps und Betrieb.
 toc: ja
 ---
 ai-gw ist ein eigenständiges AI-Gateway nach dem Vorbild bekannter Produkte wie LiteLLM, Kong AI
 Gateway und Azure AI Gateway (API Management). Der Schwerpunkt liegt auf einem schlanken,
 schnellen heißen Pfad und einer modernen Web-Administration. Alles läuft in **einem Binary**:
-Datenebene (Standard-Port 4000) und Steuerebene mit Admin-API, Admin-UI und Metriken (Standard-Port 4001).
+Datenebene (Standard-Port 4000) und Steuerebene mit Admin-API, Admin-UI und Metriken (Standard-Port 4001),
+optional ein Egress-Proxy für Agenten (Standard-Port 4003).
 
 ## Endpunkte und Formate {#endpunkte}
 
@@ -17,7 +18,7 @@ Datenebene (Standard-Port 4000) und Steuerebene mit Admin-API, Admin-UI und Metr
 | `POST /v1/embeddings` | Embeddings |
 | `POST /v1/images/generations`, `/v1/audio/*` | Bilder, Transkription, Übersetzung, Sprachausgabe |
 | `GET /v1/models` | für den Key freigegebene Modellgruppen |
-| `/mcp`, `/mcp/{server}` | MCP-Gateway (Streamable HTTP) |
+| `/mcp`, `/mcp/{server}` | MCP-Gateway (Streamable HTTP), inklusive eingebautem Server `aigw` |
 | `GET /healthz`, `GET /readyz` | Liveness und Readiness (auch Zustand „degraded“) |
 
 Jede Anfrage wird in eine gemeinsame Zwischendarstellung übersetzt und von dort in das Format
@@ -108,6 +109,38 @@ je Team und Key bis auf Tool-Ebene. Zusätzlich führt ai-gw ein **Inventar alle
 Anwendungen in ihren Anfragen mitschicken, erkennt Änderungen an Beschreibungen und setzt
 **Tool-Richtlinien** durch. Mehr: [MCP-Gateway](doku/mcp-gateway.html),
 [Tool-Inventar und Tool-Richtlinien](doku/tool-richtlinien.html).
+
+## Agenten kontrolliert anbinden {#agenten}
+
+Coding- und Recherche-Agenten brauchen mehr als ein Modell: Sie lesen Webseiten, laden Pakete
+und rufen Werkzeuge auf. ai-gw wird dafür zum **einzigen Weg nach außen** – die Sandbox des
+Agenten darf per Firewall nur noch LLM-Gateway, Tool-Gateway und Egress-Proxy erreichen. Diese
+Bausteine sind auf dem Hauptzweig umgesetzt und erscheinen mit dem nächsten Release:
+
+- **Egress-Proxy** (Abschnitt `egress:`, standardmäßig aus): Forward-Proxy auf eigenem Port
+  (Standard `:4003`) für HTTP `CONNECT` – **ohne TLS-Aufbruch**, sichtbar sind nur Ziel, SNI,
+  Zeit und Bytemengen – und für einfaches HTTP. Anmeldung über `Proxy-Authorization` mit
+  API-Key oder Access-Token (JWT), sonst `407`. Domain-Allow- und Denylist (Glob) global, je
+  Team und je Key, Port-Allowlist; **Standard: alles verboten, Ausschluss gewinnt**. Der
+  Abgleich der SNI im TLS-ClientHello mit dem `CONNECT`-Ziel verhindert Host-Spoofing, der
+  SSRF-Schutz sperrt private, lokale und Metadaten-Adressen. Limits für Tunnel je Key,
+  Leerlauf und Höchstdauer, eine Log-Zeile je Verbindung, Metriken `aigw_egress_*` und
+  geordnetes Herunterfahren. Claude Code, npm, pip, git, curl und docker nutzen ihn über
+  `HTTPS_PROXY`.
+- **Eingebauter MCP-Server `aigw` mit `web_fetch`:** Agenten lesen Webseiten nur über das
+  Gateway – HTTP(S)-`GET` mit Zeit- und Größenlimit, jede Weiterleitung einzeln SSRF-geprüft,
+  Domainlisten, Content-Type-Filter, HTML wird zu lesbarem Text; keine Cookies und keine Header
+  des Agenten. Der Server ist eine gewöhnliche MCP-Ressource mit Freigaben, Limits, Log und
+  Metriken wie jeder angebundene Server. Das Werkzeug ist standardmäßig aus und wird nur in der
+  Startkonfiguration eingeschaltet; seine Ergebnisse gelten als Inhalt aus fremder Quelle.
+- **Rollen der Instanz** (`server.roles: [llm, mcp, egress]`, Standard alle): Dasselbe Binary
+  läuft als LLM-Gateway, als Tool-Gateway oder als beides. Für Agenten-Umgebungen empfiehlt
+  sich das Tool-Gateway als **getrennte Instanz** mit eigener Datenbank, eigenem Master-Key und
+  eigenen Keys – ein Bruch in einer Komponente öffnet dann nicht beide Schutzlinien. Die Rolle
+  steht in `/readyz` und in der Metrik `aigw_server_role`.
+
+Als Nächstes folgt die Kontrolle ganzer Agentenläufe – Laufkennung mit Not-Aus,
+Laufzustand und Freigaben, siehe [Roadmap](roadmap.html#phase-16).
 
 ## Agent- und Workload-Identitäten {#identitaeten}
 

@@ -32,6 +32,26 @@ The split allows the control plane to be exposed only on the management network.
 tokio with hyper (HTTP/1.1 and HTTP/2) and rustls; towards the providers ai-gw keeps a connection
 pool per endpoint with keep-alive and HTTP/2.
 
+For agent environments there is a **third, optional listener** (on the main branch, after
+v0.1.0):
+
+- **Egress proxy** (default `:4003`, off by default): a forward proxy for HTTP `CONNECT` without
+  breaking TLS and for plain HTTP, with domain rules per team and key, SNI matching and SSRF
+  protection. It decides per connection on metadata (target, port, key, team), never on content,
+  and uses the same checked name resolution as all other outbound connections.
+
+Which parts an instance offers is set by its **roles** (`server.roles`, default all):
+
+| Role | Effect |
+|---|---|
+| `llm` | LLM gateway: `/v1/*`, routing and deployment health checks |
+| `mcp` | tool gateway: `/mcp`, `/mcp/{server}` with connected and built-in MCP servers |
+| `egress` | egress proxy (starts only if `egress.enabled` is also set) |
+
+Disabled areas answer `404` with the code `role_disabled`; the control plane runs in every role.
+This allows the LLM gateway and the tool gateway to run as two instances of the same binary with
+separate databases, master keys and keys – two independent lines of defense instead of one.
+
 ::: html
 <figure class="diagram">
 <svg class="g" viewBox="0 0 760 250" role="img" aria-labelledby="pipe-t pipe-d">
@@ -132,6 +152,7 @@ batches and can also be exported via OpenTelemetry or as JSON Lines.
 
 - **Gateway:** Rust (tokio, hyper/axum, tower, rustls with aws-lc-rs), split into crates for core
   and intermediate representation, proxy, providers, outbound connections with SSRF protection,
+  egress proxy,
   token verification, persistence, counters, costs, plugins and PII detection, WASM plugins,
   cache, MCP, observability, tokenizer, webhooks and admin API.
 - **Admin UI:** Svelte 5, Vite, TypeScript, Bits UI and Tailwind; the TypeScript types are

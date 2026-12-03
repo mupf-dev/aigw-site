@@ -1,8 +1,8 @@
 title: Status & Roadmap
-summary: Wo ai-gw im November 2026 steht – Release v0.1.0, was umgesetzt ist und welche Themen als Nächstes anstehen.
+summary: Wo ai-gw Anfang Dezember 2026 steht – Release v0.1.0, Phase 16 „Lauf-Kontrolle“ für Agenten in Arbeit, was umgesetzt ist und welche Themen als Nächstes anstehen.
 toc: ja
 ---
-## Stand im November 2026 {#stand}
+## Stand Anfang Dezember 2026 {#stand}
 
 ai-gw ist seit November 2026 öffentlich; am 2026-11-25 ist mit **v0.1.0** das erste Release
 erschienen. Der geplante Funktionsumfang der ersten Version ist **umgesetzt und getestet**: Datenebene mit OpenAI- und Anthropic-Eingang, alle genannten
@@ -14,7 +14,8 @@ unsichtbare Zeichen), Guardrail-Profile, Microsoft Entra ID an vielen Stellen,
 Workload-/Agent-Identitäten (Microsoft Entra Agent ID), die Kostenanalyse mit Budget-Prognose und
 Chargeback-Export, Budgets je Deployment mit Account-Rotation, Sigstore-Signaturen und
 Vier-Augen-Freigabe für WASM-Module, das Container-Image für arm64, das Helm-Chart und die
-Release-Lieferung mit Attestierungen hinzugekommen. Das vollständige
+Release-Lieferung mit Attestierungen hinzugekommen. Nach dem Release läuft Phase 16
+„Lauf-Kontrolle“ für Agenten ([siehe unten](#phase-16)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
 > **Release v0.1.0 veröffentlicht (2026-11-25).** Die erste Version gibt es als Binaries für
@@ -35,7 +36,8 @@ Release-Lieferung mit Attestierungen hinzugekommen. Das vollständige
 | Limits und Kosten | Anfrage-, Token- und Parallelitäts-Limits, Budgets, Budgets je Deployment mit Account-Rotation, Preise mit Vorschlägen, drei Zähler-Backends, Kostenanalyse mit Prognose und Chargeback-Export |
 | Guardrails | `pii`, `prompt-filter`, `prompt-leak`, `link-guard`, `language`, `schema-guard`, `content-safety`, Profile |
 | Erweiterung | Plugin-Kette, Webhooks, WASM-Plugins in der Sandbox mit Ed25519- oder Sigstore-Signaturen und Vier-Augen-Freigabe |
-| Tools und MCP | MCP-Gateway mit Freigaben, Tool-Inventar, Tool-Richtlinien |
+| Tools und MCP | MCP-Gateway mit Freigaben, Tool-Inventar, Tool-Richtlinien; nach v0.1.0 auf dem Hauptzweig: eingebauter Server `aigw` mit `web_fetch` |
+| Agenten-Egress | nach v0.1.0 auf dem Hauptzweig: Egress-Proxy (`CONNECT` ohne TLS-Aufbruch, Domainlisten je Team/Key, SNI-Abgleich, SSRF-Schutz), Rollen `llm`/`mcp`/`egress` für getrennten Betrieb |
 | Cache | exakt (RAM, Redis) und semantisch (HNSW, pgvector, Redis Search) |
 | Betrieb | Admin-UI, Admin-API (OpenAPI), OIDC und Rollen, GitOps, Audit-Log mit Hash-Kette, Prometheus, OpenTelemetry, Compose, Kubernetes, Helm-Chart |
 | Leistung | Lastmessungen und Vergleich mit LiteLLM unter gleichen Bedingungen ([Messwerte](doku/leistung.html)) |
@@ -56,6 +58,29 @@ Die Phase „Release“ ist abgeschlossen:
   Apache-2.0, Dokumentation unter CC BY 4.0.
 
 Download und Notizen: [Release v0.1.0 auf GitHub](https://github.com/mupf-dev/ai-gw/releases/tag/v0.1.0).
+
+## Phase 16: Lauf-Kontrolle {#phase-16}
+
+Ziel der laufenden Phase: Agenten (etwa Claude Code in einer Sandbox) so anbinden, dass jeder
+Lauf erkennbar, begrenzbar und nachvollziehbar ist. Das Gateway wird zum Tool-Gateway und
+„Pförtner“ – für Modelle, Werkzeuge und jeden weiteren ausgehenden Verkehr.
+
+| Baustein | Stand |
+|---|---|
+| Egress-Proxy für Paketquellen, git und Downloads – Allowlist je Team/Key, SNI-Abgleich, SSRF-Schutz, Proxy-Anmeldung mit API-Key oder JWT, Limits, Metriken | **umgesetzt** (Hauptzweig) |
+| Eingebauter MCP-Server `aigw` mit `web_fetch` | **umgesetzt** (Hauptzweig) |
+| Rollen `server.roles` für getrennten Betrieb von LLM- und Tool-Gateway | **umgesetzt** (Hauptzweig) |
+| Laufkennung je Agentenlauf mit kurzlebigem Run-Token und Not-Aus | in Arbeit |
+| Einstufung der Werkzeuge (Herkunft der Inhalte, Wirkung nach außen) | in Arbeit |
+| Laufzustand – fremde oder vertrauliche Inhalte gelesen – mit Regeln, etwa einer Abflusssperre für vertrauliche Läufe | in Arbeit |
+| Freigabe schreibender Aufrufe, gebunden an einen Hash der Parameter | geplant |
+| Prüfung von Tool-Ergebnissen | geplant |
+| Traceability-Zeitleiste je Lauf | geplant |
+| Oberfläche in der Admin-UI und Anbindung von Claude Code | geplant |
+
+Die umgesetzten Teile beschreibt [Agenten kontrolliert anbinden](funktionen.html#agenten); sie
+erscheinen mit dem nächsten Release. Der Egress-Proxy ist bereits auf die Laufkennung vorbereitet:
+Sobald sie kommt, ersetzt ein Run-Token den API-Key in der Proxy-URL.
 
 ## Danach {#danach}
 

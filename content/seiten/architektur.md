@@ -31,6 +31,27 @@ Die Trennung erlaubt, die Steuerebene nur im Verwaltungsnetz zu veröffentlichen
 tokio mit hyper (HTTP/1.1 und HTTP/2) und rustls; zu den Anbietern hält ai-gw je Endpunkt einen
 eigenen Verbindungspool mit Keep-Alive und HTTP/2.
 
+Für Agenten-Umgebungen kommt ein **dritter, optionaler Listener** hinzu (auf dem Hauptzweig,
+nach v0.1.0):
+
+- **Egress-Proxy** (Standard `:4003`, standardmäßig aus): Forward-Proxy für HTTP `CONNECT` ohne
+  TLS-Aufbruch und einfaches HTTP, mit Domainregeln je Team und Key, SNI-Abgleich und
+  SSRF-Schutz. Er entscheidet je Verbindung nach Metadaten (Ziel, Port, Key, Team), nie nach
+  Inhalt, und nutzt dieselbe geprüfte Namensauflösung wie alle anderen ausgehenden Verbindungen.
+
+Welche Teile eine Instanz anbietet, legen die **Rollen** fest (`server.roles`, Standard alle):
+
+| Rolle | Wirkung |
+|---|---|
+| `llm` | LLM-Gateway: `/v1/*`, Routing und Health Checks der Deployments |
+| `mcp` | Tool-Gateway: `/mcp`, `/mcp/{server}` mit angebundenen und eingebauten MCP-Servern |
+| `egress` | Egress-Proxy (startet nur zusätzlich mit `egress.enabled`) |
+
+Abgeschaltete Bereiche antworten mit `404` und dem Code `role_disabled`; die Steuerebene läuft in
+jeder Rolle. So lassen sich LLM-Gateway und Tool-Gateway als zwei Instanzen desselben Binarys mit
+getrennter Datenbank, getrenntem Master-Key und getrennten Keys betreiben – zwei unabhängige
+Schutzlinien statt einer.
+
 ::: html
 <figure class="diagram">
 <svg class="g" viewBox="0 0 760 250" role="img" aria-labelledby="pipe-t pipe-d">
@@ -135,6 +156,7 @@ exportiert werden.
 
 - **Gateway:** Rust (tokio, hyper/axum, tower, rustls mit aws-lc-rs), aufgeteilt in Crates für
   Kern und Zwischendarstellung, Proxy, Anbieter, ausgehende Verbindungen mit SSRF-Schutz,
+  Egress-Proxy,
   Token-Prüfung, Persistenz, Zähler, Kosten, Plugins und PII-Erkennung, WASM-Plugins, Cache,
   MCP, Beobachtung, Tokenizer, Webhooks und Admin-API.
 - **Admin-UI:** Svelte 5, Vite, TypeScript, Bits UI und Tailwind; die TypeScript-Typen werden aus

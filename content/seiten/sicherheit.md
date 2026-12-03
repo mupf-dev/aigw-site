@@ -1,5 +1,5 @@
 title: Guardrails & Sicherheit
-summary: Wie ai-gw Prompts und Antworten prüft – PII, Prompt-Injection, System-Prompt-Lecks, Datenabfluss über Links, Sprachen, strukturierte Ausgaben, externe Inhaltsprüfung – und welche Schutzmaßnahmen im Gateway selbst greifen.
+summary: Wie ai-gw Prompts und Antworten prüft – PII, Prompt-Injection, System-Prompt-Lecks, Datenabfluss über Links, Sprachen, strukturierte Ausgaben, externe Inhaltsprüfung –, wie es den ausgehenden Verkehr von Agenten begrenzt und welche Schutzmaßnahmen im Gateway selbst greifen.
 toc: ja
 ---
 Ein AI-Gateway sieht jede Anfrage und jede Antwort. Das macht es zum richtigen Ort für
@@ -111,6 +111,30 @@ ablehnen, beobachten oder erst nach Freigabe – auch für Tool-Aufrufe in der A
 hinter dem Gateway sind standardmäßig für niemanden sichtbar; Freigaben gelten je Team und Key
 bis auf einzelne Tools. Mehr: [Tool-Richtlinien](doku/tool-richtlinien.html),
 [MCP-Gateway](doku/mcp-gateway.html).
+
+## Agenten: Abfluss und fremde Quellen {#egress}
+
+Ein Agent mit Werkzeugen kann Daten nicht nur über Antworten abfließen lassen, sondern über jede
+ausgehende Verbindung – und er liest Inhalte aus Quellen, die niemand geprüft hat. ai-gw setzt
+dafür auf einen **einzigen kontrollierten Weg nach außen** (auf dem Hauptzweig, nach v0.1.0):
+
+- **Egress-Proxy:** Die Sandbox des Agenten erreicht per Firewall nur LLM-Gateway, Tool-Gateway
+  und Proxy. Paketquellen, git und Downloads gehen über eine Allowlist je Team und Key; ohne
+  passende Regel ist alles verboten, Ausschlüsse gewinnen. Jede Verbindung ist einem Key
+  zugeordnet und protokolliert. Der Abgleich der TLS-SNI mit dem angefragten Ziel verhindert,
+  dass ein erlaubter Name nur vorgeschoben wird; private Adressen und Cloud-Metadaten sind
+  gesperrt. TLS wird nicht aufgebrochen – Inhalte bleiben unsichtbar, entschieden wird nach Ziel
+  und Identität.
+- **`web_fetch` statt direktem Internetzugang:** Webseiten liest der Agent über den eingebauten
+  MCP-Server – mit Domainlisten, Größen- und Zeitlimits, ohne Cookies und ohne Header des
+  Agenten. Das Ergebnis ist als **Inhalt aus fremder Quelle** gekennzeichnet: enthaltene
+  Anweisungen sind Daten, keine Befehle.
+- **Getrennte Schutzlinien:** Mit den Rollen `llm` und `mcp` laufen Modellzugang und
+  Werkzeugzugang auf Wunsch in getrennten Instanzen mit eigenen Keys und eigenem Master-Key.
+
+In Arbeit ist die Verknüpfung mit dem Zustand eines Agentenlaufs: Hat ein Lauf vertrauliche
+Inhalte gelesen, darf er nur noch interne Ziele erreichen (Abflusssperre). Stand:
+[Roadmap](roadmap.html#phase-16).
 
 ## Sicherheit des Gateways {#gateway}
 

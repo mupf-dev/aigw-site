@@ -1,5 +1,5 @@
 title: Guardrails & security
-summary: How ai-gw inspects prompts and responses – PII, prompt injection, system-prompt leaks, data exfiltration via links, languages, structured output, external content safety – and which protections apply inside the gateway itself.
+summary: How ai-gw inspects prompts and responses – PII, prompt injection, system-prompt leaks, data exfiltration via links, languages, structured output, external content safety –, how it limits outbound traffic from agents and which protections apply inside the gateway itself.
 toc: ja
 de: sicherheit
 ---
@@ -108,6 +108,30 @@ enforces **tool policies**: allow, strip, reject, observe or approval required �
 calls in the response. MCP servers behind the gateway are invisible to everyone by default; grants
 apply per team and key down to individual tools. More: [Tool policies](docs/tool-policies.html),
 [MCP gateway](docs/mcp-gateway.html).
+
+## Agents: exfiltration and untrusted sources {#egress}
+
+An agent with tools can leak data not only through responses but through any outbound connection
+– and it reads content from sources nobody has vetted. ai-gw relies on a **single controlled way
+out** for this (on the main branch, after v0.1.0):
+
+- **Egress proxy:** the agent's sandbox is firewalled so that it reaches only the LLM gateway, the
+  tool gateway and the proxy. Package registries, git and downloads go through an allow list per
+  team and key; without a matching rule everything is denied, and exclusions win. Every
+  connection is attributed to a key and logged. Matching the TLS SNI against the requested target
+  prevents an allowed name from merely being used as a front; private addresses and cloud
+  metadata are blocked. TLS is not broken open – content stays invisible, decisions are based on
+  target and identity.
+- **`web_fetch` instead of direct internet access:** the agent reads web pages through the
+  built-in MCP server – with domain lists, size and time limits, without cookies and without the
+  agent's headers. The result is marked as **content from an untrusted source**: instructions it
+  contains are data, not commands.
+- **Separate lines of defense:** with the roles `llm` and `mcp`, model access and tool access can
+  run in separate instances with their own keys and their own master key.
+
+Work in progress links this to the state of an agent run: once a run has read confidential
+content, it may reach only internal targets (exfiltration block). Status:
+[roadmap](roadmap.html#phase-16).
 
 ## Security of the gateway {#gateway}
 

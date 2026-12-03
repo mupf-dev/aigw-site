@@ -1,9 +1,9 @@
 title: Status & roadmap
-summary: Where ai-gw stands in November 2026 – release v0.1.0, what is implemented and which topics come next.
+summary: Where ai-gw stands in early December 2026 – release v0.1.0, phase 16 “run control” for agents in progress, what is implemented and which topics come next.
 toc: ja
 de: roadmap
 ---
-## Status in November 2026 {#stand}
+## Status in early December 2026 {#stand}
 
 ai-gw has been public since November 2026; the first release, **v0.1.0**, was published on
 2026-11-25. The planned feature set of the first version is **implemented and tested**: data plane with OpenAI and Anthropic input, all listed providers,
@@ -14,7 +14,8 @@ guardrails (`prompt-leak`, `link-guard`, `language`, `schema-guard`, invisible c
 guardrail profiles, Microsoft Entra ID in many places, workload/agent identities (Microsoft Entra
 Agent ID), cost analysis with budget forecasts and chargeback export, budgets per deployment with
 account rotation, Sigstore signatures and four-eyes approval for WASM modules, the arm64 container
-image, the Helm chart and release delivery with attestations have been added, among others. The full
+image, the Helm chart and release delivery with attestations have been added, among others. After the
+release, phase 16 “run control” for agents is under way ([see below](#phase-16)). The full
 [changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) is in the repository.
 
 > **Release v0.1.0 published (2026-11-25).** The first version is available as binaries for
@@ -35,7 +36,8 @@ image, the Helm chart and release delivery with attestations have been added, am
 | Limits and costs | request, token and concurrency limits, budgets, budgets per deployment with account rotation, prices with suggestions, three counter backends, cost analysis with forecasts and chargeback export |
 | Guardrails | `pii`, `prompt-filter`, `prompt-leak`, `link-guard`, `language`, `schema-guard`, `content-safety`, profiles |
 | Extensibility | plugin chain, webhooks, sandboxed WASM plugins with Ed25519 or Sigstore signatures and four-eyes approval |
-| Tools and MCP | MCP gateway with grants, tool inventory, tool policies |
+| Tools and MCP | MCP gateway with grants, tool inventory, tool policies; on the main branch after v0.1.0: built-in `aigw` server with `web_fetch` |
+| Agent egress | on the main branch after v0.1.0: egress proxy (`CONNECT` without breaking TLS, domain lists per team/key, SNI matching, SSRF protection), roles `llm`/`mcp`/`egress` for separate operation |
 | Cache | exact (RAM, Redis) and semantic (HNSW, pgvector, Redis Search) |
 | Operations | admin UI, admin API (OpenAPI), OIDC and roles, GitOps, audit log with hash chain, Prometheus, OpenTelemetry, Compose, Kubernetes, Helm chart |
 | Performance | load measurements and a comparison with LiteLLM under equal conditions ([measurements](docs/performance.html)) |
@@ -56,6 +58,29 @@ The release phase is complete:
   Apache-2.0, documentation under CC BY 4.0.
 
 Downloads and notes: [Release v0.1.0 on GitHub](https://github.com/mupf-dev/ai-gw/releases/tag/v0.1.0).
+
+## Phase 16: run control {#phase-16}
+
+Goal of the current phase: connect agents (such as Claude Code in a sandbox) so that every run is
+identifiable, limitable and traceable. The gateway becomes the tool gateway and “gatekeeper” – for
+models, tools and all other outbound traffic.
+
+| Building block | Status |
+|---|---|
+| Egress proxy for package registries, git and downloads – allow list per team/key, SNI matching, SSRF protection, proxy authentication with API key or JWT, limits, metrics | **implemented** (main branch) |
+| Built-in MCP server `aigw` with `web_fetch` | **implemented** (main branch) |
+| Roles `server.roles` for running LLM and tool gateway separately | **implemented** (main branch) |
+| Run ID per agent run with a short-lived run token and kill switch | in progress |
+| Classification of tools (origin of content, external effect) | in progress |
+| Run state – untrusted or confidential content read – with rules, such as an exfiltration block for confidential runs | in progress |
+| Approval of writing calls, bound to a hash of the parameters | planned |
+| Checking of tool results | planned |
+| Traceability timeline per run | planned |
+| Admin UI views and Claude Code integration | planned |
+
+The implemented parts are described under [Connecting agents under control](features.html#agenten);
+they ship with the next release. The egress proxy is already prepared for the run ID: once it
+arrives, a run token replaces the API key in the proxy URL.
 
 ## Afterwards {#danach}
 

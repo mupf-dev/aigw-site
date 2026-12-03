@@ -1,12 +1,13 @@
 title: Features
-summary: What ai-gw does today – endpoints and providers, routing, tenants and cost analysis, guardrails, cache, MCP gateway, agent identities, observability, GitOps and operations.
+summary: What ai-gw does today – endpoints and providers, routing, tenants and cost analysis, guardrails, cache, MCP gateway, egress proxy for agents, agent identities, observability, GitOps and operations.
 toc: ja
 de: funktionen
 ---
 ai-gw is an independent AI gateway modeled on well-known products such as LiteLLM, Kong AI
 Gateway and Azure AI Gateway (API Management). The focus is a lean, fast hot path and a modern
 web administration. Everything runs in **one binary**: the data plane (default port 4000) and the
-control plane with admin API, admin UI and metrics (default port 4001).
+control plane with admin API, admin UI and metrics (default port 4001), optionally an egress proxy
+for agents (default port 4003).
 
 ## Endpoints and formats {#endpunkte}
 
@@ -18,7 +19,7 @@ control plane with admin API, admin UI and metrics (default port 4001).
 | `POST /v1/embeddings` | embeddings |
 | `POST /v1/images/generations`, `/v1/audio/*` | images, transcription, translation, speech |
 | `GET /v1/models` | model groups the key may use |
-| `/mcp`, `/mcp/{server}` | MCP gateway (Streamable HTTP) |
+| `/mcp`, `/mcp/{server}` | MCP gateway (Streamable HTTP), including the built-in `aigw` server |
 | `GET /healthz`, `GET /readyz` | liveness and readiness (including a “degraded” state) |
 
 Every request is translated into a shared intermediate representation and from there into the
@@ -106,6 +107,37 @@ team and key down to individual tools. In addition, ai-gw keeps an **inventory o
 that applications send in their requests, detects changed descriptions and enforces **tool
 policies**. More: [MCP gateway](docs/mcp-gateway.html),
 [Tool inventory and tool policies](docs/tool-policies.html).
+
+## Connecting agents under control {#agenten}
+
+Coding and research agents need more than a model: they read web pages, download packages and
+call tools. ai-gw becomes their **only way out** – the agent's sandbox is firewalled so that it
+can reach only the LLM gateway, the tool gateway and the egress proxy. These building blocks are
+implemented on the main branch and ship with the next release:
+
+- **Egress proxy** (`egress:` section, off by default): a forward proxy on its own port (default
+  `:4003`) for HTTP `CONNECT` – **without breaking TLS**; only target, SNI, time and byte counts
+  are visible – and for plain HTTP. Authentication via `Proxy-Authorization` with an API key or
+  access token (JWT), otherwise `407`. Domain allow and deny lists (glob) globally, per team and
+  per key, a port allow list; **default: everything denied, exclusion wins**. Matching the SNI in
+  the TLS ClientHello against the `CONNECT` target prevents host spoofing; SSRF protection blocks
+  private, local and metadata addresses. Limits for tunnels per key, idle time and maximum
+  duration, one log line per connection, `aigw_egress_*` metrics and graceful shutdown. Claude
+  Code, npm, pip, git, curl and docker use it via `HTTPS_PROXY`.
+- **Built-in MCP server `aigw` with `web_fetch`:** agents read web pages only through the
+  gateway – HTTP(S) `GET` with time and size limits, every redirect SSRF-checked individually,
+  domain lists, a content-type filter, HTML converted to readable text; no cookies and no headers
+  from the agent. The server is an ordinary MCP resource with grants, limits, log and metrics like
+  any connected server. The tool is off by default and is enabled only in the startup
+  configuration; its results count as content from an untrusted source.
+- **Instance roles** (`server.roles: [llm, mcp, egress]`, default all): the same binary runs as
+  LLM gateway, tool gateway or both. For agent environments, running the tool gateway as a
+  **separate instance** with its own database, master key and keys is recommended – a breach in
+  one component then does not open both lines of defense. The role is shown in `/readyz` and in
+  the `aigw_server_role` metric.
+
+Next comes control over entire agent runs – a run ID with a kill switch, run state and approvals,
+see the [roadmap](roadmap.html#phase-16).
 
 ## Agent and workload identities {#identitaeten}
 
