@@ -192,15 +192,29 @@ Laufzustand), nie nach Inhalten:
   Ablehnungen suchen; die Zeitleiste lässt sich als JSON oder NDJSON für ein SIEM exportieren,
   jeder Export wird auditiert. In OpenTelemetry bildet jeder Lauf **einen Trace** mit
   Trace-ID = Lauf-ID – über alle Instanzen hinweg, ohne Abstimmung.
+- **Prüfung von Tool-Argumenten und -Ergebnissen:** Die vorhandenen Guardrails und Plugins –
+  auch WASM-Plugins – prüfen per Bindung je Server- und Tool-Muster auch Tool-Aufrufe auf
+  `/mcp`: Argumente vor dem Aufruf, Ergebnisse vor der Auslieferung an den Agenten. Eine
+  Ablehnung kommt als für das Modell lesbares Tool-Ergebnis zurück. Ergebnisse aus vertraulichen
+  Quellen (`source: sensitive`) werden zusätzlich **PII-maskiert** – im Profil `strict`
+  standardmäßig. Eine **Erkennung eingeschleuster Anweisungen** wirkt nur als Signal: Sie setzt
+  den Lauf auf `tainted` und meldet den Treffer als Lauf-Ereignis, Metrik und Webhook; auf
+  Wunsch hält sie das Ergebnis zurück. Lockern kann sie keine Entscheidung.
 - **Admin-UI:** Die Seite **„Läufe“** zeigt Läufe mit Suche, Zustand und Flags, mit Sperren je
   Lauf und Not-Aus je Key oder Team; das Lauf-Detail zeigt die Zeitleiste mit Export. Die Seite
   **„Freigaben“** listet offene Anträge mit lesbaren Argumenten, Hash und Ablauf und nimmt
   Freigabe oder Ablehnung mit Kommentar entgegen. Die Einstufung der Werkzeuge lässt sich im
   Formular des MCP-Servers pflegen.
 
-Noch in Arbeit sind die Prüfung von Tool-Ergebnissen (Maskierung personenbezogener Daten,
-Signal für eingeschleuste Anweisungen) und die fertige Anbindung von Claude Code (Rezept,
-Ende-zu-Ende-Test); Stand in der [Roadmap](roadmap.html#phase-16).
+Für **Claude Code** gibt es ein fertiges Rezept mit Beispielkonfiguration und einen
+Ende-zu-Ende-Test mit dem echten Binary: [Mit Claude Code nutzen](schnellstart.html#claude-code).
+
+**Grenzen:** Inhaltsprüfungen sind Heuristiken – umformulierte Angriffe entgehen ihnen, die
+Schutzwirkung kommt aus den Regeln auf Metadaten. Nicht geprüft werden `resources/read`,
+`prompts/get` sowie Bilder und Audio in Tool-Ergebnissen. Die eingebauten Werkzeuge von Claude
+Code (Dateien, Shell, Websuche) laufen nicht über MCP; ohne Netzsperre auf LLM-Gateway,
+Tool-Gateway und Egress-Proxy erreicht ein Agent per Shell weiter direkt das Internet. Die
+Sandbox von Claude Code gilt nur für Bash.
 
 ## Agent- und Workload-Identitäten {#identitaeten}
 

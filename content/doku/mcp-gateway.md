@@ -93,5 +93,6 @@ Für diesen Fall gibt es das [Tool-Inventar und die Tool-Richtlinien](tool-richt
 ## Offene Punkte {#offen}
 
 Sessions über mehrere Instanzen (Sticky Sessions oder geteilter Session-Speicher), Wiederaufnahme
-von SSE-Strömen, OAuth zum Upstream, Freigaben auf Ressourcen- und Prompt-Ebene und die
-Plugin-Kette auf Tool-Argumente und -Ergebnisse sind noch nicht umgesetzt.
+von SSE-Strömen, OAuth zum Upstream und Freigaben auf Ressourcen- und Prompt-Ebene sind noch nicht umgesetzt.
+Die Plugin-Kette auf Tool-Argumente und -Ergebnisse ist auf dem Hauptzweig umgesetzt
+([Agenten kontrolliert anbinden](../funktionen.html#agenten)) und erscheint mit dem nächsten Release.

@@ -184,15 +184,28 @@ content:
   by trigger (for example all runs for a ticket), agent, period and denials; the timeline can be
   exported as JSON or NDJSON for a SIEM, and every export is audited. In OpenTelemetry each run
   forms **one trace** with trace ID = run ID – across all instances, without coordination.
+- **Checking tool arguments and results:** the existing guardrails and plugins – WASM plugins
+  included – also check tool calls on `/mcp` via a binding per server and tool pattern:
+  arguments before the call, results before they are delivered to the agent. A rejection comes
+  back as a tool result the model can read. Results from confidential sources
+  (`source: sensitive`) are additionally **PII-masked** – by default in the `strict` profile.
+  **Detection of injected instructions** acts only as a signal: it marks the run `tainted` and
+  reports the hit as a run event, metric and webhook; optionally it withholds the result. It can
+  never loosen a decision.
 - **Admin UI:** the **“Runs”** page lists runs with search, state and flags, with revocation per
   run and a kill switch per key or team; the run detail shows the timeline with export. The
   **“Approvals”** page lists open requests with readable arguments, hash and expiry and takes
   approval or rejection with a comment. Tool classification can be maintained in the MCP server
   form.
 
-Still in progress: checking of tool results (masking of personal data, a signal for injected
-instructions) and the finished Claude Code integration (recipe, end-to-end test); status in the
-[roadmap](roadmap.html#phase-16).
+For **Claude Code** there is a ready-made recipe with example configuration and an end-to-end
+test with the real binary: [Using with Claude Code](quickstart.html#claude-code).
+
+**Limits:** content checks are heuristics – rephrased attacks evade them; the protection comes
+from the rules on metadata. `resources/read`, `prompts/get` and images or audio in tool results
+are not checked. Claude Code's built-in tools (files, shell, web search) do not go through MCP;
+without a network block that only allows LLM gateway, tool gateway and egress proxy, an agent can
+still reach the internet directly via the shell. Claude Code's sandbox applies to Bash only.
 
 ## Agent and workload identities {#identitaeten}
 

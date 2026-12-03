@@ -188,6 +188,21 @@ ai-gw is a single binary – ready-made for linux amd64 and arm64 from the
 admin UI with pnpm first); after that `aigw keygen`, `aigw config check` and `aigw serve` are all
 you need, ideally as a systemd service with a generous file-descriptor limit.
 
+## Using with Claude Code {#claude-code}
+
+On the main branch (next release), Claude Code can run entirely through ai-gw: ai-gw as the
+**LLM gateway**, a separate **tool gateway instance** for MCP with run ID, approvals and kill
+switch, the **egress proxy** for package registries and git – and a firewall that allows only
+these three destinations. Ready-made examples: `managed-mcp.json` with a `headersHelper` that
+supplies key and run ID via `aigw run-token`, `managed-settings.json` and the gateway
+configuration. An end-to-end test plays through the flow with the real binary: start a run, read
+untrusted content, approval, single execution, exfiltration block, kill switch, complete timeline.
+
+Limit: Claude Code's built-in tools do not go through MCP, so the network block is mandatory;
+Claude Code's sandbox applies to Bash only. Guide:
+[Claude Code recipe](https://github.com/mupf-dev/ai-gw/blob/main/docs/betrieb/rezept-claude-code.md)
+(German), examples in [config/examples/claude-code](https://github.com/mupf-dev/ai-gw/tree/main/config/examples/claude-code).
+
 ## Next steps {#weiter}
 
 - Set up **sign-in via OIDC** (Microsoft Entra ID, Keycloak or another IdP) and bind roles to IdP

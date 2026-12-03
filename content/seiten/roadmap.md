@@ -1,5 +1,5 @@
 title: Status & Roadmap
-summary: Wo ai-gw Anfang Dezember 2026 steht – Release v0.1.0, Phase 16 „Lauf-Kontrolle“ für Agenten in Arbeit, was umgesetzt ist und welche Themen als Nächstes anstehen.
+summary: Wo ai-gw Anfang Dezember 2026 steht – Release v0.1.0, Phase 16 „Lauf-Kontrolle“ für Agenten auf dem Hauptzweig umgesetzt, was umgesetzt ist und welche Themen als Nächstes anstehen.
 toc: ja
 ---
 ## Stand Anfang Dezember 2026 {#stand}
@@ -14,8 +14,8 @@ unsichtbare Zeichen), Guardrail-Profile, Microsoft Entra ID an vielen Stellen,
 Workload-/Agent-Identitäten (Microsoft Entra Agent ID), die Kostenanalyse mit Budget-Prognose und
 Chargeback-Export, Budgets je Deployment mit Account-Rotation, Sigstore-Signaturen und
 Vier-Augen-Freigabe für WASM-Module, das Container-Image für arm64, das Helm-Chart und die
-Release-Lieferung mit Attestierungen hinzugekommen. Nach dem Release läuft Phase 16
-„Lauf-Kontrolle“ für Agenten ([siehe unten](#phase-16)). Das vollständige
+Release-Lieferung mit Attestierungen hinzugekommen. Nach dem Release ist Phase 16
+„Lauf-Kontrolle“ für Agenten auf dem Hauptzweig umgesetzt worden ([siehe unten](#phase-16)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
 > **Release v0.1.0 veröffentlicht (2026-11-25).** Die erste Version gibt es als Binaries für
@@ -36,8 +36,8 @@ Release-Lieferung mit Attestierungen hinzugekommen. Nach dem Release läuft Phas
 | Limits und Kosten | Anfrage-, Token- und Parallelitäts-Limits, Budgets, Budgets je Deployment mit Account-Rotation, Preise mit Vorschlägen, drei Zähler-Backends, Kostenanalyse mit Prognose und Chargeback-Export |
 | Guardrails | `pii`, `prompt-filter`, `prompt-leak`, `link-guard`, `language`, `schema-guard`, `content-safety`, Profile |
 | Erweiterung | Plugin-Kette, Webhooks, WASM-Plugins in der Sandbox mit Ed25519- oder Sigstore-Signaturen und Vier-Augen-Freigabe |
-| Tools und MCP | MCP-Gateway mit Freigaben, Tool-Inventar, Tool-Richtlinien; nach v0.1.0 auf dem Hauptzweig: eingebauter Server `aigw` mit `web_fetch`, Einstufung der Werkzeuge, Tool-Richtlinien mit Bedingungen auch auf `/mcp` |
-| Agenten-Egress | nach v0.1.0 auf dem Hauptzweig: Egress-Proxy (`CONNECT` ohne TLS-Aufbruch, Domainlisten je Team/Key, SNI-Abgleich, SSRF-Schutz), Rollen `llm`/`mcp`/`egress` für getrennten Betrieb, Laufkennung mit Not-Aus und Laufzustand, Freigabe schreibender Aufrufe, Zeitleiste je Lauf |
+| Tools und MCP | MCP-Gateway mit Freigaben, Tool-Inventar, Tool-Richtlinien; nach v0.1.0 auf dem Hauptzweig: eingebauter Server `aigw` mit `web_fetch`, Einstufung der Werkzeuge, Tool-Richtlinien mit Bedingungen auch auf `/mcp`, Guardrails und Plugins auf Tool-Argumenten und -Ergebnissen |
+| Agenten-Egress | nach v0.1.0 auf dem Hauptzweig: Egress-Proxy (`CONNECT` ohne TLS-Aufbruch, Domainlisten je Team/Key, SNI-Abgleich, SSRF-Schutz), Rollen `llm`/`mcp`/`egress` für getrennten Betrieb, Laufkennung mit Not-Aus und Laufzustand, Freigabe schreibender Aufrufe, Zeitleiste je Lauf, Rezept für Claude Code |
 | Cache | exakt (RAM, Redis) und semantisch (HNSW, pgvector, Redis Search) |
 | Betrieb | Admin-UI, Admin-API (OpenAPI), OIDC und Rollen, GitOps, Audit-Log mit Hash-Kette, Prometheus, OpenTelemetry, Compose, Kubernetes, Helm-Chart |
 | Leistung | Lastmessungen und Vergleich mit LiteLLM unter gleichen Bedingungen ([Messwerte](doku/leistung.html)) |
@@ -61,7 +61,7 @@ Download und Notizen: [Release v0.1.0 auf GitHub](https://github.com/mupf-dev/ai
 
 ## Phase 16: Lauf-Kontrolle {#phase-16}
 
-Ziel der laufenden Phase: Agenten (etwa Claude Code in einer Sandbox) so anbinden, dass jeder
+Ziel der Phase: Agenten (etwa Claude Code in einer Sandbox) so anbinden, dass jeder
 Lauf erkennbar, begrenzbar und nachvollziehbar ist. Das Gateway wird zum Tool-Gateway und
 „Pförtner“ – für Modelle, Werkzeuge und jeden weiteren ausgehenden Verkehr.
 
@@ -76,11 +76,12 @@ Lauf erkennbar, begrenzbar und nachvollziehbar ist. Das Gateway wird zum Tool-Ga
 | Freigabe schreibender Aufrufe, gebunden an einen Hash der Parameter (RFC 8785, SHA-256), Vier-Augen-Prinzip, genau einmal ausgeführt | **umgesetzt** (Hauptzweig) |
 | Traceability-Zeitleiste je Lauf mit Export (JSON/NDJSON) und einem OTel-Trace je Lauf | **umgesetzt** (Hauptzweig) |
 | Admin-UI: Seiten „Läufe“ (mit Not-Aus) und „Freigaben“, Einstufung im MCP-Server-Formular | **umgesetzt** (Hauptzweig) |
-| Prüfung von Tool-Ergebnissen (PII-Maskierung, Signal für eingeschleuste Anweisungen) | in Arbeit |
-| Anbindung von Claude Code (Rezept, Ende-zu-Ende-Test) | in Arbeit |
+| Prüfung von Tool-Argumenten und -Ergebnissen mit Guardrails und Plugins (auch WASM), PII-Maskierung vertraulicher Ergebnisse, Erkennung eingeschleuster Anweisungen als Signal | **umgesetzt** (Hauptzweig) |
+| Anbindung von Claude Code: Rezept, Beispielkonfiguration, Ende-zu-Ende-Test mit dem echten Binary | **umgesetzt** (Hauptzweig) |
 
-Die umgesetzten Teile beschreibt [Agenten kontrolliert anbinden](funktionen.html#agenten); sie
-erscheinen mit dem nächsten Release. Im Egress-Proxy ersetzt die Laufkennung den API-Key in der
+Damit ist die Phase vollständig umgesetzt. Die Bausteine beschreibt
+[Agenten kontrolliert anbinden](funktionen.html#agenten), die Einrichtung
+[Mit Claude Code nutzen](schnellstart.html#claude-code); sie erscheinen mit dem nächsten Release. Im Egress-Proxy ersetzt die Laufkennung den API-Key in der
 Proxy-URL; so hängt auch der übrige ausgehende Verkehr am Laufzustand.
 
 ## Danach {#danach}
@@ -90,8 +91,7 @@ Themen, die in den Konzepten als offen oder „später“ markiert sind – ohne
 - **MCP-Server für die Administration**, erzeugt aus der OpenAPI-Spezifikation, damit Admin-API,
   UI und MCP gleichwertig sind.
 - **MCP-Gateway:** Sessions über mehrere Instanzen, Wiederaufnahme von SSE-Strömen, OAuth zum
-  Upstream, Freigaben auf Ressourcen- und Prompt-Ebene, Plugin-Kette auf Tool-Argumente und
-  -Ergebnisse.
+  Upstream, Freigaben auf Ressourcen- und Prompt-Ebene.
 - **WASM-Plugins:** Sigstore-Prüfung auch für Rekor v2 und RFC-3161-Zeitstempel (TSA), weitere
   Host-Funktionen, asynchrone Ausführung.
 - **Budgets:** ein gemeinsames Budget je Anbieter-Account über mehrere Deployments hinweg (heute

@@ -94,5 +94,6 @@ For this case there are the [tool inventory and tool policies](tool-policies.htm
 ## Open items {#offen}
 
 Sessions across multiple instances (sticky sessions or a shared session store), resumption
-of SSE streams, OAuth to the upstream, grants at resource and prompt level, and the
-plugin chain on tool arguments and results are not yet implemented.
+of SSE streams, OAuth to the upstream and grants at resource and prompt level are not yet implemented. The
+plugin chain on tool arguments and results is implemented on the main branch
+([Connecting agents under control](../features.html#agenten)) and ships with the next release.

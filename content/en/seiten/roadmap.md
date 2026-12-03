@@ -1,5 +1,5 @@
 title: Status & roadmap
-summary: Where ai-gw stands in early December 2026 – release v0.1.0, phase 16 “run control” for agents in progress, what is implemented and which topics come next.
+summary: Where ai-gw stands in early December 2026 – release v0.1.0, phase 16 “run control” for agents implemented on the main branch, what is implemented and which topics come next.
 toc: ja
 de: roadmap
 ---
@@ -15,7 +15,7 @@ guardrail profiles, Microsoft Entra ID in many places, workload/agent identities
 Agent ID), cost analysis with budget forecasts and chargeback export, budgets per deployment with
 account rotation, Sigstore signatures and four-eyes approval for WASM modules, the arm64 container
 image, the Helm chart and release delivery with attestations have been added, among others. After the
-release, phase 16 “run control” for agents is under way ([see below](#phase-16)). The full
+release, phase 16 “run control” for agents has been implemented on the main branch ([see below](#phase-16)). The full
 [changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) is in the repository.
 
 > **Release v0.1.0 published (2026-11-25).** The first version is available as binaries for
@@ -36,8 +36,8 @@ release, phase 16 “run control” for agents is under way ([see below](#phase-
 | Limits and costs | request, token and concurrency limits, budgets, budgets per deployment with account rotation, prices with suggestions, three counter backends, cost analysis with forecasts and chargeback export |
 | Guardrails | `pii`, `prompt-filter`, `prompt-leak`, `link-guard`, `language`, `schema-guard`, `content-safety`, profiles |
 | Extensibility | plugin chain, webhooks, sandboxed WASM plugins with Ed25519 or Sigstore signatures and four-eyes approval |
-| Tools and MCP | MCP gateway with grants, tool inventory, tool policies; on the main branch after v0.1.0: built-in `aigw` server with `web_fetch`, tool classification, tool policies with conditions also on `/mcp` |
-| Agent egress | on the main branch after v0.1.0: egress proxy (`CONNECT` without breaking TLS, domain lists per team/key, SNI matching, SSRF protection), roles `llm`/`mcp`/`egress` for separate operation, run ID with kill switch and run state, approval of writing calls, timeline per run |
+| Tools and MCP | MCP gateway with grants, tool inventory, tool policies; on the main branch after v0.1.0: built-in `aigw` server with `web_fetch`, tool classification, tool policies with conditions also on `/mcp`, guardrails and plugins on tool arguments and results |
+| Agent egress | on the main branch after v0.1.0: egress proxy (`CONNECT` without breaking TLS, domain lists per team/key, SNI matching, SSRF protection), roles `llm`/`mcp`/`egress` for separate operation, run ID with kill switch and run state, approval of writing calls, timeline per run, recipe for Claude Code |
 | Cache | exact (RAM, Redis) and semantic (HNSW, pgvector, Redis Search) |
 | Operations | admin UI, admin API (OpenAPI), OIDC and roles, GitOps, audit log with hash chain, Prometheus, OpenTelemetry, Compose, Kubernetes, Helm chart |
 | Performance | load measurements and a comparison with LiteLLM under equal conditions ([measurements](docs/performance.html)) |
@@ -61,7 +61,7 @@ Downloads and notes: [Release v0.1.0 on GitHub](https://github.com/mupf-dev/ai-g
 
 ## Phase 16: run control {#phase-16}
 
-Goal of the current phase: connect agents (such as Claude Code in a sandbox) so that every run is
+Goal of the phase: connect agents (such as Claude Code in a sandbox) so that every run is
 identifiable, limitable and traceable. The gateway becomes the tool gateway and “gatekeeper” – for
 models, tools and all other outbound traffic.
 
@@ -76,11 +76,12 @@ models, tools and all other outbound traffic.
 | Approval of writing calls, bound to a hash of the parameters (RFC 8785, SHA-256), four-eyes principle, executed exactly once | **implemented** (main branch) |
 | Traceability timeline per run with export (JSON/NDJSON) and one OTel trace per run | **implemented** (main branch) |
 | Admin UI: “Runs” (with kill switch) and “Approvals” pages, classification in the MCP server form | **implemented** (main branch) |
-| Checking of tool results (PII masking, signal for injected instructions) | in progress |
-| Claude Code integration (recipe, end-to-end test) | in progress |
+| Checking of tool arguments and results with guardrails and plugins (WASM included), PII masking of confidential results, detection of injected instructions as a signal | **implemented** (main branch) |
+| Claude Code integration: recipe, example configuration, end-to-end test with the real binary | **implemented** (main branch) |
 
-The implemented parts are described under [Connecting agents under control](features.html#agenten);
-they ship with the next release. In the egress proxy, the run ID replaces the API key in the proxy
+The phase is thus fully implemented. The building blocks are described under
+[Connecting agents under control](features.html#agenten), the setup under
+[Using with Claude Code](quickstart.html#claude-code); they ship with the next release. In the egress proxy, the run ID replaces the API key in the proxy
 URL, so the remaining outbound traffic also depends on the run state.
 
 ## Afterwards {#danach}
@@ -90,7 +91,7 @@ Topics marked as open or “later” in the concept documents – in no fixed or
 - **MCP server for administration**, generated from the OpenAPI specification, so that admin API,
   UI and MCP are on par.
 - **MCP gateway:** sessions across multiple instances, resumption of SSE streams, OAuth to the
-  upstream, grants at resource and prompt level, the plugin chain on tool arguments and results.
+  upstream, grants at resource and prompt level.
 - **WASM plugins:** Sigstore verification for Rekor v2 and RFC 3161 timestamps (TSA) as well,
   more host functions, asynchronous execution.
 - **Budgets:** a shared budget per provider account across several deployments (today the budget
