@@ -168,16 +168,9 @@ content:
   denials, connections through the egress proxy, approvals) – metadata only, no content; a
   database trigger prevents later changes or deletion.
 - **Approval of writing calls, bound to the parameters:** when a rule requires an approval, a
-  request is created with run, tool, classification, rule and the arguments – in canonical form
-  (JSON Canonicalization Scheme, RFC 8785) and with their SHA-256 hash. The agent is told
-  “approval pending”; identical retries do not create a second request. Following the
-  **four-eyes principle**, neither the run's subject nor the key owner may decide. After
-  approval, the identical call executes **exactly once** – with exactly the arguments the human
-  saw, even across several instances. Changed arguments need a new request, revoked or expired
-  runs never execute, open requests expire (default 24 hours). The webhooks
-  `approval.requested` and `approval.decided` – for example to connect a chat or ticket system –
-  carry only the hash and a link, **no arguments**; only those signed in to the admin UI see them.
-  Decisions are recorded in the audit log.
+  human decides on exactly this call with exactly these arguments; afterwards the identical call
+  executes **exactly once**. The agent can wait up to 60 seconds for the decision with the
+  `aigw__approval_status` tool. Flow and rules: [Approvals](#freigaben).
 - **Traceability per run:** a **timeline** links everything that belongs to a run via its run
   ID – run events, LLM calls with model, tokens, costs and guardrail hits, tool calls with
   classification, decision and duration, approvals and egress connections. Runs can be searched
@@ -206,6 +199,50 @@ from the rules on metadata. `resources/read`, `prompts/get` and images or audio 
 are not checked. Claude Code's built-in tools (files, shell, web search) do not go through MCP;
 without a network block that only allows LLM gateway, tool gateway and egress proxy, an agent can
 still reach the internet directly via the shell. Claude Code's sandbox applies to Bash only.
+
+### Approvals {#freigaben}
+
+An approval is required by the tool policy `require-approval` or – in the `strict` profile – by
+the built-in rule “untrusted content read + writing tool”. The flow:
+
+1. **Request:** the agent calls the tool, ai-gw holds the call and creates a request – with run,
+   agent, principal, trigger, tool, classification, rule and the arguments in canonical form
+   (JSON Canonicalization Scheme, RFC 8785) plus their SHA-256 hash. The agent receives
+   “approval pending” with the request ID as the tool result. If it repeats the call unchanged,
+   no second request is created – not even across several instances.
+2. **Notification without arguments:** the webhooks `approval.requested` and
+   `approval.decided` – for example to connect a chat or ticket system – carry only the tool,
+   the hash and a link into the admin UI. Only people signed in there who may read the request
+   in their scope see the arguments.
+3. **Decision:** on the “Approvals” page (or via the admin API) a human approves or rejects the
+   request with a comment. The decision is recorded in the audit log and as an event in the
+   run's timeline; the agent also sees a rejection and its comment.
+4. **Execution exactly once:** when the agent then repeats the **identical** call, ai-gw
+   executes it exactly once – with exactly the arguments the human saw. Changed arguments give a
+   different hash and therefore a new request; so does another identical call after execution.
+
+Instead of retrying blindly, the agent uses the built-in tool **`aigw__approval_status`** to
+check its request and, if it wants, **waits up to 60 seconds** for the decision (long poll,
+`waitSecs`). The tool answers as soon as a decision is made and says whether to repeat the call
+now or not; it never returns arguments or personal data. Across several instances Postgres
+`NOTIFY` wakes the waiting calls; otherwise the tool polls once per second. It only sees
+requests of its own run (without a run ID: of its own key), is itself classified read-only and
+never triggers an approval; waiting calls are limited per instance and per key. A revocation or
+kill switch ends the wait immediately.
+
+**Who may decide:** whoever may manage keys in the request's scope (admin, org admin of the
+organization, team admin of the team). Following the **four-eyes principle**, neither the run's
+principal nor the key owner – compared by user name, ID and e-mail; admin API keys count as the
+person who created them. The UI shows in advance whether you may decide; the server checks
+anyway.
+
+**Expiry and revocation:** open requests, and approved ones not yet executed, expire after 24
+hours (configurable from one minute to seven days, never longer than the run). Revoked or
+expired runs never execute.
+
+**Limits:** waiting for the decision is now built in with `aigw__approval_status`; an approval is
+single-stage, though – one person decides. Multi-stage approvals (two people in sequence) are
+not implemented yet. Arguments in the webhook are deliberately not available.
 
 ## Agent and workload identities {#identitaeten}
 

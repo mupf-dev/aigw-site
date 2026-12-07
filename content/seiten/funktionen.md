@@ -174,17 +174,10 @@ Laufzustand), nie nach Inhalten:
   Egress-Proxy, Freigaben) – nur Metadaten, keine Inhalte; ein Datenbank-Trigger verhindert
   nachträgliches Ändern oder Löschen.
 - **Freigabe schreibender Aufrufe, gebunden an die Parameter:** Verlangt eine Regel eine
-  Freigabe, entsteht ein Antrag mit Lauf, Werkzeug, Einstufung, Regel und den Argumenten – in
-  kanonischer Form (JSON Canonicalization Scheme, RFC 8785) und mit ihrem SHA-256-Hash. Der Agent
-  erfährt „Freigabe ausstehend“; identische Wiederholungen erzeugen keinen zweiten Antrag.
-  Entscheiden darf nach dem **Vier-Augen-Prinzip** weder das Subjekt des Laufs noch der Inhaber
-  des Keys. Nach der Freigabe führt der identische Aufruf **genau einmal** aus – mit genau den
-  Argumenten, die der Mensch gesehen hat, auch über mehrere Instanzen hinweg. Geänderte
-  Argumente brauchen einen neuen Antrag, gesperrte oder abgelaufene Läufe führen nie aus, offene
-  Anträge verfallen (Standard 24 Stunden). Die Webhooks `approval.requested` und
-  `approval.decided` – etwa für eine Anbindung an Chat oder Ticketsystem – tragen nur Hash und
-  Link, **keine Argumente**; die sieht nur, wer in der Admin-UI angemeldet ist. Entscheidungen
-  stehen im Audit-Log.
+  Freigabe, entscheidet ein Mensch über genau diesen Aufruf mit genau diesen Argumenten; danach
+  führt der identische Aufruf **genau einmal** aus. Der Agent kann mit dem Werkzeug
+  `aigw__approval_status` bis zu 60 Sekunden auf die Entscheidung warten. Ablauf und Regeln:
+  [Freigaben](#freigaben).
 - **Traceability je Lauf:** Eine **Zeitleiste** verknüpft über die Lauf-ID alles, was zu einem
   Lauf gehört – Lauf-Ereignisse, LLM-Aufrufe mit Modell, Tokens, Kosten und Guardrail-Treffern,
   Tool-Aufrufe mit Einstufung, Entscheidung und Dauer, Freigaben und Egress-Verbindungen.
@@ -215,6 +208,52 @@ Schutzwirkung kommt aus den Regeln auf Metadaten. Nicht geprüft werden `resourc
 Code (Dateien, Shell, Websuche) laufen nicht über MCP; ohne Netzsperre auf LLM-Gateway,
 Tool-Gateway und Egress-Proxy erreicht ein Agent per Shell weiter direkt das Internet. Die
 Sandbox von Claude Code gilt nur für Bash.
+
+### Freigaben {#freigaben}
+
+Eine Freigabe verlangt die Tool-Richtlinie `require-approval` oder – im Profil `strict` – die
+eingebaute Regel „fremde Inhalte gelesen + schreibendes Werkzeug“. Der Ablauf:
+
+1. **Antrag:** Der Agent ruft das Werkzeug auf, ai-gw hält den Aufruf an und legt einen Antrag
+   an – mit Lauf, Agent, Auftraggeber, Auslöser, Werkzeug, Einstufung, Regel und den Argumenten
+   in kanonischer Form (JSON Canonicalization Scheme, RFC 8785) samt SHA-256-Hash. Der Agent
+   erhält als Tool-Ergebnis „Freigabe ausstehend“ mit der Antragsnummer. Wiederholt er den
+   Aufruf unverändert, entsteht kein zweiter Antrag – auch nicht über mehrere Instanzen.
+2. **Benachrichtigung ohne Argumente:** Die Webhooks `approval.requested` und
+   `approval.decided` – etwa für eine Anbindung an Chat oder Ticketsystem – tragen nur Werkzeug,
+   Hash und einen Link in die Admin-UI. Die Argumente sieht nur, wer dort angemeldet ist und
+   den Antrag im eigenen Bereich lesen darf.
+3. **Entscheidung:** Auf der Seite „Freigaben“ (oder per Admin-API) gibt ein Mensch den Antrag
+   mit Kommentar frei oder lehnt ihn ab. Die Entscheidung steht im Audit-Log und als Ereignis
+   in der Zeitleiste des Laufs; eine Ablehnung samt Kommentar sieht auch der Agent.
+4. **Ausführung genau einmal:** Wiederholt der Agent danach den **identischen** Aufruf, führt
+   ai-gw ihn genau einmal aus – mit genau den Argumenten, die der Mensch gesehen hat. Geänderte
+   Argumente ergeben einen anderen Hash und damit einen neuen Antrag; ein weiterer identischer
+   Aufruf nach der Ausführung ebenso.
+
+Statt blind zu wiederholen, fragt der Agent mit dem eingebauten Werkzeug
+**`aigw__approval_status`** den Stand seines Antrags ab und **wartet auf Wunsch bis zu 60
+Sekunden** auf die Entscheidung (Long-Poll, `waitSecs`). Das Werkzeug antwortet sofort, sobald
+entschieden ist, und sagt, ob der Aufruf jetzt zu wiederholen ist oder nicht; Argumente und
+Personenangaben gibt es nicht heraus. Zwischen mehreren Instanzen weckt Postgres `NOTIFY` die
+Wartenden, sonst fragt das Werkzeug im Sekundentakt ab. Es sieht nur Anträge des eigenen Laufs
+(ohne Laufkennung: des eigenen Keys), ist selbst nur lesend eingestuft und löst nie eine
+Freigabe aus; Wartende sind je Instanz und je Key begrenzt. Eine Sperre oder ein Not-Aus beendet
+das Warten sofort.
+
+**Wer entscheiden darf:** wer Keys im Bereich des Antrags verwalten darf (Admin, Org-Admin der
+Organisation, Team-Admin des Teams). Nach dem **Vier-Augen-Prinzip** weder der Auftraggeber des
+Laufs noch der Inhaber des Keys – verglichen mit Nutzername, Kennung und E-Mail; Admin-API-Keys
+zählen als die Person, die sie angelegt hat. Die UI zeigt vorab, ob man entscheiden darf; der
+Server prüft trotzdem.
+
+**Verfall und Sperre:** Offene und freigegebene, aber noch nicht ausgeführte Anträge verfallen
+nach 24 Stunden (einstellbar von einer Minute bis sieben Tage, nie länger als der Lauf).
+Gesperrte oder abgelaufene Läufe führen nie aus.
+
+**Grenzen:** Das Warten auf die Entscheidung ist mit `aigw__approval_status` jetzt eingebaut;
+eine Freigabe ist aber einstufig – eine Person entscheidet. Mehrstufige Freigaben (zwei Personen
+nacheinander) sind noch nicht umgesetzt. Argumente im Webhook gibt es bewusst nicht.
 
 ## Agent- und Workload-Identitäten {#identitaeten}
 

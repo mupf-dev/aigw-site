@@ -83,6 +83,9 @@ Tool im Kontext der Anfrage:
    (Key vor Modellgruppe vor Team vor Organisation vor global); auf gleicher Ebene die strengere.
 3. Ohne solche Richtlinie greift eine passende `require-approval`-Richtlinie: Das Tool ist nicht
    freigegeben, bis eine `allow`-Richtlinie es erfasst.
+   Auf dem Tool-Gateway `/mcp` entsteht stattdessen ein Freigabeantrag für genau diesen Aufruf;
+   der Agent kann mit `aigw__approval_status` auf die Entscheidung warten
+   ([Freigaben](../funktionen.html#freigaben)).
 4. Sonst ist das Tool erlaubt. `observe` ändert nichts, protokolliert aber und zählt.
 
 | Wirkung | Anfrage | Antwort |

@@ -1,5 +1,5 @@
 title: The admin UI
-summary: Screenshots of the ai-gw admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log and command palette.
+summary: Screenshots of the ai-gw admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log, command palette, agent runs and approvals.
 wide: ja
 de: oberflaeche
 ---
@@ -7,7 +7,7 @@ de: oberflaeche
 <p class="shot-intro">The admin UI is a Svelte 5 application embedded in the binary and served by the control plane (default port 4001, path <code>/admin/</code>). It uses only the public admin API – everything shown here also works via the API or as YAML. The screenshots come from the real UI; organizations, teams, keys and figures are fictitious sample or test data.</p>
 :::
 
-> **Pre-release – the UI may change.** The screenshots show the state of development in November 2026. The UI is currently in German.
+> **Pre-release – the UI may change.** The screenshots show the state of development in November 2026; agent runs and approvals in December 2026 (main branch, next release). The UI is currently in German.
 
 ## Overview {#uebersicht}
 
@@ -101,6 +101,52 @@ Ctrl+K jumps to pages, actions, models or keys – without leaving the keyboard.
 </figure>
 :::
 
-## Runs and approvals {#laeufe}
+## Agent runs and approvals {#laeufe}
 
-On the main branch, next release – no screenshots yet: the **“Runs”** page lists agent runs with search by trigger, agent and period, with state and flags, revocation per run and a kill switch per key or team; the run detail shows the timeline of LLM and tool calls, approvals and egress connections, exportable as JSON or NDJSON. The **“Approvals”** page shows open requests for writing tool calls with readable arguments, hash and expiry; approving or rejecting takes a comment and follows the four-eyes principle. Tool classification is maintained in the MCP server form. More under [Connecting agents under control](features.html#agenten).
+Every agent run with a run ID appears on the **“Runs”** page – with state, flags (“untrusted content read”, “confidential content read”, denials), agent, principal, trigger and key. You can search by trigger (for example all runs for a ticket), agent or period; a single run can be revoked, and the kill switch revokes all runs of a key or team. On the main branch, next release.
+
+::: html
+<figure class="shot">
+  <img src="../assets/img/ui/laeufe-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="“Runs” page of the fictitious Acme GmbH with six agent runs: two active claude-code runs for tickets OPS-1241 and OPS-1234, marked tainted with one denial each; an active invoice-checker run triggered by webhook, marked sensitive; a revoked support assistant run from an e-mail, tainted and sensitive with two denials; two expired runs. Each run shows trigger, key, team, number of LLM and tool calls and a revoke action; at the top the kill switch button. The UI is in German.">
+  <figcaption>Runs with state and flags, revocation per run and kill switch (sample data).</figcaption>
+</figure>
+:::
+
+The run detail shows the **timeline**: issuing of the run ID, state changes, LLM calls with model, tokens, costs and guardrail hits, tool calls with classification and duration, connections through the egress proxy, denials and the whole path of an approval – requested, decided, executed exactly once. Each entry links to the log detail or the request; the timeline can be exported as JSON or NDJSON.
+
+::: html
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/ui/lauf-detail-dunkel.webp" width="1200" height="973">
+    <img src="../assets/img/ui/lauf-detail-hell.webp" width="1200" height="973" loading="lazy" decoding="async" alt="Run detail of the claude-code agent for ticket OPS-1234, state active and tainted, with 13 events: run ID issued, state tainted from the trigger, LLM calls to claude-sonnet with tokens, cost and one PII hit, tool calls jira get_issue and github get_file_contents with classification, an allowed egress connection to pypi.org and a denied one to paste.example.net, the denial of github create_pull_request by rule builtin:tainted-write, then approval requested, approved by an administrator with a comment and executed, and finally another LLM call. At the top export as NDJSON or JSON and the revoke button.">
+  </picture>
+  <figcaption>Timeline of a run: from the ticket through tool calls and egress to the executed approval.</figcaption>
+</figure>
+:::
+
+The **“Approvals”** page shows open requests with run, agent, principal, trigger, rule, classification, the arguments in canonical form and their SHA-256 hash. Approving or rejecting takes a comment; an approval applies exactly once to exactly these arguments. The run's principal and the key owner cannot decide (four-eyes principle). The agent can wait for the decision with `aigw__approval_status`. More under [Approvals](features.html#freigaben).
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/ui/freigaben-dunkel.webp" width="1200" height="750">
+    <img src="../assets/img/ui/freigaben-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="“Approvals” page, “Open” tab with one request for github__create_pull_request, waiting for approval, 24 hours left: run, agent claude-code on behalf of a developer, trigger OPS-1241, key ci-agent in team platform, rule builtin:tainted-write, classification internal and write, SHA-256 hash; on the right the arguments as JSON with repository acme/billing-service, branch, title and draft flag; at the bottom the reject and approve buttons.">
+  </picture>
+  <figcaption>Open request with readable arguments and hash.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="../assets/img/ui/freigabe-dialog-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="“Approve tool call” dialog for github__create_pull_request with the note that the approval applies exactly once and only to these arguments, the arguments with their SHA-256 and a comment field reading “Diff checked, draft PR only – ok.” in German; the comment goes to the audit log and the approval.decided webhook.">
+  <figcaption>Decision with a comment – recorded in the audit log and the timeline.</figcaption>
+</figure>
+</div>
+:::
+
+How trustworthy a tool's content is and what it affects is set in the **MCP server** form: a default for the server and rules per tool pattern. The list shows the classification per server.
+
+::: html
+<figure class="shot">
+  <img src="../assets/img/ui/mcp-einstufung-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Edit MCP server jira dialog with sign-in via a secret and the section for tool classification (run control): default source untrusted, default effect write, one rule for the patterns get_* and search_* with effect read. In the background the server list with github, jira, erp, crm and the built-in server aigw with their classification.">
+  <figcaption>Tool classification per MCP server: source and effect, rules per tool pattern.</figcaption>
+</figure>
+:::

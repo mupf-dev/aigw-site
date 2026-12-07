@@ -1,12 +1,12 @@
 title: Die Oberfläche
-summary: Aufnahmen der Admin-UI von ai-gw – Übersicht, Modellgruppen und Routing, Keys, Log-Explorer, Guardrail-Profile, YAML-Import, Audit-Log und Befehlspalette.
+summary: Aufnahmen der Admin-UI von ai-gw – Übersicht, Modellgruppen und Routing, Keys, Log-Explorer, Guardrail-Profile, YAML-Import, Audit-Log, Befehlspalette, Agenten-Läufe und Freigaben.
 wide: ja
 ---
 ::: html
 <p class="shot-intro">Die Admin-UI ist eine Svelte-5-Anwendung, die fest in das Binary eingebettet ist und von der Steuerebene (Standard-Port 4001, Pfad <code>/admin/</code>) ausgeliefert wird. Sie nutzt ausschließlich die öffentliche Admin-API – alles, was hier zu sehen ist, geht auch per API oder als YAML. Die Aufnahmen stammen aus der echten Oberfläche; Organisationen, Teams, Keys und Zahlen sind fiktive Beispiel- oder Testdaten.</p>
 :::
 
-> **Vorabversion – die Oberfläche kann sich ändern.** Die Aufnahmen zeigen den Entwicklungsstand vom November 2026. Die Oberfläche ist derzeit deutschsprachig.
+> **Vorabversion – die Oberfläche kann sich ändern.** Die Aufnahmen zeigen den Entwicklungsstand vom November 2026, Agenten-Läufe und Freigaben den vom Dezember 2026 (Hauptzweig, nächster Release). Die Oberfläche ist derzeit deutschsprachig.
 
 ## Übersicht {#uebersicht}
 
@@ -100,6 +100,52 @@ Mit Strg+K springt man zu Seiten, Aktionen, Modellen oder Keys – ohne die Hand
 </figure>
 :::
 
-## Läufe und Freigaben {#laeufe}
+## Agenten-Läufe und Freigaben {#laeufe}
 
-Auf dem Hauptzweig, nächster Release – noch ohne Aufnahmen: Die Seite **„Läufe“** listet Agentenläufe mit Suche nach Auslöser, Agent und Zeitraum, mit Zustand und Flags, Sperren je Lauf und Not-Aus je Key oder Team; das Lauf-Detail zeigt die Zeitleiste aus LLM- und Tool-Aufrufen, Freigaben und Egress-Verbindungen, exportierbar als JSON oder NDJSON. Die Seite **„Freigaben“** zeigt offene Anträge schreibender Werkzeugaufrufe mit lesbaren Argumenten, Hash und Ablauf; Freigeben oder Ablehnen geht mit Kommentar nach dem Vier-Augen-Prinzip. Im Formular des MCP-Servers wird die Einstufung der Werkzeuge gepflegt. Mehr unter [Agenten kontrolliert anbinden](funktionen.html#agenten).
+Jeder Agentenlauf mit Laufkennung erscheint auf der Seite **„Läufe“** – mit Zustand, Flags („fremde Inhalte gelesen“, „vertrauliche Inhalte gelesen“, Ablehnungen), Agent, Auftraggeber, Auslöser und Key. Gesucht wird nach Auslöser (etwa allen Läufen zu einem Ticket), Agent oder Zeitraum; ein Lauf lässt sich einzeln sperren, der Not-Aus sperrt alle Läufe eines Keys oder Teams. Auf dem Hauptzweig, nächster Release.
+
+::: html
+<figure class="shot">
+  <img src="assets/img/ui/laeufe-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Seite „Läufe“ der fiktiven Acme GmbH mit sechs Agentenläufen: zwei aktive Läufe von claude-code zu den Tickets OPS-1241 und OPS-1234, markiert als tainted mit je einer Ablehnung; ein aktiver Lauf invoice-checker per Webhook, markiert als sensitive; ein gesperrter Lauf support-assistent aus einer Mail, tainted und sensitive mit zwei Ablehnungen; zwei abgelaufene Läufe. Je Lauf Auslöser, Key, Team, Zahl der LLM- und Tool-Aufrufe und die Aktion „Sperren“, oben der Knopf „Not-Aus“.">
+  <figcaption>Läufe mit Zustand und Flags, Sperren je Lauf und Not-Aus (Beispieldaten).</figcaption>
+</figure>
+:::
+
+Das Lauf-Detail zeigt die **Zeitleiste**: Ausstellung der Laufkennung, Zustandswechsel, LLM-Aufrufe mit Modell, Tokens, Kosten und Guardrail-Treffern, Tool-Aufrufe mit Einstufung und Dauer, Verbindungen über den Egress-Proxy, Ablehnungen und den ganzen Weg einer Freigabe – beantragt, entschieden, genau einmal ausgeführt. Jeder Eintrag führt zum Log-Detail bzw. zum Antrag; die Zeitleiste lässt sich als JSON oder NDJSON exportieren.
+
+::: html
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/img/ui/lauf-detail-dunkel.webp" width="1200" height="973">
+    <img src="assets/img/ui/lauf-detail-hell.webp" width="1200" height="973" loading="lazy" decoding="async" alt="Lauf-Detail des Agenten claude-code zum Ticket OPS-1234, Zustand aktiv und tainted, mit 13 Ereignissen: Laufkennung ausgestellt, Zustand tainted durch den Auslöser, LLM-Aufrufe an claude-sonnet mit Tokens, Kosten und einem PII-Treffer, Tool-Aufrufe jira get_issue und github get_file_contents mit Einstufung, eine erlaubte Egress-Verbindung zu pypi.org und eine abgelehnte zu paste.example.net, die Ablehnung von github create_pull_request mit Regel builtin:tainted-write, danach Freigabe beantragt, freigegeben von einer Administratorin mit Kommentar und ausgeführt, zum Schluss ein weiterer LLM-Aufruf. Oben Export als NDJSON oder JSON und der Knopf „Sperren“.">
+  </picture>
+  <figcaption>Zeitleiste eines Laufs: vom Ticket über Tool-Aufrufe und Egress bis zur ausgeführten Freigabe.</figcaption>
+</figure>
+:::
+
+Die Seite **„Freigaben“** zeigt offene Anträge mit Lauf, Agent, Auftraggeber, Auslöser, Regel, Einstufung, den Argumenten in kanonischer Form und ihrem SHA-256-Hash. Freigeben oder Ablehnen geht mit Kommentar; die Freigabe gilt genau einmal für genau diese Argumente. Wer Auftraggeber des Laufs oder Inhaber des Keys ist, kann nicht entscheiden (Vier-Augen-Prinzip). Der Agent kann mit `aigw__approval_status` auf die Entscheidung warten. Mehr unter [Freigaben](funktionen.html#freigaben).
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/img/ui/freigaben-dunkel.webp" width="1200" height="750">
+    <img src="assets/img/ui/freigaben-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Seite „Freigaben“, Reiter „Offen“ mit einem Antrag für github__create_pull_request, wartet auf Freigabe, noch 24 Stunden: Lauf, Agent claude-code im Auftrag eines Entwicklers, Auslöser OPS-1241, Key ci-agent im Team platform, Regel builtin:tainted-write, Einstufung internal und write, SHA-256-Hash; rechts die Argumente als JSON mit Repository acme/billing-service, Branch, Titel und Draft-Status; unten die Knöpfe „Ablehnen“ und „Freigeben“.">
+  </picture>
+  <figcaption>Offener Antrag mit lesbaren Argumenten und Hash.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="assets/img/ui/freigabe-dialog-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Dialog „Tool-Aufruf freigeben“ für github__create_pull_request mit dem Hinweis, dass die Freigabe genau einmal und nur für diese Argumente gilt, den Argumenten samt SHA-256 und einem Kommentarfeld mit „Diff geprüft, nur Draft-PR – ok.“; Kommentar geht in Audit-Log und Webhook approval.decided.">
+  <figcaption>Entscheidung mit Kommentar – sie landet im Audit-Log und in der Zeitleiste.</figcaption>
+</figure>
+</div>
+:::
+
+Wie vertrauenswürdig die Inhalte eines Werkzeugs sind und was es bewirkt, steht im Formular des **MCP-Servers**: ein Standard für den Server und Regeln je Tool-Muster. Die Liste zeigt die Einstufung je Server.
+
+::: html
+<figure class="shot">
+  <img src="assets/img/ui/mcp-einstufung-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Dialog „MCP-Server jira bearbeiten“ mit Anmeldung über ein Secret und dem Abschnitt „Einstufung der Tools (Lauf-Kontrolle)“: Standardquelle untrusted, Standardwirkung write, eine Regel für die Muster get_* und search_* mit Wirkung read. Im Hintergrund die Serverliste mit github, jira, erp, crm und dem eingebauten Server aigw samt Einstufung.">
+  <figcaption>Einstufung der Werkzeuge je MCP-Server: Quelle und Wirkung, Regeln je Tool-Muster.</figcaption>
+</figure>
+:::

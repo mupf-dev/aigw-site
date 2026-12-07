@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The admin UI · ai-gw</title>
-<meta name="description" content="Screenshots of the ai-gw admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log and command palette.">
+<meta name="description" content="Screenshots of the ai-gw admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log, command palette, agent runs and approvals.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ai-gw">
 <meta property="og:title" content="The admin UI · ai-gw">
-<meta property="og:description" content="Screenshots of the ai-gw admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log and command palette.">
+<meta property="og:description" content="Screenshots of the ai-gw admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log, command palette, agent runs and approvals.">
 <meta property="og:image" content="https://mupf-dev.github.io/aigw-site/assets/img/ui/uebersicht-dunkel.webp">
 <meta property="og:locale" content="en_US">
 <meta name="theme-color" content="#0e1115">
@@ -39,8 +39,8 @@
   </div>
 </header>
 <main id="inhalt" tabindex="-1">
-<header class="page-head"><div class="wrap"><p class="eyebrow">AI-Gateway</p><h1>The admin UI</h1><p class="lead">Screenshots of the ai-gw admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log and command palette.</p></div></header><div class="page"><div class="content"><article class="doc"><p class="shot-intro">The admin UI is a Svelte 5 application embedded in the binary and served by the control plane (default port 4001, path <code>/admin/</code>). It uses only the public admin API – everything shown here also works via the API or as YAML. The screenshots come from the real UI; organizations, teams, keys and figures are fictitious sample or test data.</p>
-<blockquote><p><strong>Pre-release – the UI may change.</strong> The screenshots show the state of development in November 2026. The UI is currently in German.</p></blockquote>
+<header class="page-head"><div class="wrap"><p class="eyebrow">AI-Gateway</p><h1>The admin UI</h1><p class="lead">Screenshots of the ai-gw admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log, command palette, agent runs and approvals.</p></div></header><div class="page"><div class="content"><article class="doc"><p class="shot-intro">The admin UI is a Svelte 5 application embedded in the binary and served by the control plane (default port 4001, path <code>/admin/</code>). It uses only the public admin API – everything shown here also works via the API or as YAML. The screenshots come from the real UI; organizations, teams, keys and figures are fictitious sample or test data.</p>
+<blockquote><p><strong>Pre-release – the UI may change.</strong> The screenshots show the state of development in November 2026; agent runs and approvals in December 2026 (main branch, next release). The UI is currently in German.</p></blockquote>
 <h2 id="uebersicht">Overview<a class="anchor" href="#uebersicht" aria-label="Link to this section">#</a></h2>
 <p>Requests, tokens, cost, p95 latency, error rate and cache hits for the selected period, with a time series, top model groups, provider traffic share and health, and the latest errors.</p>
 <figure class="shot">
@@ -98,8 +98,39 @@
   <img src="../assets/img/ui/befehlspalette-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Open command palette above the overview with a search field for pages, actions, models or keys and a list of pages from overview to logs.">
   <figcaption>Command palette (Ctrl+K).</figcaption>
 </figure>
-<h2 id="laeufe">Runs and approvals<a class="anchor" href="#laeufe" aria-label="Link to this section">#</a></h2>
-<p>On the main branch, next release – no screenshots yet: the <strong>“Runs”</strong> page lists agent runs with search by trigger, agent and period, with state and flags, revocation per run and a kill switch per key or team; the run detail shows the timeline of LLM and tool calls, approvals and egress connections, exportable as JSON or NDJSON. The <strong>“Approvals”</strong> page shows open requests for writing tool calls with readable arguments, hash and expiry; approving or rejecting takes a comment and follows the four-eyes principle. Tool classification is maintained in the MCP server form. More under <a href="features.html#agenten">Connecting agents under control</a>.</p></article></div></div>
+<h2 id="laeufe">Agent runs and approvals<a class="anchor" href="#laeufe" aria-label="Link to this section">#</a></h2>
+<p>Every agent run with a run ID appears on the <strong>“Runs”</strong> page – with state, flags (“untrusted content read”, “confidential content read”, denials), agent, principal, trigger and key. You can search by trigger (for example all runs for a ticket), agent or period; a single run can be revoked, and the kill switch revokes all runs of a key or team. On the main branch, next release.</p>
+<figure class="shot">
+  <img src="../assets/img/ui/laeufe-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="“Runs” page of the fictitious Acme GmbH with six agent runs: two active claude-code runs for tickets OPS-1241 and OPS-1234, marked tainted with one denial each; an active invoice-checker run triggered by webhook, marked sensitive; a revoked support assistant run from an e-mail, tainted and sensitive with two denials; two expired runs. Each run shows trigger, key, team, number of LLM and tool calls and a revoke action; at the top the kill switch button. The UI is in German.">
+  <figcaption>Runs with state and flags, revocation per run and kill switch (sample data).</figcaption>
+</figure>
+<p>The run detail shows the <strong>timeline</strong>: issuing of the run ID, state changes, LLM calls with model, tokens, costs and guardrail hits, tool calls with classification and duration, connections through the egress proxy, denials and the whole path of an approval – requested, decided, executed exactly once. Each entry links to the log detail or the request; the timeline can be exported as JSON or NDJSON.</p>
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/ui/lauf-detail-dunkel.webp" width="1200" height="973">
+    <img src="../assets/img/ui/lauf-detail-hell.webp" width="1200" height="973" loading="lazy" decoding="async" alt="Run detail of the claude-code agent for ticket OPS-1234, state active and tainted, with 13 events: run ID issued, state tainted from the trigger, LLM calls to claude-sonnet with tokens, cost and one PII hit, tool calls jira get_issue and github get_file_contents with classification, an allowed egress connection to pypi.org and a denied one to paste.example.net, the denial of github create_pull_request by rule builtin:tainted-write, then approval requested, approved by an administrator with a comment and executed, and finally another LLM call. At the top export as NDJSON or JSON and the revoke button.">
+  </picture>
+  <figcaption>Timeline of a run: from the ticket through tool calls and egress to the executed approval.</figcaption>
+</figure>
+<p>The <strong>“Approvals”</strong> page shows open requests with run, agent, principal, trigger, rule, classification, the arguments in canonical form and their SHA-256 hash. Approving or rejecting takes a comment; an approval applies exactly once to exactly these arguments. The run's principal and the key owner cannot decide (four-eyes principle). The agent can wait for the decision with <code>aigw__approval_status</code>. More under <a href="features.html#freigaben">Approvals</a>.</p>
+<div class="shot-grid">
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/ui/freigaben-dunkel.webp" width="1200" height="750">
+    <img src="../assets/img/ui/freigaben-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="“Approvals” page, “Open” tab with one request for github__create_pull_request, waiting for approval, 24 hours left: run, agent claude-code on behalf of a developer, trigger OPS-1241, key ci-agent in team platform, rule builtin:tainted-write, classification internal and write, SHA-256 hash; on the right the arguments as JSON with repository acme/billing-service, branch, title and draft flag; at the bottom the reject and approve buttons.">
+  </picture>
+  <figcaption>Open request with readable arguments and hash.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="../assets/img/ui/freigabe-dialog-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="“Approve tool call” dialog for github__create_pull_request with the note that the approval applies exactly once and only to these arguments, the arguments with their SHA-256 and a comment field reading “Diff checked, draft PR only – ok.” in German; the comment goes to the audit log and the approval.decided webhook.">
+  <figcaption>Decision with a comment – recorded in the audit log and the timeline.</figcaption>
+</figure>
+</div>
+<p>How trustworthy a tool's content is and what it affects is set in the <strong>MCP server</strong> form: a default for the server and rules per tool pattern. The list shows the classification per server.</p>
+<figure class="shot">
+  <img src="../assets/img/ui/mcp-einstufung-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Edit MCP server jira dialog with sign-in via a secret and the section for tool classification (run control): default source untrusted, default effect write, one rule for the patterns get_* and search_* with effect read. In the background the server list with github, jira, erp, crm and the built-in server aigw with their classification.">
+  <figcaption>Tool classification per MCP server: source and effect, rules per tool pattern.</figcaption>
+</figure></article></div></div>
 </main>
 <footer class="site-footer">
   <div class="bar">

@@ -74,13 +74,14 @@ models, tools and all other outbound traffic.
 | Classification of tools (origin of content, external effect) | **implemented** (main branch) |
 | Run state – untrusted or confidential content read – with rules, `strict` profile, exfiltration block for confidential runs, denials as security events | **implemented** (main branch) |
 | Approval of writing calls, bound to a hash of the parameters (RFC 8785, SHA-256), four-eyes principle, executed exactly once | **implemented** (main branch) |
+| Tool `aigw__approval_status`: the agent checks its approval and waits up to 60 s for the decision (long poll, across instances via Postgres `NOTIFY`) | **implemented** (main branch) |
 | Traceability timeline per run with export (JSON/NDJSON) and one OTel trace per run | **implemented** (main branch) |
 | Admin UI: “Runs” (with kill switch) and “Approvals” pages, classification in the MCP server form | **implemented** (main branch) |
 | Checking of tool arguments and results with guardrails and plugins (WASM included), PII masking of confidential results, detection of injected instructions as a signal | **implemented** (main branch) |
 | Claude Code integration: recipe, example configuration, end-to-end test with the real binary | **implemented** (main branch) |
 
 The phase is thus fully implemented. The building blocks are described under
-[Connecting agents under control](features.html#agenten), the setup under
+[Connecting agents under control](features.html#agenten) and [Approvals](features.html#freigaben), the setup under
 [Using with Claude Code](quickstart.html#claude-code); they ship with the next release. In the egress proxy, the run ID replaces the API key in the proxy
 URL, so the remaining outbound traffic also depends on the run state.
 

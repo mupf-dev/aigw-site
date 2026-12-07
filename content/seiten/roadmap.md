@@ -74,13 +74,14 @@ Lauf erkennbar, begrenzbar und nachvollziehbar ist. Das Gateway wird zum Tool-Ga
 | Einstufung der Werkzeuge (Herkunft der Inhalte, Wirkung nach außen) | **umgesetzt** (Hauptzweig) |
 | Laufzustand – fremde oder vertrauliche Inhalte gelesen – mit Regeln, Profil `strict`, Abflusssperre für vertrauliche Läufe, Ablehnungen als Sicherheitsereignis | **umgesetzt** (Hauptzweig) |
 | Freigabe schreibender Aufrufe, gebunden an einen Hash der Parameter (RFC 8785, SHA-256), Vier-Augen-Prinzip, genau einmal ausgeführt | **umgesetzt** (Hauptzweig) |
+| Werkzeug `aigw__approval_status`: Agent fragt den Stand seiner Freigabe ab und wartet bis zu 60 s auf die Entscheidung (Long-Poll, über Instanzen per Postgres `NOTIFY`) | **umgesetzt** (Hauptzweig) |
 | Traceability-Zeitleiste je Lauf mit Export (JSON/NDJSON) und einem OTel-Trace je Lauf | **umgesetzt** (Hauptzweig) |
 | Admin-UI: Seiten „Läufe“ (mit Not-Aus) und „Freigaben“, Einstufung im MCP-Server-Formular | **umgesetzt** (Hauptzweig) |
 | Prüfung von Tool-Argumenten und -Ergebnissen mit Guardrails und Plugins (auch WASM), PII-Maskierung vertraulicher Ergebnisse, Erkennung eingeschleuster Anweisungen als Signal | **umgesetzt** (Hauptzweig) |
 | Anbindung von Claude Code: Rezept, Beispielkonfiguration, Ende-zu-Ende-Test mit dem echten Binary | **umgesetzt** (Hauptzweig) |
 
 Damit ist die Phase vollständig umgesetzt. Die Bausteine beschreibt
-[Agenten kontrolliert anbinden](funktionen.html#agenten), die Einrichtung
+[Agenten kontrolliert anbinden](funktionen.html#agenten) und [Freigaben](funktionen.html#freigaben), die Einrichtung
 [Mit Claude Code nutzen](schnellstart.html#claude-code); sie erscheinen mit dem nächsten Release. Im Egress-Proxy ersetzt die Laufkennung den API-Key in der
 Proxy-URL; so hängt auch der übrige ausgehende Verkehr am Laufzustand.
 

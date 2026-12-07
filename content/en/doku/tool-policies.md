@@ -84,6 +84,9 @@ tool in the context of the request:
    (key before model group before team before organization before global); at the same level, the stricter one.
 3. Without such a policy, a matching `require-approval` policy applies: the tool is not
    approved until an `allow` policy covers it.
+   On the tool gateway `/mcp`, an approval request for exactly this call is created instead;
+   the agent can wait for the decision with `aigw__approval_status`
+   ([Approvals](../features.html#freigaben)).
 4. Otherwise the tool is allowed. `observe` changes nothing, but logs and counts.
 
 | Effect | Request | Response |
