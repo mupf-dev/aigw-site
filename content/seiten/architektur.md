@@ -31,8 +31,7 @@ Die Trennung erlaubt, die Steuerebene nur im Verwaltungsnetz zu veröffentlichen
 tokio mit hyper (HTTP/1.1 und HTTP/2) und rustls; zu den Anbietern hält ai-gw je Endpunkt einen
 eigenen Verbindungspool mit Keep-Alive und HTTP/2.
 
-Für Agenten-Umgebungen kommt ein **dritter, optionaler Listener** hinzu (auf dem Hauptzweig,
-nach v0.1.0):
+Für Agenten-Umgebungen kommt ein **dritter, optionaler Listener** hinzu (seit v0.2.1):
 
 - **Egress-Proxy** (Standard `:4003`, standardmäßig aus): Forward-Proxy für HTTP `CONNECT` ohne
   TLS-Aufbruch und einfaches HTTP, mit Domainregeln je Team und Key, SNI-Abgleich und

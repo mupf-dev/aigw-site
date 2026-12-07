@@ -95,5 +95,5 @@ For this case there are the [tool inventory and tool policies](tool-policies.htm
 
 Sessions across multiple instances (sticky sessions or a shared session store), resumption
 of SSE streams, OAuth to the upstream and grants at resource and prompt level are not yet implemented. The
-plugin chain on tool arguments and results is implemented on the main branch
-([Connecting agents under control](../features.html#agenten)) and ships with the next release.
+plugin chain on tool arguments and results is included since release v0.2.1
+([Connecting agents under control](../features.html#agenten)).

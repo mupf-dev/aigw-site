@@ -113,7 +113,7 @@ policies**. More: [MCP gateway](docs/mcp-gateway.html),
 Coding and research agents need more than a model: they read web pages, download packages and
 call tools. ai-gw becomes their **only way out** – the agent's sandbox is firewalled so that it
 can reach only the LLM gateway, the tool gateway and the egress proxy. These building blocks are
-implemented on the main branch and ship with the next release:
+available since release v0.2.1:
 
 - **Egress proxy** (`egress:` section, off by default): a forward proxy on its own port (default
   `:4003`) for HTTP `CONNECT` – **without breaking TLS**; only target, SNI, time and byte counts
@@ -136,7 +136,7 @@ implemented on the main branch and ship with the next release:
   one component then does not open both lines of defense. The role is shown in `/readyz` and in
   the `aigw_server_role` metric.
 
-On top of this sits **run control** – also on the main branch, next release. It decides on every
+On top of this sits **run control** – also since v0.2.1. It decides on every
 tool call deterministically based on metadata (tool, classification, run state), never on
 content:
 

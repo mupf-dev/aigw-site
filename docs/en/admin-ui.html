@@ -40,7 +40,7 @@
 </header>
 <main id="inhalt" tabindex="-1">
 <header class="page-head"><div class="wrap"><p class="eyebrow">AI-Gateway</p><h1>The admin UI</h1><p class="lead">Screenshots of the ai-gw admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log, command palette, agent runs and approvals.</p></div></header><div class="page"><div class="content"><article class="doc"><p class="shot-intro">The admin UI is a Svelte 5 application embedded in the binary and served by the control plane (default port 4001, path <code>/admin/</code>). It uses only the public admin API – everything shown here also works via the API or as YAML. The screenshots come from the real UI; organizations, teams, keys and figures are fictitious sample or test data.</p>
-<blockquote><p><strong>Pre-release – the UI may change.</strong> The screenshots show the state of development in November 2026; agent runs and approvals in December 2026 (main branch, next release). The UI is currently in German.</p></blockquote>
+<blockquote><p><strong>Pre-release – the UI may change.</strong> The screenshots show the state of development in November 2026; agent runs and approvals in December 2026 (release v0.2.1). The UI is currently in German.</p></blockquote>
 <h2 id="uebersicht">Overview<a class="anchor" href="#uebersicht" aria-label="Link to this section">#</a></h2>
 <p>Requests, tokens, cost, p95 latency, error rate and cache hits for the selected period, with a time series, top model groups, provider traffic share and health, and the latest errors.</p>
 <figure class="shot">
@@ -99,7 +99,7 @@
   <figcaption>Command palette (Ctrl+K).</figcaption>
 </figure>
 <h2 id="laeufe">Agent runs and approvals<a class="anchor" href="#laeufe" aria-label="Link to this section">#</a></h2>
-<p>Every agent run with a run ID appears on the <strong>“Runs”</strong> page – with state, flags (“untrusted content read”, “confidential content read”, denials), agent, principal, trigger and key. You can search by trigger (for example all runs for a ticket), agent or period; a single run can be revoked, and the kill switch revokes all runs of a key or team. On the main branch, next release.</p>
+<p>Every agent run with a run ID appears on the <strong>“Runs”</strong> page – with state, flags (“untrusted content read”, “confidential content read”, denials), agent, principal, trigger and key. You can search by trigger (for example all runs for a ticket), agent or period; a single run can be revoked, and the kill switch revokes all runs of a key or team. Since release v0.2.1.</p>
 <figure class="shot">
   <img src="../assets/img/ui/laeufe-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="“Runs” page of the fictitious Acme GmbH with six agent runs: two active claude-code runs for tickets OPS-1241 and OPS-1234, marked tainted with one denial each; an active invoice-checker run triggered by webhook, marked sensitive; a revoked support assistant run from an e-mail, tainted and sensitive with two denials; two expired runs. Each run shows trigger, key, team, number of LLM and tool calls and a revoke action; at the top the kill switch button. The UI is in German.">
   <figcaption>Runs with state and flags, revocation per run and kill switch (sample data).</figcaption>

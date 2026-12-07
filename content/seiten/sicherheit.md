@@ -116,7 +116,7 @@ bis auf einzelne Tools. Mehr: [Tool-Richtlinien](doku/tool-richtlinien.html),
 
 Ein Agent mit Werkzeugen kann Daten nicht nur über Antworten abfließen lassen, sondern über jede
 ausgehende Verbindung – und er liest Inhalte aus Quellen, die niemand geprüft hat. ai-gw setzt
-dafür auf einen **einzigen kontrollierten Weg nach außen** (auf dem Hauptzweig, nächster Release):
+dafür auf einen **einzigen kontrollierten Weg nach außen** (seit v0.2.1):
 
 - **Egress-Proxy:** Die Sandbox des Agenten erreicht per Firewall nur LLM-Gateway, Tool-Gateway
   und Proxy. Paketquellen, git und Downloads gehen über eine Allowlist je Team und Key; ohne
@@ -146,8 +146,8 @@ dafür auf einen **einzigen kontrollierten Weg nach außen** (auf dem Hauptzweig
 
 Das Prinzip: **Entschieden wird nach Metadaten, nicht nach Inhalt** – nach Werkzeug, seiner
 Einstufung und dem Laufzustand. Ein eingeschleuster Text kann den Agenten zwar zu einem Aufruf
-verleiten, die Entscheidung des Gateways aber nicht per Prompt Injection umstimmen. Umgesetzt
-auf dem Hauptzweig, nächster Release; Einzelheiten unter
+verleiten, die Entscheidung des Gateways aber nicht per Prompt Injection umstimmen. Enthalten
+seit v0.2.1; Einzelheiten unter
 [Agenten kontrolliert anbinden](funktionen.html#agenten), Stand in der
 [Roadmap](roadmap.html#phase-16).
 

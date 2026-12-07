@@ -7,7 +7,7 @@ de: oberflaeche
 <p class="shot-intro">The admin UI is a Svelte 5 application embedded in the binary and served by the control plane (default port 4001, path <code>/admin/</code>). It uses only the public admin API – everything shown here also works via the API or as YAML. The screenshots come from the real UI; organizations, teams, keys and figures are fictitious sample or test data.</p>
 :::
 
-> **Pre-release – the UI may change.** The screenshots show the state of development in November 2026; agent runs and approvals in December 2026 (main branch, next release). The UI is currently in German.
+> **Pre-release – the UI may change.** The screenshots show the state of development in November 2026; agent runs and approvals in December 2026 (release v0.2.1). The UI is currently in German.
 
 ## Overview {#uebersicht}
 
@@ -103,7 +103,7 @@ Ctrl+K jumps to pages, actions, models or keys – without leaving the keyboard.
 
 ## Agent runs and approvals {#laeufe}
 
-Every agent run with a run ID appears on the **“Runs”** page – with state, flags (“untrusted content read”, “confidential content read”, denials), agent, principal, trigger and key. You can search by trigger (for example all runs for a ticket), agent or period; a single run can be revoked, and the kill switch revokes all runs of a key or team. On the main branch, next release.
+Every agent run with a run ID appears on the **“Runs”** page – with state, flags (“untrusted content read”, “confidential content read”, denials), agent, principal, trigger and key. You can search by trigger (for example all runs for a ticket), agent or period; a single run can be revoked, and the kill switch revokes all runs of a key or team. Since release v0.2.1.
 
 ::: html
 <figure class="shot">

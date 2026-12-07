@@ -6,7 +6,7 @@ wide: ja
 <p class="shot-intro">Die Admin-UI ist eine Svelte-5-Anwendung, die fest in das Binary eingebettet ist und von der Steuerebene (Standard-Port 4001, Pfad <code>/admin/</code>) ausgeliefert wird. Sie nutzt ausschließlich die öffentliche Admin-API – alles, was hier zu sehen ist, geht auch per API oder als YAML. Die Aufnahmen stammen aus der echten Oberfläche; Organisationen, Teams, Keys und Zahlen sind fiktive Beispiel- oder Testdaten.</p>
 :::
 
-> **Vorabversion – die Oberfläche kann sich ändern.** Die Aufnahmen zeigen den Entwicklungsstand vom November 2026, Agenten-Läufe und Freigaben den vom Dezember 2026 (Hauptzweig, nächster Release). Die Oberfläche ist derzeit deutschsprachig.
+> **Vorabversion – die Oberfläche kann sich ändern.** Die Aufnahmen zeigen den Entwicklungsstand vom November 2026, Agenten-Läufe und Freigaben den vom Dezember 2026 (Release v0.2.1). Die Oberfläche ist derzeit deutschsprachig.
 
 ## Übersicht {#uebersicht}
 
@@ -102,7 +102,7 @@ Mit Strg+K springt man zu Seiten, Aktionen, Modellen oder Keys – ohne die Hand
 
 ## Agenten-Läufe und Freigaben {#laeufe}
 
-Jeder Agentenlauf mit Laufkennung erscheint auf der Seite **„Läufe“** – mit Zustand, Flags („fremde Inhalte gelesen“, „vertrauliche Inhalte gelesen“, Ablehnungen), Agent, Auftraggeber, Auslöser und Key. Gesucht wird nach Auslöser (etwa allen Läufen zu einem Ticket), Agent oder Zeitraum; ein Lauf lässt sich einzeln sperren, der Not-Aus sperrt alle Läufe eines Keys oder Teams. Auf dem Hauptzweig, nächster Release.
+Jeder Agentenlauf mit Laufkennung erscheint auf der Seite **„Läufe“** – mit Zustand, Flags („fremde Inhalte gelesen“, „vertrauliche Inhalte gelesen“, Ablehnungen), Agent, Auftraggeber, Auslöser und Key. Gesucht wird nach Auslöser (etwa allen Läufen zu einem Ticket), Agent oder Zeitraum; ein Lauf lässt sich einzeln sperren, der Not-Aus sperrt alle Läufe eines Keys oder Teams. Seit Release v0.2.1.
 
 ::: html
 <figure class="shot">

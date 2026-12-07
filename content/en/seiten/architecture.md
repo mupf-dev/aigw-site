@@ -32,8 +32,7 @@ The split allows the control plane to be exposed only on the management network.
 tokio with hyper (HTTP/1.1 and HTTP/2) and rustls; towards the providers ai-gw keeps a connection
 pool per endpoint with keep-alive and HTTP/2.
 
-For agent environments there is a **third, optional listener** (on the main branch, after
-v0.1.0):
+For agent environments there is a **third, optional listener** (since v0.2.1):
 
 - **Egress proxy** (default `:4003`, off by default): a forward proxy for HTTP `CONNECT` without
   breaking TLS and for plain HTTP, with domain rules per team and key, SNI matching and SSRF

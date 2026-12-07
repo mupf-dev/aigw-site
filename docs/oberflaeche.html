@@ -40,7 +40,7 @@
 </header>
 <main id="inhalt" tabindex="-1">
 <header class="page-head"><div class="wrap"><p class="eyebrow">AI-Gateway</p><h1>Die Oberfläche</h1><p class="lead">Aufnahmen der Admin-UI von ai-gw – Übersicht, Modellgruppen und Routing, Keys, Log-Explorer, Guardrail-Profile, YAML-Import, Audit-Log, Befehlspalette, Agenten-Läufe und Freigaben.</p></div></header><div class="page"><div class="content"><article class="doc"><p class="shot-intro">Die Admin-UI ist eine Svelte-5-Anwendung, die fest in das Binary eingebettet ist und von der Steuerebene (Standard-Port 4001, Pfad <code>/admin/</code>) ausgeliefert wird. Sie nutzt ausschließlich die öffentliche Admin-API – alles, was hier zu sehen ist, geht auch per API oder als YAML. Die Aufnahmen stammen aus der echten Oberfläche; Organisationen, Teams, Keys und Zahlen sind fiktive Beispiel- oder Testdaten.</p>
-<blockquote><p><strong>Vorabversion – die Oberfläche kann sich ändern.</strong> Die Aufnahmen zeigen den Entwicklungsstand vom November 2026, Agenten-Läufe und Freigaben den vom Dezember 2026 (Hauptzweig, nächster Release). Die Oberfläche ist derzeit deutschsprachig.</p></blockquote>
+<blockquote><p><strong>Vorabversion – die Oberfläche kann sich ändern.</strong> Die Aufnahmen zeigen den Entwicklungsstand vom November 2026, Agenten-Läufe und Freigaben den vom Dezember 2026 (Release v0.2.1). Die Oberfläche ist derzeit deutschsprachig.</p></blockquote>
 <h2 id="uebersicht">Übersicht<a class="anchor" href="#uebersicht" aria-label="Link zu diesem Abschnitt">#</a></h2>
 <p>Requests, Tokens, Kosten, p95-Latenz, Fehlerquote und Cache-Treffer im gewählten Zeitraum, darunter Verlauf, Top-Modellgruppen, Verkehrsanteil und Zustand der Anbieter sowie die letzten Fehler.</p>
 <figure class="shot">
@@ -99,7 +99,7 @@
   <figcaption>Befehlspalette (Strg+K).</figcaption>
 </figure>
 <h2 id="laeufe">Agenten-Läufe und Freigaben<a class="anchor" href="#laeufe" aria-label="Link zu diesem Abschnitt">#</a></h2>
-<p>Jeder Agentenlauf mit Laufkennung erscheint auf der Seite <strong>„Läufe“</strong> – mit Zustand, Flags („fremde Inhalte gelesen“, „vertrauliche Inhalte gelesen“, Ablehnungen), Agent, Auftraggeber, Auslöser und Key. Gesucht wird nach Auslöser (etwa allen Läufen zu einem Ticket), Agent oder Zeitraum; ein Lauf lässt sich einzeln sperren, der Not-Aus sperrt alle Läufe eines Keys oder Teams. Auf dem Hauptzweig, nächster Release.</p>
+<p>Jeder Agentenlauf mit Laufkennung erscheint auf der Seite <strong>„Läufe“</strong> – mit Zustand, Flags („fremde Inhalte gelesen“, „vertrauliche Inhalte gelesen“, Ablehnungen), Agent, Auftraggeber, Auslöser und Key. Gesucht wird nach Auslöser (etwa allen Läufen zu einem Ticket), Agent oder Zeitraum; ein Lauf lässt sich einzeln sperren, der Not-Aus sperrt alle Läufe eines Keys oder Teams. Seit Release v0.2.1.</p>
 <figure class="shot">
   <img src="assets/img/ui/laeufe-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Seite „Läufe“ der fiktiven Acme GmbH mit sechs Agentenläufen: zwei aktive Läufe von claude-code zu den Tickets OPS-1241 und OPS-1234, markiert als tainted mit je einer Ablehnung; ein aktiver Lauf invoice-checker per Webhook, markiert als sensitive; ein gesperrter Lauf support-assistent aus einer Mail, tainted und sensitive mit zwei Ablehnungen; zwei abgelaufene Läufe. Je Lauf Auslöser, Key, Team, Zahl der LLM- und Tool-Aufrufe und die Aktion „Sperren“, oben der Knopf „Not-Aus“.">
   <figcaption>Läufe mit Zustand und Flags, Sperren je Lauf und Not-Aus (Beispieldaten).</figcaption>

@@ -115,7 +115,7 @@ Anwendungen in ihren Anfragen mitschicken, erkennt Änderungen an Beschreibungen
 Coding- und Recherche-Agenten brauchen mehr als ein Modell: Sie lesen Webseiten, laden Pakete
 und rufen Werkzeuge auf. ai-gw wird dafür zum **einzigen Weg nach außen** – die Sandbox des
 Agenten darf per Firewall nur noch LLM-Gateway, Tool-Gateway und Egress-Proxy erreichen. Diese
-Bausteine sind auf dem Hauptzweig umgesetzt und erscheinen mit dem nächsten Release:
+Bausteine gibt es seit Release v0.2.1:
 
 - **Egress-Proxy** (Abschnitt `egress:`, standardmäßig aus): Forward-Proxy auf eigenem Port
   (Standard `:4003`) für HTTP `CONNECT` – **ohne TLS-Aufbruch**, sichtbar sind nur Ziel, SNI,
@@ -139,7 +139,7 @@ Bausteine sind auf dem Hauptzweig umgesetzt und erscheinen mit dem nächsten Rel
   eigenen Keys – ein Bruch in einer Komponente öffnet dann nicht beide Schutzlinien. Die Rolle
   steht in `/readyz` und in der Metrik `aigw_server_role`.
 
-Darauf baut die **Lauf-Kontrolle** auf – ebenfalls auf dem Hauptzweig, nächster Release. Sie
+Darauf baut die **Lauf-Kontrolle** auf – ebenfalls seit v0.2.1. Sie
 entscheidet über jeden Tool-Aufruf deterministisch nach Metadaten (Werkzeug, Einstufung,
 Laufzustand), nie nach Inhalten:
 

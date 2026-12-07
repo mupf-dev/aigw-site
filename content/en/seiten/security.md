@@ -113,7 +113,7 @@ apply per team and key down to individual tools. More: [Tool policies](docs/tool
 
 An agent with tools can leak data not only through responses but through any outbound connection
 – and it reads content from sources nobody has vetted. ai-gw relies on a **single controlled way
-out** for this (on the main branch, next release):
+out** for this (since v0.2.1):
 
 - **Egress proxy:** the agent's sandbox is firewalled so that it reaches only the LLM gateway, the
   tool gateway and the proxy. Package registries, git and downloads go through an allow list per
@@ -142,8 +142,8 @@ out** for this (on the main branch, next release):
 
 The principle: **decisions are based on metadata, not on content** – on the tool, its
 classification and the run state. Injected text may lure the agent into making a call, but it
-cannot talk the gateway's decision round via prompt injection. Implemented on the main branch,
-next release; details under [Connecting agents under control](features.html#agenten), status in
+cannot talk the gateway's decision round via prompt injection. Included since
+v0.2.1; details under [Connecting agents under control](features.html#agenten), status in
 the [roadmap](roadmap.html#phase-16).
 
 ## Security of the gateway {#gateway}

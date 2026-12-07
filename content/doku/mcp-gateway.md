@@ -94,5 +94,5 @@ Für diesen Fall gibt es das [Tool-Inventar und die Tool-Richtlinien](tool-richt
 
 Sessions über mehrere Instanzen (Sticky Sessions oder geteilter Session-Speicher), Wiederaufnahme
 von SSE-Strömen, OAuth zum Upstream und Freigaben auf Ressourcen- und Prompt-Ebene sind noch nicht umgesetzt.
-Die Plugin-Kette auf Tool-Argumente und -Ergebnisse ist auf dem Hauptzweig umgesetzt
-([Agenten kontrolliert anbinden](../funktionen.html#agenten)) und erscheint mit dem nächsten Release.
+Die Plugin-Kette auf Tool-Argumente und -Ergebnisse ist seit Release v0.2.1 enthalten
+([Agenten kontrolliert anbinden](../funktionen.html#agenten)).

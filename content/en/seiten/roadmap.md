@@ -1,12 +1,12 @@
 title: Status & roadmap
-summary: Where ai-gw stands in early December 2026 – release v0.1.0, phase 16 “run control” for agents implemented on the main branch, what is implemented and which topics come next.
+summary: Where ai-gw stands in early December 2026 – release v0.2.1 with phase 16 “run control” for agents, what is implemented and which topics come next.
 toc: ja
 de: roadmap
 ---
 ## Status in early December 2026 {#stand}
 
 ai-gw has been public since November 2026; the first release, **v0.1.0**, was published on
-2026-11-25. The planned feature set of the first version is **implemented and tested**: data plane with OpenAI and Anthropic input, all listed providers,
+2026-11-25, followed by **v0.2.1** on 2026-12-08. The planned feature set of the first version is **implemented and tested**: data plane with OpenAI and Anthropic input, all listed providers,
 routing and resilience, tenants, limits and budgets, a plugin chain with guardrails, response
 cache, MCP gateway, admin API and admin UI, GitOps, observability, SQLite and Postgres, container
 image. Since then, WASM plugins with signatures, tool inventory and tool policies, further
@@ -14,14 +14,16 @@ guardrails (`prompt-leak`, `link-guard`, `language`, `schema-guard`, invisible c
 guardrail profiles, Microsoft Entra ID in many places, workload/agent identities (Microsoft Entra
 Agent ID), cost analysis with budget forecasts and chargeback export, budgets per deployment with
 account rotation, Sigstore signatures and four-eyes approval for WASM modules, the arm64 container
-image, the Helm chart and release delivery with attestations have been added, among others. After the
-release, phase 16 “run control” for agents has been implemented on the main branch ([see below](#phase-16)). The full
+image, the Helm chart and release delivery with attestations have been added, among others. With
+v0.2.1, phase 16 “run control” for agents has been released ([see below](#phase-16)). The full
 [changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) is in the repository.
 
-> **Release v0.1.0 published (2026-11-25).** The first version is available as binaries for
-> linux amd64 and arm64, as a multi-arch container image and with a Helm chart, all artifacts
-> with checksums, SBOM and Sigstore attestations:
-> [Release v0.1.0 on GitHub](https://github.com/mupf-dev/ai-gw/releases/tag/v0.1.0) ·
+> **Release v0.2.1 published (2026-12-08).** This version brings run control for agents (run
+> ID with kill switch, classification, approvals with the four-eyes principle, traceability,
+> guardrails on `/mcp`, egress proxy) – as binaries for linux amd64 and arm64, as a multi-arch
+> container image and with a Helm chart, all artifacts with checksums, SBOM and Sigstore
+> attestations:
+> [Release v0.2.1 on GitHub](https://github.com/mupf-dev/ai-gw/releases/tag/v0.2.1) ·
 > [installation](quickstart.html#release). Until 1.0, configuration, manifest format
 > (`aigw/v1alpha1`) and admin API may change incompatibly between minor versions.
 
@@ -36,28 +38,38 @@ release, phase 16 “run control” for agents has been implemented on the main 
 | Limits and costs | request, token and concurrency limits, budgets, budgets per deployment with account rotation, prices with suggestions, three counter backends, cost analysis with forecasts and chargeback export |
 | Guardrails | `pii`, `prompt-filter`, `prompt-leak`, `link-guard`, `language`, `schema-guard`, `content-safety`, profiles |
 | Extensibility | plugin chain, webhooks, sandboxed WASM plugins with Ed25519 or Sigstore signatures and four-eyes approval |
-| Tools and MCP | MCP gateway with grants, tool inventory, tool policies; on the main branch after v0.1.0: built-in `aigw` server with `web_fetch`, tool classification, tool policies with conditions also on `/mcp`, guardrails and plugins on tool arguments and results |
-| Agent egress | on the main branch after v0.1.0: egress proxy (`CONNECT` without breaking TLS, domain lists per team/key, SNI matching, SSRF protection), roles `llm`/`mcp`/`egress` for separate operation, run ID with kill switch and run state, approval of writing calls, timeline per run, recipe for Claude Code |
+| Tools and MCP | MCP gateway with grants, tool inventory, tool policies; since v0.2.1: built-in `aigw` server with `web_fetch`, tool classification, tool policies with conditions also on `/mcp`, guardrails and plugins on tool arguments and results |
+| Agent egress | since v0.2.1: egress proxy (`CONNECT` without breaking TLS, domain lists per team/key, SNI matching, SSRF protection), roles `llm`/`mcp`/`egress` for separate operation, run ID with kill switch and run state, approval of writing calls, timeline per run, recipe for Claude Code |
 | Cache | exact (RAM, Redis) and semantic (HNSW, pgvector, Redis Search) |
 | Operations | admin UI, admin API (OpenAPI), OIDC and roles, GitOps, audit log with hash chain, Prometheus, OpenTelemetry, Compose, Kubernetes, Helm chart |
 | Performance | load measurements and a comparison with LiteLLM under equal conditions ([measurements](docs/performance.html)) |
 
-## Release v0.1.0 {#release}
+## Release v0.2.1 {#release}
 
-The release phase is complete:
+Release v0.2.1 (2026-12-08) delivers phase 16 “run control” for agents:
 
-- **Delivery:** binaries `ai-gw-0.1.0-linux-amd64.tar.gz` and `…-linux-arm64.tar.gz` (glibc ≥
-  2.34), a multi-arch container image with the tags `0.1.0`, `0.1` and `latest`, the Helm chart
-  `deploy/helm/ai-gw`.
-- **Verifiability:** `SHA256SUMS`, SBOM (CycloneDX), SLSA build provenance and SBOM attestation
-  via Sigstore, verifiable with `gh attestation verify`; built exclusively by the repository's
-  release workflow, archives reproducible.
-- **Tokenizer tables:** instead of embedding OpenAI's tiktoken tables, `aigw tokenizer fetch`
-  downloads them when needed and checks their SHA-256 sums.
-- **License:** code under FSL-1.1-ALv2, plugin interface (WIT) and example plugins under
-  Apache-2.0, documentation under CC BY 4.0.
+- **Run ID and kill switch:** every agent run with its own run token, revocation individually or
+  as a kill switch per key/team, effective on all instances; CLI `aigw run-token`.
+- **Classification and run state:** tools classified by origin and effect; runs that have read
+  untrusted or confidential content are flagged (taint) and fall under stricter rules.
+- **Approvals:** writing calls only after approval, bound to the hash of the parameters, with the
+  four-eyes principle; agents wait for the decision with the tool `aigw__approval_status`.
+- **Traceability:** timeline per run with export and one OTel trace per run.
+- **Guardrails on `/mcp`:** checking of tool arguments and results with guardrails and plugins,
+  detection of injected instructions.
+- **Tools and operations:** built-in `web_fetch`, roles `llm`/`mcp`/`egress`, egress proxy,
+  recipe for Claude Code.
+- **Security:** wasmtime 50.0.4, serde_json 1.0.157.
+- **Delivery** as before: binaries `ai-gw-0.2.1-linux-amd64.tar.gz` and `…-linux-arm64.tar.gz`
+  (glibc ≥ 2.34), a multi-arch container image with the tags `0.2.1`, `0.2` and `latest`, the
+  Helm chart `deploy/helm/ai-gw`, plus `SHA256SUMS`, SBOM and Sigstore attestations.
 
-Downloads and notes: [Release v0.1.0 on GitHub](https://github.com/mupf-dev/ai-gw/releases/tag/v0.1.0).
+Downloads and notes: [Release v0.2.1 on GitHub](https://github.com/mupf-dev/ai-gw/releases/tag/v0.2.1).
+
+The previous release [v0.1.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.1.0) (2026-11-25) was the first
+published version: binaries, container image and Helm chart with checksums, SBOM and
+attestations, tokenizer tables via `aigw tokenizer fetch`, code under FSL-1.1-ALv2, plugin
+interface (WIT) under Apache-2.0, documentation under CC BY 4.0.
 
 ## Phase 16: run control {#phase-16}
 
@@ -67,22 +79,22 @@ models, tools and all other outbound traffic.
 
 | Building block | Status |
 |---|---|
-| Egress proxy for package registries, git and downloads – allow list per team/key, SNI matching, SSRF protection, proxy authentication with API key or JWT, limits, metrics | **implemented** (main branch) |
-| Built-in MCP server `aigw` with `web_fetch` | **implemented** (main branch) |
-| Roles `server.roles` for running LLM and tool gateway separately | **implemented** (main branch) |
-| Run ID per agent run with a short-lived run token, individual revocation and kill switch per key/team, CLI `aigw run-token` | **implemented** (main branch) |
-| Classification of tools (origin of content, external effect) | **implemented** (main branch) |
-| Run state – untrusted or confidential content read – with rules, `strict` profile, exfiltration block for confidential runs, denials as security events | **implemented** (main branch) |
-| Approval of writing calls, bound to a hash of the parameters (RFC 8785, SHA-256), four-eyes principle, executed exactly once | **implemented** (main branch) |
-| Tool `aigw__approval_status`: the agent checks its approval and waits up to 60 s for the decision (long poll, across instances via Postgres `NOTIFY`) | **implemented** (main branch) |
-| Traceability timeline per run with export (JSON/NDJSON) and one OTel trace per run | **implemented** (main branch) |
-| Admin UI: “Runs” (with kill switch) and “Approvals” pages, classification in the MCP server form | **implemented** (main branch) |
-| Checking of tool arguments and results with guardrails and plugins (WASM included), PII masking of confidential results, detection of injected instructions as a signal | **implemented** (main branch) |
-| Claude Code integration: recipe, example configuration, end-to-end test with the real binary | **implemented** (main branch) |
+| Egress proxy for package registries, git and downloads – allow list per team/key, SNI matching, SSRF protection, proxy authentication with API key or JWT, limits, metrics | **released** (v0.2.1) |
+| Built-in MCP server `aigw` with `web_fetch` | **released** (v0.2.1) |
+| Roles `server.roles` for running LLM and tool gateway separately | **released** (v0.2.1) |
+| Run ID per agent run with a short-lived run token, individual revocation and kill switch per key/team, CLI `aigw run-token` | **released** (v0.2.1) |
+| Classification of tools (origin of content, external effect) | **released** (v0.2.1) |
+| Run state – untrusted or confidential content read – with rules, `strict` profile, exfiltration block for confidential runs, denials as security events | **released** (v0.2.1) |
+| Approval of writing calls, bound to a hash of the parameters (RFC 8785, SHA-256), four-eyes principle, executed exactly once | **released** (v0.2.1) |
+| Tool `aigw__approval_status`: the agent checks its approval and waits up to 60 s for the decision (long poll, across instances via Postgres `NOTIFY`) | **released** (v0.2.1) |
+| Traceability timeline per run with export (JSON/NDJSON) and one OTel trace per run | **released** (v0.2.1) |
+| Admin UI: “Runs” (with kill switch) and “Approvals” pages, classification in the MCP server form | **released** (v0.2.1) |
+| Checking of tool arguments and results with guardrails and plugins (WASM included), PII masking of confidential results, detection of injected instructions as a signal | **released** (v0.2.1) |
+| Claude Code integration: recipe, example configuration, end-to-end test with the real binary | **released** (v0.2.1) |
 
-The phase is thus fully implemented. The building blocks are described under
+The phase is thus fully implemented and released with v0.2.1. The building blocks are described under
 [Connecting agents under control](features.html#agenten) and [Approvals](features.html#freigaben), the setup under
-[Using with Claude Code](quickstart.html#claude-code); they ship with the next release. In the egress proxy, the run ID replaces the API key in the proxy
+[Using with Claude Code](quickstart.html#claude-code). In the egress proxy, the run ID replaces the API key in the proxy
 URL, so the remaining outbound traffic also depends on the run state.
 
 ## Afterwards {#danach}
