@@ -265,12 +265,36 @@ the key its identity is mapped to. More: [Workload and agent identities](docs/wo
 - **Admin API** with an OpenAPI specification, ETag/If-Match, cursor pagination and RFC 9457
   errors; the UI's types are generated from it.
 - **Admin UI** (Svelte 5, embedded): resource editors, analytics, log explorer, playground,
-  command palette, YAML import/export. See [The admin UI](admin-ui.html).
+  command palette, YAML import/export, settings with the origin of each value. See [The admin UI](admin-ui.html).
 - **Sign-in** via OIDC (generic or Microsoft Entra ID), roles `admin`, `org-admin`,
   `team-admin`, `viewer`, `auditor`, `gitops`; admin API keys for automation, a one-time
   bootstrap token for the initial setup.
 - **GitOps:** `aigw config export | diff | apply | validate`, dry run and prune, a “YAML only”
   mode. Secrets appear in YAML only as references to environment variables or files.
+
+### Configuration: admin UI and configuration as code {#konfiguration}
+
+Since v0.3.0, everything essential can be set in the admin UI – without configuration as code
+losing its role. Both ways lead to the same resources and the same validation.
+
+- **Runtime settings** (resource `GatewaySettings`): run control profile, approval validity,
+  retention, protection of `/mcp`, built-in `web_fetch`, traces per run. Effective without a
+  restart on all instances; the UI shows the effective value and its origin for each field, and
+  an empty field falls back to the startup value.
+- **Egress rules** (`EgressPolicy`): additional allow/deny lists per level (global,
+  organization, team, key), denials win. **Webhooks** (`Webhook`): event selection, signing
+  secret as a reference, active/inactive, test delivery.
+- **Tool policies** with conditions (run state, run ID, classification) and scope, guardrails
+  for tool calls via `/mcp`, `requireRun` on MCP grants; admins can issue run IDs directly.
+- **Startup configuration:** the effective startup values with their origin, secrets redacted.
+  Values that need a restart can be changed as an override for the next start – with a diff
+  “current ↔ next start” and export as a YAML snippet for the deployment.
+- **Precedence:** for startup values, default < UI override < YAML file < environment variable
+  `AIGW_…`; values set by the deployment are locked in the UI as “fixed by deployment”. Runtime
+  resources override the startup values and, like all other resources, are managed as GitOps
+  manifests and audited.
+- **YAML-only mode:** `gitops.read_only_admin: true` makes the UI and admin API read-only,
+  `admin.ui_startup_overrides: false` locks only the startup overrides.
 
 ## Operations {#betrieb}
 

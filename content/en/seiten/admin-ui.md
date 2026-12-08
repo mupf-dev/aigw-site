@@ -1,5 +1,5 @@
 title: The admin UI
-summary: Screenshots of the ai-gw admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log, command palette, agent runs and approvals.
+summary: Screenshots of the ai-gw admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log, command palette, agent runs and approvals, and configuration in the UI.
 wide: ja
 de: oberflaeche
 ---
@@ -7,7 +7,7 @@ de: oberflaeche
 <p class="shot-intro">The admin UI is a Svelte 5 application embedded in the binary and served by the control plane (default port 4001, path <code>/admin/</code>). It uses only the public admin API – everything shown here also works via the API or as YAML. The screenshots come from the real UI; organizations, teams, keys and figures are fictitious sample or test data.</p>
 :::
 
-> **Pre-release – the UI may change.** The screenshots show the state of development in November 2026; agent runs and approvals in December 2026 (release v0.2.1). The UI is currently in German.
+> **Pre-release – the UI may change.** The screenshots show the state of development in November 2026; agent runs and approvals in December 2026 (release v0.2.1); configuration in the UI shows release v0.3.0. The UI is currently in German.
 
 ## Overview {#uebersicht}
 
@@ -88,6 +88,62 @@ Configuration can be exported as YAML manifests and applied again – first as a
   <figcaption>Audit log with verified hash chain (test data).</figcaption>
 </figure>
 </div>
+:::
+
+## Configuration in the UI {#konfiguration}
+
+Since v0.3.0, everything essential can be set in the admin UI. Under **Settings → “Run control & tools”** you find the runtime settings (resource `GatewaySettings`): for each field the effective value and its origin – default, YAML, environment or UI. Changes take effect without a restart on all instances; “Reset” falls back to the startup value.
+
+::: html
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/ui/einstellungen-dunkel.webp" width="1200" height="917">
+    <img src="../assets/img/ui/einstellungen-hell.webp" width="1200" height="917" loading="lazy" decoding="async" alt="Card “Run control & tools” of the fictitious Acme GmbH: profile strict with origin UI instead of the YAML value compat, below approval validity, retention, checks on /mcp and settings of the web_fetch tool, each with value, origin and a change button">
+  </picture>
+  <figcaption>Runtime settings with effective value and origin per field (sample data).</figcaption>
+</figure>
+:::
+
+The **“Startup configuration”** card shows the effective startup values with their origin; secrets and credentials in URLs are redacted. Values that need a restart can be changed as an override for the next start – with a “restart required” notice, a diff “current → next start” and a YAML snippet for the deployment. Values set via YAML file or environment variable take precedence and are locked as “fixed by deployment”.
+
+::: html
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/ui/startkonfiguration-dunkel.webp" width="1200" height="1083">
+    <img src="../assets/img/ui/startkonfiguration-hell.webp" width="1200" height="1083" loading="lazy" decoding="async" alt="Card “Startup configuration”: “restart required” notice for egress.ports from 443 to 443 and 8443, groups run control, approval_status tool, egress proxy, event webhooks and OpenTelemetry; runs.max_ttl_secs and runs.sync_interval_ms are fixed by the deployment (YAML or environment variable)">
+  </picture>
+  <figcaption>Startup configuration: override for the next start, precedence for YAML and environment.</figcaption>
+</figure>
+:::
+
+The **“Egress”** and **“Webhooks”** pages manage the new resources `EgressPolicy` – additional allow/deny lists of the egress proxy per level, denials win – and `Webhook` with event selection, signing secret as a reference and test delivery. Webhooks from the startup configuration are shown alongside, read-only.
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/ui/egress-dunkel.webp" width="1200" height="750">
+    <img src="../assets/img/ui/egress-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="“Egress” page with two rules: global-registries allows pypi.org, files.pythonhosted.org and registry.npmjs.org for all keys, platform-github allows github.com and *.github.com for the team platform and denies gist.github.com">
+  </picture>
+  <figcaption>Egress rules per level – effective without a restart, in addition to the startup configuration.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="../assets/img/ui/webhook-formular-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Dialog “Webhook ops-approvals” with URL, selected events approval.requested and approval.decided, choice of signing secret, status active, timeout and attempts">
+  <figcaption>Webhook with event selection and signing secret.</figcaption>
+</figure>
+</div>
+:::
+
+**Tool policies** have a form for their conditions: run state (tainted, sensitive), run ID, effect and source of the classification, and whether the rule applies to tools in LLM requests or to tool calls via `/mcp`. Editing keeps all fields of the policy.
+
+::: html
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/ui/tool-richtlinie-dunkel.webp" width="1200" height="833">
+    <img src="../assets/img/ui/tool-richtlinie-hell.webp" width="1200" height="833" loading="lazy" decoding="async" alt="Dialog “Edit policy tainted-write-github”: origin github, conditions run tainted yes, effect write and egress, applies to tool calls via /mcp">
+  </picture>
+  <figcaption>Tool policy: writing GitHub tools in tainted runs only after approval.</figcaption>
+</figure>
 :::
 
 ## Command palette {#befehlspalette}

@@ -1,12 +1,12 @@
 title: Die Oberfläche
-summary: Aufnahmen der Admin-UI von ai-gw – Übersicht, Modellgruppen und Routing, Keys, Log-Explorer, Guardrail-Profile, YAML-Import, Audit-Log, Befehlspalette, Agenten-Läufe und Freigaben.
+summary: Aufnahmen der Admin-UI von ai-gw – Übersicht, Modellgruppen und Routing, Keys, Log-Explorer, Guardrail-Profile, YAML-Import, Audit-Log, Befehlspalette, Agenten-Läufe und Freigaben sowie Konfiguration in der Oberfläche.
 wide: ja
 ---
 ::: html
 <p class="shot-intro">Die Admin-UI ist eine Svelte-5-Anwendung, die fest in das Binary eingebettet ist und von der Steuerebene (Standard-Port 4001, Pfad <code>/admin/</code>) ausgeliefert wird. Sie nutzt ausschließlich die öffentliche Admin-API – alles, was hier zu sehen ist, geht auch per API oder als YAML. Die Aufnahmen stammen aus der echten Oberfläche; Organisationen, Teams, Keys und Zahlen sind fiktive Beispiel- oder Testdaten.</p>
 :::
 
-> **Vorabversion – die Oberfläche kann sich ändern.** Die Aufnahmen zeigen den Entwicklungsstand vom November 2026, Agenten-Läufe und Freigaben den vom Dezember 2026 (Release v0.2.1). Die Oberfläche ist derzeit deutschsprachig.
+> **Vorabversion – die Oberfläche kann sich ändern.** Die Aufnahmen zeigen den Entwicklungsstand vom November 2026, Agenten-Läufe und Freigaben den vom Dezember 2026 (Release v0.2.1), die Konfiguration in der Oberfläche den von Release v0.3.0. Die Oberfläche ist derzeit deutschsprachig.
 
 ## Übersicht {#uebersicht}
 
@@ -87,6 +87,62 @@ Konfiguration lässt sich als YAML-Manifeste exportieren und wieder anwenden –
   <figcaption>Audit-Log mit geprüfter Hash-Kette (Testdaten).</figcaption>
 </figure>
 </div>
+:::
+
+## Konfiguration in der Oberfläche {#konfiguration}
+
+Seit v0.3.0 lässt sich alles Wesentliche in der Admin-UI einstellen. Unter **Einstellungen → „Lauf-Kontrolle & Werkzeuge“** stehen die Laufzeit-Einstellungen (Ressource `GatewaySettings`): je Feld der wirksame Wert und seine Herkunft – Standard, YAML, Umgebung oder UI. Änderungen wirken ohne Neustart auf allen Instanzen, „Zurücksetzen“ übernimmt wieder den Startwert.
+
+::: html
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/img/ui/einstellungen-dunkel.webp" width="1200" height="917">
+    <img src="assets/img/ui/einstellungen-hell.webp" width="1200" height="917" loading="lazy" decoding="async" alt="Karte „Lauf-Kontrolle & Werkzeuge“ der fiktiven Acme GmbH: Profil strict mit Herkunft UI statt YAML-Wert compat, darunter Gültigkeit von Freigabeanträgen, Aufbewahrung, Prüfung auf /mcp und Einstellungen des Werkzeugs web_fetch, jeweils mit Wert, Herkunft und Schaltfläche Ändern">
+  </picture>
+  <figcaption>Laufzeit-Einstellungen mit wirksamem Wert und Herkunft je Feld (Beispieldaten).</figcaption>
+</figure>
+:::
+
+Die Karte **„Startkonfiguration“** zeigt die wirksamen Startwerte mit Herkunft; Geheimnisse und Zugangsdaten in URLs sind redigiert. Neustartpflichtige Werte lassen sich als Override für den nächsten Start ändern – mit Hinweis „Neustart nötig“, Diff „aktuell → nächster Start“ und YAML-Schnipsel für das Deployment. Per YAML-Datei oder Umgebungsvariable gesetzte Werte haben Vorrang und sind als „durch Deployment festgelegt“ gesperrt.
+
+::: html
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/img/ui/startkonfiguration-dunkel.webp" width="1200" height="1083">
+    <img src="assets/img/ui/startkonfiguration-hell.webp" width="1200" height="1083" loading="lazy" decoding="async" alt="Karte „Startkonfiguration“: Hinweis „Neustart nötig“ für egress.ports von 443 auf 443 und 8443, Gruppen Lauf-Kontrolle, Werkzeug approval_status, Egress-Proxy, Ereignis-Webhooks und OpenTelemetry; runs.max_ttl_secs und runs.sync_interval_ms sind durch Deployment festgelegt (YAML bzw. Umgebungsvariable)">
+  </picture>
+  <figcaption>Startkonfiguration: Override für den nächsten Start, Vorrang für YAML und Umgebung.</figcaption>
+</figure>
+:::
+
+Die Seiten **„Egress“** und **„Webhooks“** verwalten die neuen Ressourcen `EgressPolicy` – zusätzliche Allow-/Denylisten des Egress-Proxys je Ebene, Sperren gewinnen – und `Webhook` mit Ereignisauswahl, Signatur-Secret als Verweis und Testversand. Webhooks aus der Startkonfiguration erscheinen daneben nur lesbar.
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/img/ui/egress-dunkel.webp" width="1200" height="750">
+    <img src="assets/img/ui/egress-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Seite „Egress“ mit zwei Regeln: global-registries erlaubt pypi.org, files.pythonhosted.org und registry.npmjs.org für alle Keys, platform-github erlaubt github.com und *.github.com für das Team platform und sperrt gist.github.com">
+  </picture>
+  <figcaption>Egress-Regeln je Ebene – wirken ohne Neustart zusätzlich zur Startkonfiguration.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="assets/img/ui/webhook-formular-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Dialog „Webhook ops-approvals“ mit URL, ausgewählten Ereignissen approval.requested und approval.decided, Auswahl des Signatur-Secrets, Status aktiv, Zeitlimit und Versuchen">
+  <figcaption>Webhook mit Ereignisauswahl und Signatur-Secret.</figcaption>
+</figure>
+</div>
+:::
+
+**Tool-Richtlinien** haben ein Formular für ihre Bedingungen: Laufzustand (tainted, sensitive), Laufkennung, Wirkung und Quelle der Einstufung sowie, ob die Regel auf Tools in LLM-Anfragen oder auf Tool-Aufrufe über `/mcp` wirkt. Beim Bearbeiten bleiben alle Felder der Richtlinie erhalten.
+
+::: html
+<figure class="shot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/img/ui/tool-richtlinie-dunkel.webp" width="1200" height="833">
+    <img src="assets/img/ui/tool-richtlinie-hell.webp" width="1200" height="833" loading="lazy" decoding="async" alt="Dialog „Richtlinie tainted-write-github bearbeiten“: Herkunft github, Bedingungen Lauf tainted ja, Wirkung schreiben und nach außen senden, wirkt auf Tool-Aufrufe über /mcp">
+  </picture>
+  <figcaption>Tool-Richtlinie: schreibende GitHub-Tools in tainted Läufen nur nach Freigabe.</figcaption>
+</figure>
 :::
 
 ## Befehlspalette {#befehlspalette}

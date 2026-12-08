@@ -1,11 +1,11 @@
 title: Status & Roadmap
-summary: Wo ai-gw Anfang Dezember 2026 steht – Release v0.2.1 mit Phase 16 „Lauf-Kontrolle“ für Agenten, was umgesetzt ist und welche Themen als Nächstes anstehen.
+summary: Wo ai-gw Anfang Dezember 2026 steht – Release v0.3.0 mit der Konfiguration in der Oberfläche, davor v0.2.1 mit Phase 16 „Lauf-Kontrolle“ für Agenten, was umgesetzt ist und welche Themen als Nächstes anstehen.
 toc: ja
 ---
 ## Stand Anfang Dezember 2026 {#stand}
 
 ai-gw ist seit November 2026 öffentlich; am 2026-11-25 ist mit **v0.1.0** das erste Release
-erschienen, am 2026-12-08 folgte **v0.2.1**. Der geplante Funktionsumfang der ersten Version ist **umgesetzt und getestet**: Datenebene mit OpenAI- und Anthropic-Eingang, alle genannten
+erschienen, am 2026-12-08 folgten **v0.2.1** und **v0.3.0**. Der geplante Funktionsumfang der ersten Version ist **umgesetzt und getestet**: Datenebene mit OpenAI- und Anthropic-Eingang, alle genannten
 Anbieter, Routing und Resilienz, Mandanten, Limits und Budgets, Plugin-Kette mit Guardrails,
 Antwort-Cache, MCP-Gateway, Admin-API und Admin-UI, GitOps, Beobachtung, SQLite und Postgres,
 Container-Image. Seitdem sind unter anderem WASM-Plugins mit Signaturen, Tool-Inventar und
@@ -15,15 +15,16 @@ Workload-/Agent-Identitäten (Microsoft Entra Agent ID), die Kostenanalyse mit B
 Chargeback-Export, Budgets je Deployment mit Account-Rotation, Sigstore-Signaturen und
 Vier-Augen-Freigabe für WASM-Module, das Container-Image für arm64, das Helm-Chart und die
 Release-Lieferung mit Attestierungen hinzugekommen. Mit v0.2.1 ist Phase 16
-„Lauf-Kontrolle“ für Agenten erschienen ([siehe unten](#phase-16)). Das vollständige
+„Lauf-Kontrolle“ für Agenten erschienen ([siehe unten](#phase-16)), mit v0.3.0 ist alles
+Wesentliche in der Admin-UI konfigurierbar ([siehe unten](#release)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
-> **Release v0.2.1 veröffentlicht (2026-12-08).** Die Version bringt die Lauf-Kontrolle für
-> Agenten (Laufkennung mit Not-Aus, Einstufung, Freigaben mit Vier-Augen-Prinzip, Traceability,
-> Guardrails auf `/mcp`, Egress-Proxy) – als Binaries für linux amd64 und arm64, als
-> Multi-Arch-Container-Image und mit Helm-Chart, alle Artefakte mit Prüfsummen, SBOM und
-> Sigstore-Attestierungen:
-> [Release v0.2.1 auf GitHub](https://github.com/mupf-dev/ai-gw/releases/tag/v0.2.1) ·
+> **Release v0.3.0 veröffentlicht (2026-12-08).** Alles Wesentliche ist jetzt in der Admin-UI
+> konfigurierbar – Tool-Richtlinien mit Bedingungen, Laufzeit-Einstellungen, Egress-Regeln,
+> Webhooks und die Startkonfiguration –, Configuration as Code bleibt führend. Wie bisher als
+> Binaries für linux amd64 und arm64, als Multi-Arch-Container-Image und mit Helm-Chart, alle
+> Artefakte mit Prüfsummen, SBOM und Sigstore-Attestierungen:
+> [Release v0.3.0 auf GitHub](https://github.com/mupf-dev/ai-gw/releases/tag/v0.3.0) ·
 > [Installation](schnellstart.html#release). Bis 1.0 können sich Konfiguration, Manifest-Format
 > (`aigw/v1alpha1`) und Admin-API zwischen Minor-Versionen inkompatibel ändern.
 
@@ -41,12 +42,41 @@ Release-Lieferung mit Attestierungen hinzugekommen. Mit v0.2.1 ist Phase 16
 | Tools und MCP | MCP-Gateway mit Freigaben, Tool-Inventar, Tool-Richtlinien; seit v0.2.1: eingebauter Server `aigw` mit `web_fetch`, Einstufung der Werkzeuge, Tool-Richtlinien mit Bedingungen auch auf `/mcp`, Guardrails und Plugins auf Tool-Argumenten und -Ergebnissen |
 | Agenten-Egress | seit v0.2.1: Egress-Proxy (`CONNECT` ohne TLS-Aufbruch, Domainlisten je Team/Key, SNI-Abgleich, SSRF-Schutz), Rollen `llm`/`mcp`/`egress` für getrennten Betrieb, Laufkennung mit Not-Aus und Laufzustand, Freigabe schreibender Aufrufe, Zeitleiste je Lauf, Rezept für Claude Code |
 | Cache | exakt (RAM, Redis) und semantisch (HNSW, pgvector, Redis Search) |
+| Konfiguration | seit v0.3.0: Laufzeit-Einstellungen, Egress-Regeln und Webhooks als Ressourcen, Startkonfiguration mit Herkunft je Wert und Overrides für den nächsten Start, alles in der Admin-UI und per GitOps; Vorrang für Configuration as Code |
 | Betrieb | Admin-UI, Admin-API (OpenAPI), OIDC und Rollen, GitOps, Audit-Log mit Hash-Kette, Prometheus, OpenTelemetry, Compose, Kubernetes, Helm-Chart |
 | Leistung | Lastmessungen und Vergleich mit LiteLLM unter gleichen Bedingungen ([Messwerte](doku/leistung.html)) |
 
-## Release v0.2.1 {#release}
+## Release v0.3.0 {#release}
 
-Release v0.2.1 (2026-12-08) bringt Phase 16 „Lauf-Kontrolle“ für Agenten:
+Release v0.3.0 (2026-12-08) macht alles Wesentliche in der Admin-UI konfigurierbar, ohne
+Configuration as Code aufzugeben:
+
+- **Lauf-Kontrolle in der UI:** Formulare für Tool-Richtlinien mit Bedingungen (`when`:
+  Laufzustand, Laufkennung, Einstufung) und Geltungsbereich (`appliesTo`), Guardrails und Plugins
+  für Tool-Aufrufe über `/mcp`, `requireRun` an MCP-Freigaben; Admins stellen Laufkennungen
+  direkt auf der Seite „Läufe“ aus.
+- **Neue Ressourcen:** `GatewaySettings` (Seite „Einstellungen“, wirksamer Wert und Herkunft je
+  Feld, ohne Neustart auf allen Instanzen), `EgressPolicy` (Seite „Egress“, Allow-/Denylisten je
+  Ebene) und `Webhook` (Seite „Webhooks“, Ereignisauswahl, Signatur-Secret, Testversand).
+- **Startkonfiguration in der UI:** wirksame Startwerte mit Herkunft, Geheimnisse redigiert;
+  neustartpflichtige Werte als Override für den nächsten Start mit Diff und YAML-Schnipsel; per
+  YAML oder Umgebung gesetzte Werte erscheinen als „durch Deployment festgelegt“.
+- **Configuration as Code bleibt führend:** Vorrang für Startwerte Standard < UI-Override <
+  YAML < Umgebung; Ressourcen per GitOps-Manifest, Nur-YAML-Modus; Beispiel
+  `config/examples/runtime-settings/`.
+- **Behoben:** SQLite wartet bei gleichzeitigen Schreibvorgängen auf die Schreibsperre
+  (`BEGIN IMMEDIATE`) statt sporadisch mit „database is locked“ abzubrechen; das Bearbeiten
+  einer Tool-Richtlinie bzw. MCP-Freigabe verliert `when`/`appliesTo`/`requireRun` nicht mehr.
+- **Entwicklung:** Die CI läuft jetzt als Forgejo-Actions-Workflow.
+- **Lieferung** wie bisher: Binaries `ai-gw-0.3.0-linux-amd64.tar.gz` und `…-linux-arm64.tar.gz`
+  (glibc ≥ 2.34), Multi-Arch-Container-Image mit den Tags `0.3.0`, `0.3` und `latest`,
+  Helm-Chart `deploy/helm/ai-gw`, dazu `SHA256SUMS`, SBOM und Sigstore-Attestierungen.
+
+Download und Notizen: [Release v0.3.0 auf GitHub](https://github.com/mupf-dev/ai-gw/releases/tag/v0.3.0).
+
+### Release v0.2.1 {#release-0-2-1}
+
+Release v0.2.1 (2026-12-08) brachte Phase 16 „Lauf-Kontrolle“ für Agenten:
 
 - **Laufkennung und Not-Aus:** jeder Agentenlauf mit eigenem Run-Token, Sperre einzeln oder als
   Not-Aus je Key/Team, wirksam auf allen Instanzen; CLI `aigw run-token`.
@@ -61,13 +91,10 @@ Release v0.2.1 (2026-12-08) bringt Phase 16 „Lauf-Kontrolle“ für Agenten:
 - **Werkzeuge und Betrieb:** eingebautes `web_fetch`, Rollen `llm`/`mcp`/`egress`, Egress-Proxy,
   Rezept für Claude Code.
 - **Sicherheit:** wasmtime 50.0.4, serde_json 1.0.157.
-- **Lieferung** wie bisher: Binaries `ai-gw-0.2.1-linux-amd64.tar.gz` und `…-linux-arm64.tar.gz`
-  (glibc ≥ 2.34), Multi-Arch-Container-Image mit den Tags `0.2.1`, `0.2` und `latest`,
-  Helm-Chart `deploy/helm/ai-gw`, dazu `SHA256SUMS`, SBOM und Sigstore-Attestierungen.
 
 Download und Notizen: [Release v0.2.1 auf GitHub](https://github.com/mupf-dev/ai-gw/releases/tag/v0.2.1).
 
-Das vorherige Release [v0.1.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.1.0) (2026-11-25) war die erste
+Das Release [v0.1.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.1.0) (2026-11-25) war die erste
 veröffentlichte Version: Binaries, Container-Image und Helm-Chart mit Prüfsummen, SBOM und
 Attestierungen, Tokenizer-Tabellen per `aigw tokenizer fetch`, Code unter FSL-1.1-ALv2,
 Plugin-Schnittstelle (WIT) unter Apache-2.0, Dokumentation unter CC BY 4.0.

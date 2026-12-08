@@ -276,12 +276,37 @@ Token wirkt genau wie der Key, dem die Identität zugeordnet ist. Mehr:
 - **Admin-API** mit OpenAPI-Spezifikation, ETag/If-Match, Cursor-Pagination und Fehlern nach
   RFC 9457; die Typen der UI werden daraus erzeugt.
 - **Admin-UI** (Svelte 5, eingebettet): Ressourcen-Editoren, Analytics, Log-Explorer, Playground,
-  Befehlspalette, YAML-Import/-Export. Ansicht: [Die Oberfläche](oberflaeche.html).
+  Befehlspalette, YAML-Import/-Export, Einstellungen mit Herkunft je Wert. Ansicht: [Die Oberfläche](oberflaeche.html).
 - **Anmeldung** per OIDC (generisch oder Microsoft Entra ID), Rollen `admin`, `org-admin`,
   `team-admin`, `viewer`, `auditor`, `gitops`; Admin-API-Keys für Automatisierung, einmaliges
   Bootstrap-Token für die Erstinstallation.
 - **GitOps:** `aigw config export | diff | apply | validate`, Trockenlauf und Prune, Modus „nur
   YAML“. Geheimnisse stehen im YAML nur als Verweis auf Umgebung oder Datei.
+
+### Konfiguration: Oberfläche und Configuration as Code {#konfiguration}
+
+Seit v0.3.0 lässt sich alles Wesentliche in der Admin-UI einstellen – ohne dass Configuration as
+Code an Bedeutung verliert. Beide Wege führen zu denselben Ressourcen und derselben Prüfung.
+
+- **Laufzeit-Einstellungen** (Ressource `GatewaySettings`): Profil der Lauf-Kontrolle,
+  Gültigkeit von Freigaben, Aufbewahrung, Schutz von `/mcp`, eingebautes `web_fetch`, Traces je
+  Lauf. Wirksam ohne Neustart auf allen Instanzen; die UI zeigt je Feld den wirksamen Wert und
+  seine Herkunft, ein leeres Feld übernimmt wieder den Startwert.
+- **Egress-Regeln** (`EgressPolicy`): zusätzliche Allow-/Denylisten je Ebene (global,
+  Organisation, Team, Key), Sperren gewinnen. **Webhooks** (`Webhook`): Ereignisauswahl,
+  Signatur-Secret als Verweis, aktiv/inaktiv, Testversand.
+- **Tool-Richtlinien** mit Bedingungen (Laufzustand, Laufkennung, Einstufung) und
+  Geltungsbereich, Guardrails für Tool-Aufrufe über `/mcp`, `requireRun` an MCP-Freigaben;
+  Laufkennungen können Admins direkt ausstellen.
+- **Startkonfiguration:** die wirksamen Startwerte mit Herkunft, Geheimnisse redigiert.
+  Neustartpflichtige Werte lassen sich als Override für den nächsten Start ändern – mit Diff
+  „aktuell ↔ nächster Start“ und Export als YAML-Schnipsel für das Deployment.
+- **Vorrang:** Für Startwerte gilt Standard < Override aus der UI < YAML-Datei <
+  Umgebungsvariable `AIGW_…`; per Deployment gesetzte Werte sind in der UI als „durch Deployment
+  festgelegt“ gesperrt. Laufzeit-Ressourcen überschreiben die Startwerte und werden wie alle
+  anderen Ressourcen per GitOps-Manifest verwaltet und auditiert.
+- **Nur-YAML-Modus:** `gitops.read_only_admin: true` macht UI und Admin-API lesend,
+  `admin.ui_startup_overrides: false` sperrt nur die Overrides der Startwerte.
 
 ## Betrieb {#betrieb}
 

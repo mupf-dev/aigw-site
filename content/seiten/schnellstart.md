@@ -2,29 +2,30 @@ title: Schnellstart
 summary: ai-gw aus dem Release installieren (Binary, Container-Image, Helm) oder mit Docker aus den Quellen starten, die Admin-UI öffnen, einen Anbieter anbinden und den ersten Request senden – dazu Docker Compose mit Postgres und Redis, Kubernetes und Betrieb ohne Container.
 toc: ja
 ---
-> **Release v0.2.1** (2026-12-08) ist die aktuelle Version, mit der Lauf-Kontrolle für Agenten
-> (Vorgänger: v0.1.0 vom 2026-11-25). Bis 1.0 können sich
+> **Release v0.3.0** (2026-12-08) ist die aktuelle Version: alles Wesentliche in der Admin-UI
+> konfigurierbar, Configuration as Code bleibt führend (Vorgänger: v0.2.1 mit der Lauf-Kontrolle
+> für Agenten, v0.1.0 vom 2026-11-25). Bis 1.0 können sich
 > Konfiguration, Manifest-Format und Admin-API inkompatibel ändern – das
 > [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) nennt solche Änderungen.
 
 ## Installation aus dem Release {#release}
 
-Jeder Release auf der [Release-Seite](https://github.com/mupf-dev/ai-gw/releases/tag/v0.2.1)
+Jeder Release auf der [Release-Seite](https://github.com/mupf-dev/ai-gw/releases/tag/v0.3.0)
 liefert fertige Binaries, ein Container-Image und das Helm-Chart im Quellstand des Tags. Alle
 Artefakte sind über Sigstore attestiert (SLSA-Build-Provenance und SBOM).
 
 | Artefakt | Inhalt |
 |---|---|
-| `ai-gw-0.2.1-linux-amd64.tar.gz`, `ai-gw-0.2.1-linux-arm64.tar.gz` | Binary `aigw` mit eingebetteter Admin-UI (glibc ≥ 2.34: Debian 12+, Ubuntu 22.04+, RHEL/Alma/Rocky 9+), Beispielkonfiguration `config/aigw.example.yaml`, Lizenz, Lizenzübersicht, Changelog |
-| Container-Image | Multi-Arch (amd64 + arm64), distroless, nicht-root; Tags `0.2.1`, `0.2` und `latest` |
+| `ai-gw-0.3.0-linux-amd64.tar.gz`, `ai-gw-0.3.0-linux-arm64.tar.gz` | Binary `aigw` mit eingebetteter Admin-UI (glibc ≥ 2.34: Debian 12+, Ubuntu 22.04+, RHEL/Alma/Rocky 9+), Beispielkonfiguration `config/aigw.example.yaml`, Lizenz, Lizenzübersicht, Changelog |
+| Container-Image | Multi-Arch (amd64 + arm64), distroless, nicht-root; Tags `0.3.0`, `0.3` und `latest` |
 | `SHA256SUMS` | Prüfsummen der Archive und des SBOM |
-| `ai-gw-0.2.1.cdx.json` | SBOM (CycloneDX) |
-| `ai-gw-0.2.1.provenance.sigstore.json` | SLSA-Build-Provenance der Archive (Sigstore-Bundle) |
+| `ai-gw-0.3.0.cdx.json` | SBOM (CycloneDX) |
+| `ai-gw-0.3.0.provenance.sigstore.json` | SLSA-Build-Provenance der Archive (Sigstore-Bundle) |
 
 **Binary** (linux amd64 oder arm64):
 
 ```sh
-V=0.2.1; A=amd64                                          # oder arm64
+V=0.3.0; A=amd64                                          # oder arm64
 curl -fLO https://github.com/mupf-dev/ai-gw/releases/download/v$V/ai-gw-$V-linux-$A.tar.gz
 curl -fLO https://github.com/mupf-dev/ai-gw/releases/download/v$V/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing && tar -xzf ai-gw-$V-linux-$A.tar.gz
@@ -47,7 +48,7 @@ aus dem Quellstand des Tags installiert. Es legt keine Secrets an; der Master-Ke
 `aigw keygen --out master-key`) kommt aus einem vorhandenen Secret:
 
 ```sh
-git clone --branch v0.2.1 https://github.com/mupf-dev/ai-gw.git && cd ai-gw
+git clone --branch v0.3.0 https://github.com/mupf-dev/ai-gw.git && cd ai-gw
 kubectl create namespace aigw
 kubectl -n aigw create secret generic aigw-master-key --from-file=master-key=./master-key
 helm install ai-gw ./deploy/helm/ai-gw -n aigw --set masterKey.existingSecret=aigw-master-key
@@ -139,6 +140,14 @@ curl -s localhost:4001/admin/api/v1/config:apply -H "authorization: Bearer <boot
 
 Weitere Beispiele im Repository unter `config/examples/`: Anbieter, Teams und Budgets,
 Guardrails, Cache, MCP, GitOps und ein Aufbau mit Postgres und Redis.
+
+> **Automatische Deployments:** Alles, was die Admin-UI einstellt, lässt sich auch als Code
+> festlegen – Startwerte in `aigw.yaml` oder als Umgebungsvariable `AIGW_<ABSCHNITT>__<FELD>`,
+> Ressourcen (auch `GatewaySettings`, `EgressPolicy` und `Webhook`) als Manifeste per
+> `aigw config apply` oder `config:apply` aus der CI. Per YAML oder Umgebung gesetzte Startwerte
+> haben Vorrang vor Änderungen in der UI und erscheinen dort als „durch Deployment festgelegt“;
+> mit `gitops.read_only_admin: true` ist die UI nur noch lesend. Beispiel:
+> `config/examples/runtime-settings/`.
 
 ## 4. Erster Request {#request}
 
