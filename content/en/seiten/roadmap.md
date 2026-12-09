@@ -1,5 +1,5 @@
 title: Status & roadmap
-summary: Where SymphonAI stands in early December 2026 – release v0.3.0 with configuration in the admin UI, before that v0.2.1 with phase 16 “run control” for agents, what is implemented and which topics come next.
+summary: Where SymphonAI stands in early December 2026 – release v0.4.0 with the new product name, v0.3.0 with configuration in the admin UI, before that v0.2.1 with phase 16 “run control” for agents, what is implemented and which topics come next.
 toc: ja
 de: roadmap
 ---
@@ -18,6 +18,10 @@ image, the Helm chart and release delivery with attestations have been added, am
 v0.2.1, phase 16 “run control” for agents has been released ([see below](#phase-16)); with v0.3.0,
 everything essential can be configured in the admin UI ([see below](#release)). The full
 [changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) is in the repository.
+
+> **Release v0.4.0 published (2026-12-09):** new product name SymphonAI (formerly ai-gw); technical
+> names such as the binary `aigw`, `AIGW_*`, image and Helm chart stay unchanged –
+> [Release v0.4.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.4.0).
 
 > **Release v0.3.0 published (2026-12-08).** Everything essential can now be configured in the
 > admin UI – tool policies with conditions, runtime settings, egress rules, webhooks and the
@@ -122,6 +126,15 @@ The phase is thus fully implemented and released with v0.2.1. The building block
 [Connecting agents under control](features.html#agenten) and [Approvals](features.html#freigaben), the setup under
 [Using with Claude Code](quickstart.html#claude-code). In the egress proxy, the run ID replaces the API key in the proxy
 URL, so the remaining outbound traffic also depends on the run state.
+
+## Next {#naechstes}
+
+- **Post-quantum cryptography:** hybrid key exchange (X25519MLKEM768) for incoming and outgoing
+  TLS connections, configurable via YAML, environment variable and admin UI, showing the
+  negotiated scheme; assessment of quantum-safe signatures.
+- **Extend OpenTelemetry:** GenAI semantic conventions (model, provider, tokens), spans for MCP
+  tools, trace propagation to providers and MCP servers, metrics and logs via OTLP; content only
+  on explicit opt-in.
 
 ## Afterwards {#danach}
 

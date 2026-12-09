@@ -1,5 +1,5 @@
 title: Status & Roadmap
-summary: Wo SymphonAI Anfang Dezember 2026 steht – Release v0.3.0 mit der Konfiguration in der Oberfläche, davor v0.2.1 mit Phase 16 „Lauf-Kontrolle“ für Agenten, was umgesetzt ist und welche Themen als Nächstes anstehen.
+summary: Wo SymphonAI Anfang Dezember 2026 steht – Release v0.4.0 mit neuem Produktnamen, v0.3.0 mit der Konfiguration in der Oberfläche, davor v0.2.1 mit Phase 16 „Lauf-Kontrolle“ für Agenten, was umgesetzt ist und welche Themen als Nächstes anstehen.
 toc: ja
 ---
 ## Stand Anfang Dezember 2026 {#stand}
@@ -18,6 +18,10 @@ Release-Lieferung mit Attestierungen hinzugekommen. Mit v0.2.1 ist Phase 16
 „Lauf-Kontrolle“ für Agenten erschienen ([siehe unten](#phase-16)), mit v0.3.0 ist alles
 Wesentliche in der Admin-UI konfigurierbar ([siehe unten](#release)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
+
+> **Release v0.4.0 veröffentlicht (2026-12-09):** neuer Produktname SymphonAI (früher ai-gw), technische
+> Namen wie Binary `aigw`, `AIGW_*`, Image und Helm-Chart bleiben unverändert –
+> [Release v0.4.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.4.0).
 
 > **Release v0.3.0 veröffentlicht (2026-12-08).** Alles Wesentliche ist jetzt in der Admin-UI
 > konfigurierbar – Tool-Richtlinien mit Bedingungen, Laufzeit-Einstellungen, Egress-Regeln,
@@ -124,6 +128,15 @@ Damit ist die Phase vollständig umgesetzt und mit v0.2.1 veröffentlicht. Die B
 [Agenten kontrolliert anbinden](funktionen.html#agenten) und [Freigaben](funktionen.html#freigaben), die Einrichtung
 [Mit Claude Code nutzen](schnellstart.html#claude-code). Im Egress-Proxy ersetzt die Laufkennung den API-Key in der
 Proxy-URL; so hängt auch der übrige ausgehende Verkehr am Laufzustand.
+
+## Als Nächstes {#naechstes}
+
+- **Post-Quanten-Kryptografie:** hybrider Schlüsselaustausch (X25519MLKEM768) für eingehende und
+  ausgehende TLS-Verbindungen, konfigurierbar per YAML, Umgebungsvariable und Admin-UI, mit Anzeige
+  des ausgehandelten Verfahrens; Bewertung quantensicherer Signaturen.
+- **OpenTelemetry ausbauen:** GenAI-Semantic-Conventions (Modell, Anbieter, Token), Spans für
+  MCP-Werkzeuge, Trace-Weitergabe an Anbieter und MCP-Server, Metriken und Logs per OTLP;
+  Inhalte nur auf ausdrücklichen Wunsch.
 
 ## Danach {#danach}
 

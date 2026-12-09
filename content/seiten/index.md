@@ -6,7 +6,7 @@ hero: ja
 <section class="hero" aria-labelledby="hero-titel">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Source Available · Rust · FSL-1.1 · Release v0.3.0</p>
+      <p class="eyebrow">Source Available · Rust · FSL-1.1 · Release v0.4.0</p>
       <h1 id="hero-titel">Ein Endpunkt.<br><span class="hl">Alle Modelle.</span></h1>
       <p class="lead"><strong>SymphonAI</strong> (früher ai-gw) ist ein selbst gehostetes AI-Gateway: Anwendungen und Agenten sprechen eine OpenAI- oder Anthropic-kompatible API, SymphonAI verteilt die Anfragen auf OpenAI, Azure OpenAI, Anthropic, AWS Bedrock, Gemini, Mistral, Ollama, vLLM und weitere – mit Schlüsseln je Team, Limits, Budgets, Guardrails und vollständigem Log. Gateway, Admin-API und Admin-UI stecken in einem Binary.</p>
       <div class="buttons">
@@ -161,14 +161,14 @@ hero: ja
       <p>Binary oder Container-Image aus dem Release holen (oder selbst bauen), Master-Key erzeugen, starten – die Admin-UI führt durch Organisation, Zugangsdaten, Modellgruppe und API-Key. Alternativ alles als YAML anwenden.</p>
       <div class="buttons">
         <a class="btn primary" href="schnellstart.html">Schnellstart</a>
-        <a class="btn" href="https://github.com/mupf-dev/ai-gw/releases/tag/v0.3.0" rel="noopener">Release v0.3.0</a>
+        <a class="btn" href="https://github.com/mupf-dev/ai-gw/releases/tag/v0.4.0" rel="noopener">Release v0.4.0</a>
         <a class="btn" href="https://github.com/mupf-dev/ai-gw" rel="noopener">Repository auf GitHub</a>
         <a class="btn" href="mitmachen.html">Mitmachen</a>
       </div>
     </div>
     <div class="status">
       <p><span class="tag">Projektstand · Dezember 2026</span></p>
-      <p>Release <strong>v0.3.0</strong> ist am 2026-12-08 erschienen. Alles Wesentliche lässt sich jetzt <a href="oberflaeche.html#konfiguration">in der Admin-UI konfigurieren</a>: Tool-Richtlinien mit Bedingungen, Laufzeit-Einstellungen mit Herkunft je Wert, Egress-Regeln, Webhooks mit Testversand und die Startkonfiguration. Configuration as Code bleibt führend: per YAML oder Umgebungsvariable gesetzte Startwerte haben Vorrang, Ressourcen lassen sich weiter als GitOps-Manifeste verwalten. Seit v0.2.1 gibt es die <a href="funktionen.html#agenten">Lauf-Kontrolle für Agenten</a>. Wie bisher gibt es Binaries für linux amd64 und arm64, ein Multi-Arch-Container-Image und ein Helm-Chart, mit Prüfsummen, SBOM und Sigstore-Attestierungen. Bis 1.0 können sich Konfiguration und Admin-API inkompatibel ändern.</p>
+      <p>Release <strong>v0.4.0</strong> ist am 2026-12-09 erschienen: Das Projekt heißt jetzt <strong>SymphonAI</strong> (früher ai-gw); Binary, Umgebungsvariablen, Image und Helm-Chart behalten ihre Namen, bestehende Installationen laufen unverändert weiter. Seit v0.3.0 lässt sich alles Wesentliche <a href="oberflaeche.html#konfiguration">in der Admin-UI konfigurieren</a>: Tool-Richtlinien mit Bedingungen, Laufzeit-Einstellungen mit Herkunft je Wert, Egress-Regeln, Webhooks mit Testversand und die Startkonfiguration. Configuration as Code bleibt führend: per YAML oder Umgebungsvariable gesetzte Startwerte haben Vorrang, Ressourcen lassen sich weiter als GitOps-Manifeste verwalten. Seit v0.2.1 gibt es die <a href="funktionen.html#agenten">Lauf-Kontrolle für Agenten</a>. Wie bisher gibt es Binaries für linux amd64 und arm64, ein Multi-Arch-Container-Image und ein Helm-Chart, mit Prüfsummen, SBOM und Sigstore-Attestierungen. Bis 1.0 können sich Konfiguration und Admin-API inkompatibel ändern.</p>
       <p><a href="roadmap.html">Status &amp; Roadmap</a></p>
     </div>
   </div>
