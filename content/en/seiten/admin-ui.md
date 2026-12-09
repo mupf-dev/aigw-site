@@ -239,3 +239,22 @@ How trustworthy a tool's content is and what it affects is set in the **MCP serv
 </figure>
 </div>
 :::
+
+**Signing in to the upstream:** In the MCP server form, the global admin creates **sign-in profiles** – a default profile and further named profiles with a method (shared secret, OAuth/Entra client credentials, managed identity), secret selection instead of values and “assignable to” for delegated bindings. The **Bindings** tab assigns a profile to organizations, teams or keys; **Effective for …** shows which binding and profile apply to a key.
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <img src="../assets/img/ui/mcp-anmeldeprofile-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Register MCP server form (German UI): sign-in by profile, default profile static with secret selection, below further profiles – ci (static, assignable to a team) and mi (managed identity with scope and a note on the startup configuration).">
+  <figcaption>Sign-in profiles on the server: method, secret references, assignment.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="../assets/img/ui/mcp-bindungen-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Bindings tab (German UI): table with a binding that assigns the server's profile ci to a team.">
+  <figcaption>Bindings: organization, team or key → profile.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="../assets/img/ui/mcp-wirksam-anmeldung-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Effective for … tab for an API key (German UI): sign-in via the team binding with profile ci (static), the binding is marked as chosen.">
+  <figcaption>Effective for …: binding → profile → method.</figcaption>
+</figure>
+</div>
+:::

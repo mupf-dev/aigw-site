@@ -112,7 +112,13 @@ einen Endpunkt alle für ihren Key freigegebenen Tools, Prompts und Ressourcen; 
 **global, je Organisation, Team und Key** bis auf Tool-Ebene. Erteilende Freigaben der Ebenen
 werden vereinigt, **Obergrenzen** (`mode: limit`) begrenzen eine Ebene samt allem darunter, und
 Ausschlüsse gewinnen immer. „Wirksam für …“ zeigt je Key und Tool, welche Freigabe erteilt,
-begrenzt oder ausschließt. Zusätzlich führt SymphonAI ein **Inventar aller Tools**, die
+begrenzt oder ausschließt. Beim Upstream meldet sich SymphonAI mit einer **eigenen Identität**
+an – eingehende Tokens reicht es nie durch: **Anmeldeprofile** am MCP-Server (geteiltes Secret,
+OAuth 2.0 Client Credentials mit Discovery, Microsoft Entra ID mit Secret, Zertifikat oder
+föderierter Managed Identity, Managed bzw. Workload Identity des Gateways) und **Bindungen** je
+Organisation, Team oder Key legen fest, welches Profil gilt. Tokens werden je Anfrage gesetzt,
+vor Ablauf erneuert und nach einer Ablehnung einmal neu geholt; Tokens der Gateway-Identität
+gibt es nur für ausdrücklich freigegebene Ziele. Zusätzlich führt SymphonAI ein **Inventar aller Tools**, die
 Anwendungen in ihren Anfragen mitschicken, erkennt Änderungen an Beschreibungen und setzt
 **Tool-Richtlinien** durch. Mehr: [MCP-Gateway](doku/mcp-gateway.html),
 [Tool-Inventar und Tool-Richtlinien](doku/tool-richtlinien.html).

@@ -238,3 +238,22 @@ Wie vertrauenswürdig die Inhalte eines Werkzeugs sind und was es bewirkt, steht
 </figure>
 </div>
 :::
+
+**Anmeldung beim Upstream:** Im Formular des MCP-Servers legt der globale Admin **Anmeldeprofile** an – ein Standardprofil und weitere benannte Profile mit Verfahren (geteiltes Secret, OAuth/Entra Client Credentials, Managed Identity), Secret-Auswahl statt Werten und „Zuordenbar an“ für delegierte Bindungen. Der Reiter **Bindungen** ordnet Organisationen, Teams oder Keys ein Profil zu; **Wirksam für …** zeigt, welche Bindung und welches Profil für einen Key gelten.
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <img src="assets/img/ui/mcp-anmeldeprofile-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Formular „MCP-Server registrieren“: Anmeldung per Anmeldeprofil, Standardprofil static mit Secret-Auswahl, darunter weitere Profile – ci (static, zuordenbar an ein Team) und mi (Managed Identity mit Scope und Hinweis auf die Startkonfiguration).">
+  <figcaption>Anmeldeprofile am Server: Verfahren, Secret-Verweise, Zuordnung.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="assets/img/ui/mcp-bindungen-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Reiter „Bindungen“: Tabelle mit einer Bindung, die einem Team das Profil ci des Servers zuordnet.">
+  <figcaption>Bindungen: Organisation, Team oder Key → Profil.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="assets/img/ui/mcp-wirksam-anmeldung-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Reiter „Wirksam für …“ für einen API-Key: Anmeldung über die Team-Bindung mit Profil ci (static), die Bindung ist als gewählt markiert.">
+  <figcaption>Wirksam für …: Bindung → Profil → Verfahren.</figcaption>
+</figure>
+</div>
+:::

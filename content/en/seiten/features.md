@@ -110,7 +110,13 @@ endpoint, clients see all tools, prompts and resources granted to their key; gra
 **globally, per organization, team and key** down to individual tools. Granting entries of the
 levels are combined, **ceilings** (`mode: limit`) cap a level and everything below it, and
 exclusions always win. “Effective for …” shows per key and tool which grant allows, caps or
-excludes it. In addition, SymphonAI keeps an **inventory of all tools**
+excludes it. Towards the upstream, SymphonAI signs in with **its own identity** and never passes
+incoming tokens through: **sign-in profiles** on the MCP server (shared secret, OAuth 2.0 client
+credentials with discovery, Microsoft Entra ID with secret, certificate or federated managed
+identity, managed or workload identity of the gateway) and **bindings** per organization, team
+or key decide which profile applies. Tokens are set per request, renewed before they expire and
+fetched once more after a rejection; tokens of the gateway identity are only issued for
+explicitly allowed targets. In addition, SymphonAI keeps an **inventory of all tools**
 that applications send in their requests, detects changed descriptions and enforces **tool
 policies**. More: [MCP gateway](docs/mcp-gateway.html),
 [Tool inventory and tool policies](docs/tool-policies.html).
