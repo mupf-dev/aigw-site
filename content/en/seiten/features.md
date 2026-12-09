@@ -119,7 +119,10 @@ fetched once more after a rejection; tokens of the gateway identity are only iss
 explicitly allowed targets. For data **on behalf of the user** (for example Microsoft 365),
 SymphonAI exchanges the user's Entra token via **On-Behalf-Of** for an upstream token – with
 connections and sessions per user, claims challenges (MFA, conditional access) passed on to the
-client and no silent fallback to a shared identity. In addition, SymphonAI keeps an **inventory of all tools**
+client and no silent fallback to a shared identity. For services such as GitHub or
+Atlassian **each person connects once** (OAuth with PKCE in the browser) or stores **their own
+token**: tokens are kept encrypted in the gateway, renewed automatically and can be disconnected at
+any time; without a connection the client receives a connect link instead of failing silently. In addition, SymphonAI keeps an **inventory of all tools**
 that applications send in their requests, detects changed descriptions and enforces **tool
 policies**. More: [MCP gateway](docs/mcp-gateway.html),
 [Tool inventory and tool policies](docs/tool-policies.html).

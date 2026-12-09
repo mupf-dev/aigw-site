@@ -273,3 +273,18 @@ How trustworthy a tool's content is and what it affects is set in the **MCP serv
 </figure>
 </div>
 :::
+
+**My connections (OAuth or own token per user):** For services holding per-person data, each person connects themselves – on the page **My connections** via OAuth in the browser or with their own token. Admins only see the state in the **Connections** tab and can revoke; tokens are never readable.
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <img src="../assets/img/ui/meine-verbindungen-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Page “My connections” (German UI): cards per MCP server with state “connected”, provider, permissions and timestamps, plus the actions reconnect, replace token and disconnect.">
+  <figcaption>My connections: OAuth in the browser or own token.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="../assets/img/ui/mcp-verbindungen-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Connections tab of the MCP server page (German UI): table with user, server and profile, method, state, last use and the action revoke.">
+  <figcaption>Admin view: state per user, revoke – no tokens.</figcaption>
+</figure>
+</div>
+:::

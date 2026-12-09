@@ -121,7 +121,11 @@ vor Ablauf erneuert und nach einer Ablehnung einmal neu geholt; Tokens der Gatew
 gibt es nur für ausdrücklich freigegebene Ziele. Für Daten **im Namen des Nutzers** (etwa
 Microsoft 365) tauscht SymphonAI das Entra-Token des Nutzers per **On-Behalf-Of** gegen ein Token
 für den Upstream – mit Verbindungen und Sessions je Nutzer, Weitergabe von Claims-Challenges
-(MFA, Conditional Access) an den Client und ohne stillen Rückfall auf eine geteilte Identität. Zusätzlich führt SymphonAI ein **Inventar aller Tools**, die
+(MFA, Conditional Access) an den Client und ohne stillen Rückfall auf eine geteilte Identität. Für
+Dienste wie GitHub oder Atlassian **verbindet sich jede Person einmal selbst** (OAuth mit PKCE im
+Browser) oder hinterlegt ihr **eigenes Token**: Die Tokens liegen verschlüsselt im Gateway, werden
+automatisch erneuert und lassen sich jederzeit trennen; fehlt die Verbindung, erhält der Client
+einen Verbinden-Link statt eines stillen Fehlschlags. Zusätzlich führt SymphonAI ein **Inventar aller Tools**, die
 Anwendungen in ihren Anfragen mitschicken, erkennt Änderungen an Beschreibungen und setzt
 **Tool-Richtlinien** durch. Mehr: [MCP-Gateway](doku/mcp-gateway.html),
 [Tool-Inventar und Tool-Richtlinien](doku/tool-richtlinien.html).

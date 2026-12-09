@@ -272,3 +272,18 @@ Wie vertrauenswürdig die Inhalte eines Werkzeugs sind und was es bewirkt, steht
 </figure>
 </div>
 :::
+
+**Meine Verbindungen (OAuth bzw. eigenes Token je Nutzer):** Für Dienste mit Daten je Person verbindet sich jede Person selbst – auf der Seite **Meine Verbindungen** per OAuth im Browser oder mit einem eigenen Token. Admins sehen im Reiter **Verbindungen** nur den Zustand und können widerrufen; Tokens sind nie lesbar.
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <img src="assets/img/ui/meine-verbindungen-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Seite „Meine Verbindungen“: Karten je MCP-Server mit Zustand „verbunden“, Anbieter, Berechtigungen und Zeitpunkten sowie den Aktionen „Neu verbinden“, „Token ersetzen“ und „Trennen“.">
+  <figcaption>Meine Verbindungen: OAuth im Browser oder eigenes Token.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="assets/img/ui/mcp-verbindungen-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Reiter „Verbindungen“ der MCP-Server-Seite: Tabelle mit Nutzer, Server und Profil, Verfahren, Zustand, letzter Nutzung und der Aktion „Widerrufen“.">
+  <figcaption>Admin-Sicht: Zustand je Nutzer, Widerruf – ohne Tokens.</figcaption>
+</figure>
+</div>
+:::
