@@ -125,7 +125,20 @@ für den Upstream – mit Verbindungen und Sessions je Nutzer, Weitergabe von Cl
 Dienste wie GitHub oder Atlassian **verbindet sich jede Person einmal selbst** (OAuth mit PKCE im
 Browser) oder hinterlegt ihr **eigenes Token**: Die Tokens liegen verschlüsselt im Gateway, werden
 automatisch erneuert und lassen sich jederzeit trennen; fehlt die Verbindung, erhält der Client
-einen Verbinden-Link statt eines stillen Fehlschlags. Zusätzlich führt SymphonAI ein **Inventar aller Tools**, die
+einen Verbinden-Link statt eines stillen Fehlschlags.
+
+**Agenten mit Microsoft Entra Agent ID:** Meldet sich ein Agent mit dem Token seiner
+Agent-Identität an, gelten Freigaben und Bindungen auch **je Agent** – eine Agent-Freigabe
+schränkt den Key für genau diesen Agenten ein, eine Agent-Bindung wählt sein Anmeldeprofil. Mit
+dem Verfahren `entra-agent-id` ist SymphonAI **Agent-Host**: Es hält das Credential des Agent
+Identity Blueprints (am besten als Managed Identity) und holt beim Upstream ein Token **als
+Agent** – autonom mit den App-Rechten des Agenten oder im Auftrag des Nutzers, für den der Agent
+handelt. Das ist nur für Blueprints und Agenten möglich, die der Betreiber in der
+Startkonfiguration freigibt; eingehende Tokens werden nie weitergereicht. Request-Log, Traces und
+die Zeitleiste eines Laufs zeigen, welcher Agent aufgerufen hat und als wer das Gateway gehandelt
+hat. „Wirksam für …“ lässt sich für einen Key und einen Agenten auswerten.
+
+Zusätzlich führt SymphonAI ein **Inventar aller Tools**, die
 Anwendungen in ihren Anfragen mitschicken, erkennt Änderungen an Beschreibungen und setzt
 **Tool-Richtlinien** durch. Mehr: [MCP-Gateway](doku/mcp-gateway.html),
 [Tool-Inventar und Tool-Richtlinien](doku/tool-richtlinien.html).

@@ -287,3 +287,18 @@ Wie vertrauenswürdig die Inhalte eines Werkzeugs sind und was es bewirkt, steht
 </figure>
 </div>
 :::
+
+**Agenten (Microsoft Entra Agent ID):** Im Profilformular des Verfahrens `entra-agent-id` stehen Modus (autonom oder im Auftrag des Nutzers), Aussteller, die erlaubten Agent-Identitäten, der Blueprint mit seiner Anmeldung bei Entra und der Scope; ein Hinweis nennt die Freigabe in der Startkonfiguration. Freigaben und Bindungen gibt es zusätzlich für die Ebene **Agent**, die Agent-Identitäten der Keys stehen zur Auswahl. **Wirksam für …** lässt sich für einen Key und einen Agenten auswerten und zeigt Bindung, Profil, „als Agent …“ und was die Agent-Freigabe einschränkt.
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <img src="assets/img/ui/mcp-agent-profil-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Formular „MCP-Server registrieren“ mit dem Verfahren entra-agent-id: Hinweis zum Agent-Host und zur Freigabe in der Startkonfiguration, Modus, Aussteller, Agent-Identitäten, Anmeldung des Blueprints bei Entra und Scope.">
+  <figcaption>Profil <code>entra-agent-id</code>: Modus, Agenten, Blueprint und Scope.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="assets/img/ui/mcp-wirksam-agent-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Reiter „Wirksam für …“ mit API-Key und Agent: Anmeldung über die Bindung der Ebene Agent, Verfahren entra-agent-id, Kennzeichen „als Agent“, Upstream-Identität je Agent und ein Tool, das die Agent-Freigabe einschränkt.">
+  <figcaption>Wirksam für … mit Agent: Bindung, „als Agent“ und Einschränkung.</figcaption>
+</figure>
+</div>
+:::

@@ -122,7 +122,20 @@ connections and sessions per user, claims challenges (MFA, conditional access) p
 client and no silent fallback to a shared identity. For services such as GitHub or
 Atlassian **each person connects once** (OAuth with PKCE in the browser) or stores **their own
 token**: tokens are kept encrypted in the gateway, renewed automatically and can be disconnected at
-any time; without a connection the client receives a connect link instead of failing silently. In addition, SymphonAI keeps an **inventory of all tools**
+any time; without a connection the client receives a connect link instead of failing silently.
+
+**Agents with Microsoft Entra Agent ID:** When an agent signs in with the token of its agent
+identity, grants and bindings also apply **per agent** – an agent grant narrows the key for exactly
+this agent, an agent binding selects its sign-in profile. With the method `entra-agent-id`,
+SymphonAI acts as the **agent host**: it holds the credential of the agent identity blueprint
+(ideally as a managed identity) and obtains a token **as the agent** from the upstream's identity
+provider – autonomously with the agent's own app permissions, or on behalf of the user the agent
+works for. This is only possible for blueprints and agents the operator enables in the startup
+configuration; incoming tokens are never passed through. The request log, traces and the timeline
+of a run show which agent called and as whom the gateway acted. “Effective for …” can be evaluated
+for a key and an agent.
+
+In addition, SymphonAI keeps an **inventory of all tools**
 that applications send in their requests, detects changed descriptions and enforces **tool
 policies**. More: [MCP gateway](docs/mcp-gateway.html),
 [Tool inventory and tool policies](docs/tool-policies.html).

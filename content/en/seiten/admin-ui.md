@@ -288,3 +288,18 @@ How trustworthy a tool's content is and what it affects is set in the **MCP serv
 </figure>
 </div>
 :::
+
+**Agents (Microsoft Entra Agent ID):** The profile form of the method `entra-agent-id` holds the mode (autonomous or on behalf of the user), issuer, the allowed agent identities, the blueprint with its Entra sign-in and the scope; a note points to the enablement in the startup configuration. Grants and bindings are also available for the **agent** level, with the agent identities of the keys offered for selection. **Effective for …** can be evaluated for a key and an agent and shows binding, profile, “as agent …” and what the agent grant narrows.
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <img src="../assets/img/ui/mcp-agent-profil-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Register MCP server form (German UI) with the method entra-agent-id: note on the agent host and the enablement in the startup configuration, mode, issuer, agent identities, the blueprint's Entra sign-in and scope.">
+  <figcaption>Profile <code>entra-agent-id</code>: mode, agents, blueprint and scope.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="../assets/img/ui/mcp-wirksam-agent-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Effective for … tab with API key and agent (German UI): sign-in via the agent-level binding, method entra-agent-id, marked “as agent”, per-agent upstream identity and a tool narrowed by the agent grant.">
+  <figcaption>Effective for … with an agent: binding, “as agent” and narrowing.</figcaption>
+</figure>
+</div>
+:::
