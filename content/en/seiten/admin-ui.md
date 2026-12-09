@@ -224,3 +224,18 @@ How trustworthy a tool's content is and what it affects is set in the **MCP serv
   <figcaption>Tool classification per MCP server: source and effect, rules per tool pattern.</figcaption>
 </figure>
 :::
+
+**MCP grants** exist globally, per organization, team and key. Each grant either allows or sets a **ceiling**; the table shows level, target and mode and filters by them. The **Effective for …** tab explains for a key and any tools which grant allows, caps or excludes them.
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <img src="../assets/img/ui/mcp-freigaben-ebenen-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="MCP servers page, grants tab (German UI): table with a team grant (allowed), a global grant for search_* excluding !search_secret* and requiring a run ID, and an organization ceiling for get_* and search_*; filters by level and mode above.">
+  <figcaption>Grants with their origin: level, target, allowed or ceiling.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="../assets/img/ui/mcp-wirksam-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Effective for … tab for an API key (German UI): applicable grants with origin and role (allowed, ceiling) and the decision per checked tool, e.g. create_issue not allowed because it lies outside the organization ceiling.">
+  <figcaption>Effective for …: explanation per tool.</figcaption>
+</figure>
+</div>
+:::

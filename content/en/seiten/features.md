@@ -106,8 +106,11 @@ before they are applied. Details: [Guardrails & security](security.html).
 ## MCP gateway and tools {#mcp}
 
 SymphonAI is an MCP server for clients and an MCP client for connected MCP servers. Through one
-endpoint, clients see all tools, prompts and resources granted to their key; grants apply per
-team and key down to individual tools. In addition, SymphonAI keeps an **inventory of all tools**
+endpoint, clients see all tools, prompts and resources granted to their key; grants apply
+**globally, per organization, team and key** down to individual tools. Granting entries of the
+levels are combined, **ceilings** (`mode: limit`) cap a level and everything below it, and
+exclusions always win. “Effective for …” shows per key and tool which grant allows, caps or
+excludes it. In addition, SymphonAI keeps an **inventory of all tools**
 that applications send in their requests, detects changed descriptions and enforces **tool
 policies**. More: [MCP gateway](docs/mcp-gateway.html),
 [Tool inventory and tool policies](docs/tool-policies.html).

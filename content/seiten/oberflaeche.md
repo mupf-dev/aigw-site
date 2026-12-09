@@ -223,3 +223,18 @@ Wie vertrauenswürdig die Inhalte eines Werkzeugs sind und was es bewirkt, steht
   <figcaption>Einstufung der Werkzeuge je MCP-Server: Quelle und Wirkung, Regeln je Tool-Muster.</figcaption>
 </figure>
 :::
+
+**MCP-Freigaben** gibt es global, je Organisation, Team und Key. Jede Freigabe erteilt oder setzt eine **Obergrenze**; die Tabelle zeigt Ebene, Ziel und Modus und filtert danach. Der Reiter **Wirksam für …** erklärt für einen Key und beliebige Tools, welche Freigabe erteilt, begrenzt oder ausschließt.
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <img src="assets/img/ui/mcp-freigaben-ebenen-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Seite „MCP-Server“, Reiter „Freigaben“: Tabelle mit einer Team-Freigabe (erteilt), einer globalen Freigabe für search_* mit Ausschluss !search_secret* und Laufkennungspflicht sowie einer Obergrenze der Organisation für get_* und search_*; darüber Filter nach Ebene und Modus.">
+  <figcaption>Freigaben mit Herkunft: Ebene, Ziel, erteilt oder Obergrenze.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="assets/img/ui/mcp-wirksam-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Reiter „Wirksam für …“ für einen API-Key: anwendbare Freigaben mit Herkunft und Rolle (erteilt, Obergrenze) und je geprüftem Tool die Entscheidung, etwa create_issue nicht erlaubt, weil es außerhalb der Obergrenze der Organisation liegt.">
+  <figcaption>Wirksam für …: Erklärkette je Tool.</figcaption>
+</figure>
+</div>
+:::

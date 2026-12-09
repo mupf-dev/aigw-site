@@ -109,7 +109,10 @@ Anwenden einen Diff. Details: [Guardrails & Sicherheit](sicherheit.html).
 
 SymphonAI ist MCP-Server für Clients und MCP-Client für angebundene MCP-Server. Clients sehen über
 einen Endpunkt alle für ihren Key freigegebenen Tools, Prompts und Ressourcen; Freigaben gelten
-je Team und Key bis auf Tool-Ebene. Zusätzlich führt SymphonAI ein **Inventar aller Tools**, die
+**global, je Organisation, Team und Key** bis auf Tool-Ebene. Erteilende Freigaben der Ebenen
+werden vereinigt, **Obergrenzen** (`mode: limit`) begrenzen eine Ebene samt allem darunter, und
+Ausschlüsse gewinnen immer. „Wirksam für …“ zeigt je Key und Tool, welche Freigabe erteilt,
+begrenzt oder ausschließt. Zusätzlich führt SymphonAI ein **Inventar aller Tools**, die
 Anwendungen in ihren Anfragen mitschicken, erkennt Änderungen an Beschreibungen und setzt
 **Tool-Richtlinien** durch. Mehr: [MCP-Gateway](doku/mcp-gateway.html),
 [Tool-Inventar und Tool-Richtlinien](doku/tool-richtlinien.html).
