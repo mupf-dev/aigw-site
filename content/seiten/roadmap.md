@@ -19,6 +19,10 @@ Release-Lieferung mit Attestierungen hinzugekommen. Mit v0.2.1 ist Phase 16
 Wesentliche in der Admin-UI konfigurierbar ([siehe unten](#release)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
+> **Release v0.5.0 veröffentlicht (2026-12-09):** Budgets für Organisationen, Teams, Keys und
+> Deployments vollständig in der Admin-UI –
+> [Release v0.5.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.5.0).
+
 > **Release v0.4.0 veröffentlicht (2026-12-09):** neuer Produktname SymphonAI (früher ai-gw), technische
 > Namen wie Binary `aigw`, `AIGW_*`, Image und Helm-Chart bleiben unverändert –
 > [Release v0.4.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.4.0).

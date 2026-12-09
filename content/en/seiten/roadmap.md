@@ -19,6 +19,10 @@ v0.2.1, phase 16 “run control” for agents has been released ([see below](#ph
 everything essential can be configured in the admin UI ([see below](#release)). The full
 [changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) is in the repository.
 
+> **Release v0.5.0 published (2026-12-09):** budgets for organizations, teams, keys and
+> deployments fully configurable in the admin UI –
+> [Release v0.5.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.5.0).
+
 > **Release v0.4.0 published (2026-12-09):** new product name SymphonAI (formerly ai-gw); technical
 > names such as the binary `aigw`, `AIGW_*`, image and Helm chart stay unchanged –
 > [Release v0.4.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.4.0).
