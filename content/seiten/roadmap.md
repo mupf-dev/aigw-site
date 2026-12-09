@@ -19,6 +19,10 @@ Release-Lieferung mit Attestierungen hinzugekommen. Mit v0.2.1 ist Phase 16
 Wesentliche in der Admin-UI konfigurierbar ([siehe unten](#release)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
+> **Release v0.7.0 veröffentlicht (2026-12-09):** MCP-Upstream-Anmeldung mit Profilen (`static`,
+> OAuth-Client-Credentials, Managed Identity) und Bindungen je Organisation, Team und Key, Stufe 2 –
+> [Release v0.7.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.7.0).
+
 > **Release v0.6.0 veröffentlicht (2026-12-09):** MCP-Freigaben global und je Organisation
 > (`allow`/`limit`), Stufe 1 der flexiblen Upstream-Anmeldung –
 > [Release v0.6.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.6.0).
