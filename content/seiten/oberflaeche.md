@@ -50,6 +50,24 @@ Virtuelle API-Keys für Anwendungen, mit Team, freigegebenen Modellen, Budget, R
 </figure>
 :::
 
+## Budgets in der UI {#budgets}
+
+Budgets für Organisationen, Teams, Keys und Deployments lassen sich vollständig in der Oberfläche pflegen: Betrag, Zeitraum (Tag, Woche, Monat oder gesamt), beliebige Warnschwellen in Prozent, harte Grenze oder nur Warnung und die Durchsetzung – **strict** reserviert die geschätzten Kosten vor jedem Aufruf, **soft** prüft nur den bisherigen Verbrauch. Beim Speichern bleiben alle übrigen Felder erhalten. Die Seite „Limits & Budgets“ zeigt den Verbrauch aller Ebenen im laufenden Zeitraum; „Bearbeiten“ führt direkt zum Formular des Objekts. Wer Budgets lieber als YAML oder per GitOps pflegt, schreibt dieselben Felder in `spec.budget`.
+
+::: html
+<figure class="shot">
+  <img src="assets/img/ui/budget-formular-hell.webp" width="1200" height="833" loading="lazy" decoding="async" alt="Dialog „Organisation acme bearbeiten“ der fiktiven Acme GmbH mit dem Abschnitt Budget: Budget festgelegt, Betrag 5000 je Kalendermonat, Warnschwellen 50, 80 und 95 Prozent, harte Grenze eingeschaltet und Durchsetzung strict (empfohlen) statt soft, jeweils mit kurzer Erklärung.">
+  <figcaption>Budget-Formular: Betrag, Zeitraum, Warnschwellen, harte Grenze und Durchsetzung.</figcaption>
+</figure>
+:::
+
+::: html
+<figure class="shot">
+  <img src="assets/img/ui/budgets-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Seite „Limits & Budgets“ mit der Budgetliste: Organisation acme, Teams platform und support sowie mehrere Keys, je Zeile Zeitraum, Verbrauch, Betrag und Prozent mit farbigem Balken und der Schaltfläche „Bearbeiten“; oben die Filter Alle, Organisationen, Teams, Keys und Deployments.">
+  <figcaption>Limits &amp; Budgets: Verbrauch aller Ebenen, „Bearbeiten“ je Zeile.</figcaption>
+</figure>
+:::
+
 ## Log-Explorer {#logs}
 
 Alle Requests über das Gateway – mit Modell, Anbieter, Key, Tokens, Kosten, Latenz, Cache-Treffern und Fallback-Versuchen. Inhalte werden nur gespeichert, wenn es konfiguriert ist, und dann maskiert.

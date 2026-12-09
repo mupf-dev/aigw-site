@@ -68,6 +68,16 @@
   <img src="assets/img/ui/keys-hell.webp" width="1200" height="1268" loading="lazy" decoding="async" alt="Liste von 14 virtuellen Keys der fiktiven Acme GmbH, etwa ci-evals, contract-review und support-bot-prod, jeweils mit Team, freigegebenen Modellen, Monatsbudget, RPM- und TPM-Limits, Ablaufdatum, letzter Nutzung und Status aktiv, abgelaufen oder widerrufen.">
   <figcaption>Keys mit Budgets und Limits je Anwendung.</figcaption>
 </figure>
+<h2 id="budgets">Budgets in der UI<a class="anchor" href="#budgets" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Budgets für Organisationen, Teams, Keys und Deployments lassen sich vollständig in der Oberfläche pflegen: Betrag, Zeitraum (Tag, Woche, Monat oder gesamt), beliebige Warnschwellen in Prozent, harte Grenze oder nur Warnung und die Durchsetzung – <strong>strict</strong> reserviert die geschätzten Kosten vor jedem Aufruf, <strong>soft</strong> prüft nur den bisherigen Verbrauch. Beim Speichern bleiben alle übrigen Felder erhalten. Die Seite „Limits &amp; Budgets“ zeigt den Verbrauch aller Ebenen im laufenden Zeitraum; „Bearbeiten“ führt direkt zum Formular des Objekts. Wer Budgets lieber als YAML oder per GitOps pflegt, schreibt dieselben Felder in <code>spec.budget</code>.</p>
+<figure class="shot">
+  <img src="assets/img/ui/budget-formular-hell.webp" width="1200" height="833" loading="lazy" decoding="async" alt="Dialog „Organisation acme bearbeiten“ der fiktiven Acme GmbH mit dem Abschnitt Budget: Budget festgelegt, Betrag 5000 je Kalendermonat, Warnschwellen 50, 80 und 95 Prozent, harte Grenze eingeschaltet und Durchsetzung strict (empfohlen) statt soft, jeweils mit kurzer Erklärung.">
+  <figcaption>Budget-Formular: Betrag, Zeitraum, Warnschwellen, harte Grenze und Durchsetzung.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="assets/img/ui/budgets-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Seite „Limits & Budgets“ mit der Budgetliste: Organisation acme, Teams platform und support sowie mehrere Keys, je Zeile Zeitraum, Verbrauch, Betrag und Prozent mit farbigem Balken und der Schaltfläche „Bearbeiten“; oben die Filter Alle, Organisationen, Teams, Keys und Deployments.">
+  <figcaption>Limits &amp; Budgets: Verbrauch aller Ebenen, „Bearbeiten“ je Zeile.</figcaption>
+</figure>
 <h2 id="logs">Log-Explorer<a class="anchor" href="#logs" aria-label="Link zu diesem Abschnitt">#</a></h2>
 <p>Alle Requests über das Gateway – mit Modell, Anbieter, Key, Tokens, Kosten, Latenz, Cache-Treffern und Fallback-Versuchen. Inhalte werden nur gespeichert, wenn es konfiguriert ist, und dann maskiert.</p>
 <figure class="shot">

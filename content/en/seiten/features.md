@@ -74,6 +74,10 @@ breakers, health checks) per provider and endpoint; the overview page also shows
   raising the amount, effective via hot reload. Consumption and forecast are shown in the admin UI
   and the admin API, plus webhook events (`budget.warning`, `budget.exhausted`) and metrics per
   deployment.
+- **Budgets in the UI:** edit organization, team, key and deployment budgets with every field
+  (amount, period, warning thresholds, hard limit, strict/soft, switch threshold) in the object's
+  form; "Limits & Budgets" shows the spend of every level with Edit per row. The same fields work
+  via YAML/GitOps; the Admin API validates both paths alike.
 - **Team boundaries:** team admins manage keys and budgets within their team's limits.
 
 ## Guardrails and plugins {#guardrails}

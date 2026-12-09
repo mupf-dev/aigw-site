@@ -51,6 +51,24 @@ Virtual API keys for applications, with team, allowed models, budget, rate limit
 </figure>
 :::
 
+## Budgets in the UI {#budgets}
+
+Budgets for organizations, teams, keys and deployments can be fully managed in the UI: amount, period (day, week, month or total), any number of warning thresholds in percent, hard limit or warning only, and enforcement – **strict** reserves the estimated cost before each call, **soft** only checks the spend so far. Saving keeps all other fields intact. The "Limits & Budgets" page shows the spend of every level in the current period; "Edit" opens the object's form directly. If you prefer YAML or GitOps, write the same fields to `spec.budget`.
+
+::: html
+<figure class="shot">
+  <img src="../assets/img/ui/budget-formular-hell.webp" width="1200" height="833" loading="lazy" decoding="async" alt="Dialog for editing the organization acme of the fictional Acme GmbH with the budget section: budget enabled, amount 5000 per calendar month, warning thresholds 50, 80 and 95 percent, hard limit on and enforcement strict (recommended) instead of soft, each with a short explanation. The UI labels are German.">
+  <figcaption>Budget form: amount, period, warning thresholds, hard limit and enforcement.</figcaption>
+</figure>
+:::
+
+::: html
+<figure class="shot">
+  <img src="../assets/img/ui/budgets-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="The Limits &amp; Budgets page with the budget list: organization acme, teams platform and support and several keys, each row with period, spend, amount and percentage as a coloured bar and an Edit button; filters at the top for all, organizations, teams, keys and deployments. The UI labels are German.">
+  <figcaption>Limits &amp; Budgets: spend at every level, Edit per row.</figcaption>
+</figure>
+:::
+
 ## Log explorer {#logs}
 
 Every request through the gateway – with model, provider, key, tokens, cost, latency, cache hits and fallback attempts. Content is stored only if configured, and then masked.

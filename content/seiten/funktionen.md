@@ -73,6 +73,10 @@ Zustand (Circuit Breaker, Health Checks); die Übersichtsseite zeigt zusätzlich
   Nachladen heißt: Betrag erhöhen, wirksam per Hot Reload. Verbrauch und Prognose stehen in der
   Admin-UI und der Admin-API, dazu Webhook-Ereignisse (`budget.warning`, `budget.exhausted`)
   und Metriken je Deployment.
+- **Budgets in der UI:** Budgets von Organisation, Team, Key und Deployment mit allen Feldern
+  (Betrag, Zeitraum, Warnschwellen, harte Grenze, strict/soft, Umschaltgrenze) im Formular des
+  Objekts bearbeiten; „Limits & Budgets“ zeigt den Verbrauch aller Ebenen mit „Bearbeiten“ je
+  Zeile. Gleiche Felder per YAML/GitOps; die Admin-API prüft beide Wege gleich.
 - **Team-Grenzen:** Team-Admins verwalten Keys und Budgets im Rahmen ihres Teams.
 
 ## Guardrails und Plugins {#guardrails}
