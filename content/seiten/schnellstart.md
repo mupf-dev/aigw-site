@@ -2,30 +2,30 @@ title: Schnellstart
 summary: SymphonAI aus dem Release installieren (Binary, Container-Image, Helm) oder mit Docker aus den Quellen starten, die Admin-UI öffnen, einen Anbieter anbinden und den ersten Request senden – dazu Docker Compose mit Postgres und Redis, Kubernetes und Betrieb ohne Container.
 toc: ja
 ---
-> **Release v0.7.0** (2026-12-09) ist die aktuelle Version: MCP-Upstream-Anmeldung mit Profilen
-> (Vorgänger: v0.6.0 mit MCP-Freigaben global und je Organisation, v0.5.0 mit Budgets in der Admin-UI, v0.4.0 mit dem neuen Produktnamen SymphonAI, v0.3.0 mit der Konfiguration in der Admin-UI, v0.2.1 mit der Lauf-Kontrolle
+> **Release v0.8.0** (2026-12-09) ist die aktuelle Version: MCP-Anmeldung je Nutzer per Entra On-Behalf-Of
+> (Vorgänger: v0.8.0 mit MCP-Upstream-Anmeldung mit Profilen, v0.6.0 mit MCP-Freigaben global und je Organisation, v0.5.0 mit Budgets in der Admin-UI, v0.4.0 mit dem neuen Produktnamen SymphonAI, v0.3.0 mit der Konfiguration in der Admin-UI, v0.2.1 mit der Lauf-Kontrolle
 > für Agenten, v0.1.0 vom 2026-11-25). Bis 1.0 können sich
 > Konfiguration, Manifest-Format und Admin-API inkompatibel ändern – das
 > [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) nennt solche Änderungen.
 
 ## Installation aus dem Release {#release}
 
-Jeder Release auf der [Release-Seite](https://github.com/mupf-dev/ai-gw/releases/tag/v0.7.0)
+Jeder Release auf der [Release-Seite](https://github.com/mupf-dev/ai-gw/releases/tag/v0.8.0)
 liefert fertige Binaries, ein Container-Image und das Helm-Chart im Quellstand des Tags. Alle
 Artefakte sind über Sigstore attestiert (SLSA-Build-Provenance und SBOM).
 
 | Artefakt | Inhalt |
 |---|---|
-| `ai-gw-0.7.0-linux-amd64.tar.gz`, `ai-gw-0.7.0-linux-arm64.tar.gz` | Binary `aigw` mit eingebetteter Admin-UI (glibc ≥ 2.34: Debian 12+, Ubuntu 22.04+, RHEL/Alma/Rocky 9+), Beispielkonfiguration `config/aigw.example.yaml`, Lizenz, Lizenzübersicht, Changelog |
-| Container-Image | Multi-Arch (amd64 + arm64), distroless, nicht-root; Tags `0.7.0`, `0.7` und `latest` |
+| `ai-gw-0.8.0-linux-amd64.tar.gz`, `ai-gw-0.8.0-linux-arm64.tar.gz` | Binary `aigw` mit eingebetteter Admin-UI (glibc ≥ 2.34: Debian 12+, Ubuntu 22.04+, RHEL/Alma/Rocky 9+), Beispielkonfiguration `config/aigw.example.yaml`, Lizenz, Lizenzübersicht, Changelog |
+| Container-Image | Multi-Arch (amd64 + arm64), distroless, nicht-root; Tags `0.8.0`, `0.8` und `latest` |
 | `SHA256SUMS` | Prüfsummen der Archive und des SBOM |
-| `ai-gw-0.7.0.cdx.json` | SBOM (CycloneDX) |
-| `ai-gw-0.7.0.provenance.sigstore.json` | SLSA-Build-Provenance der Archive (Sigstore-Bundle) |
+| `ai-gw-0.8.0.cdx.json` | SBOM (CycloneDX) |
+| `ai-gw-0.8.0.provenance.sigstore.json` | SLSA-Build-Provenance der Archive (Sigstore-Bundle) |
 
 **Binary** (linux amd64 oder arm64):
 
 ```sh
-V=0.7.0; A=amd64                                          # oder arm64
+V=0.8.0; A=amd64                                          # oder arm64
 curl -fLO https://github.com/mupf-dev/ai-gw/releases/download/v$V/ai-gw-$V-linux-$A.tar.gz
 curl -fLO https://github.com/mupf-dev/ai-gw/releases/download/v$V/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing && tar -xzf ai-gw-$V-linux-$A.tar.gz
@@ -48,7 +48,7 @@ aus dem Quellstand des Tags installiert. Es legt keine Secrets an; der Master-Ke
 `aigw keygen --out master-key`) kommt aus einem vorhandenen Secret:
 
 ```sh
-git clone --branch v0.7.0 https://github.com/mupf-dev/ai-gw.git && cd ai-gw
+git clone --branch v0.8.0 https://github.com/mupf-dev/ai-gw.git && cd ai-gw
 kubectl create namespace aigw
 kubectl -n aigw create secret generic aigw-master-key --from-file=master-key=./master-key
 helm install ai-gw ./deploy/helm/ai-gw -n aigw --set masterKey.existingSecret=aigw-master-key

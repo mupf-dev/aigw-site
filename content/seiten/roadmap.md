@@ -19,9 +19,9 @@ Release-Lieferung mit Attestierungen hinzugekommen. Mit v0.2.1 ist Phase 16
 Wesentliche in der Admin-UI konfigurierbar ([siehe unten](#release)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
-> **Release v0.7.0 veröffentlicht (2026-12-09):** MCP-Upstream-Anmeldung mit Profilen (`static`,
-> OAuth-Client-Credentials, Managed Identity) und Bindungen je Organisation, Team und Key, Stufe 2 –
-> [Release v0.7.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.7.0).
+> **Release v0.8.0 veröffentlicht (2026-12-09):** MCP-Anmeldung je Nutzer per Microsoft Entra
+> On-Behalf-Of (Token-Tausch statt Weiterreichen, Sessions je Nutzer), Stufe 3 –
+> [Release v0.8.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.8.0).
 
 > **Release v0.6.0 veröffentlicht (2026-12-09):** MCP-Freigaben global und je Organisation
 > (`allow`/`limit`), Stufe 1 der flexiblen Upstream-Anmeldung –
@@ -143,9 +143,9 @@ Proxy-URL; so hängt auch der übrige ausgehende Verkehr am Laufzustand.
 
 ## Als Nächstes {#naechstes}
 
-- **MCP: flexible Upstream-Anmeldung** in Stufen: Zugangsdaten je Ebene (Client-Credentials,
-  Managed Identity), Microsoft Entra On-Behalf-Of, OAuth je Nutzer mit Self-Service,
-  Microsoft Entra Agent ID – ohne Weiterreichen eingehender Tokens.
+- **MCP: flexible Upstream-Anmeldung, nächste Stufen:** OAuth je Nutzer mit Self-Service
+  („Mit GitHub verbinden“) und Microsoft Entra Agent ID – ohne Weiterreichen eingehender Tokens.
+  Zugangsdaten je Ebene (v0.7.0) und Entra On-Behalf-Of (v0.8.0) sind erschienen.
 
 - **Post-Quanten-Kryptografie:** hybrider Schlüsselaustausch (X25519MLKEM768) für eingehende und
   ausgehende TLS-Verbindungen, konfigurierbar per YAML, Umgebungsvariable und Admin-UI, mit Anzeige

@@ -19,9 +19,9 @@ v0.2.1, phase 16 “run control” for agents has been released ([see below](#ph
 everything essential can be configured in the admin UI ([see below](#release)). The full
 [changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) is in the repository.
 
-> **Release v0.7.0 published (2026-12-09):** MCP upstream authentication with profiles (`static`,
-> OAuth client credentials, managed identity) and bindings per organization, team and key, stage 2 –
-> [Release v0.7.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.7.0).
+> **Release v0.8.0 published (2026-12-09):** MCP authentication per user via Microsoft Entra
+> on-behalf-of (token exchange instead of pass-through, sessions per user), stage 3 –
+> [Release v0.8.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.8.0).
 
 > **Release v0.6.0 published (2026-12-09):** MCP grants globally and per organization
 > (`allow`/`limit`), stage 1 of flexible upstream authentication –
@@ -141,9 +141,9 @@ URL, so the remaining outbound traffic also depends on the run state.
 
 ## Next {#naechstes}
 
-- **MCP: flexible upstream authentication** in stages: credentials per level (client credentials,
-  managed identity), Microsoft Entra on-behalf-of, OAuth per user with self-service,
-  Microsoft Entra Agent ID – without passing through incoming tokens.
+- **MCP: flexible upstream authentication, next stages:** OAuth per user with self-service
+  (“connect with GitHub”) and Microsoft Entra Agent ID – without passing through incoming tokens.
+  Credentials per level (v0.7.0) and Entra on-behalf-of (v0.8.0) are released.
 
 - **Post-quantum cryptography:** hybrid key exchange (X25519MLKEM768) for incoming and outgoing
   TLS connections, configurable via YAML, environment variable and admin UI, showing the
