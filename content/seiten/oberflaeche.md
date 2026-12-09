@@ -257,3 +257,18 @@ Wie vertrauenswürdig die Inhalte eines Werkzeugs sind und was es bewirkt, steht
 </figure>
 </div>
 :::
+
+**Anmeldung je Nutzer (Entra On-Behalf-Of):** Für Microsoft-365-nahe MCP-Server gibt es das Verfahren `entra-obo`. Im Profilformular stehen Aussteller, App-Registrierung des Gateways und delegierte Scopes; das Entra-Token des Nutzers wird getauscht, nie weitergereicht. **Wirksam für …** lässt sich zusätzlich für einen Nutzer auswerten und zeigt die Upstream-Identität je Nutzer.
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <img src="assets/img/ui/mcp-obo-profil-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Formular „MCP-Server registrieren“ mit dem Verfahren entra-obo: Hinweis „je Nutzer, nie weitergereicht“, Aussteller, Anmeldung der Gateway-App bei Entra mit Tenant-ID, Client-ID und Secret, darunter die delegierten Scopes.">
+  <figcaption>Profil <code>entra-obo</code>: Gateway-App, Aussteller und delegierte Scopes.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="assets/img/ui/mcp-wirksam-obo-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Reiter „Wirksam für …“ mit API-Key und Nutzer: Anmeldung über das Standardprofil entra-obo, Kennzeichen „je Nutzer“ und die Upstream-Identität des Nutzers.">
+  <figcaption>Wirksam für … mit Nutzer: Upstream-Identität je Nutzer.</figcaption>
+</figure>
+</div>
+:::

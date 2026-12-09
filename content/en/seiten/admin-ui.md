@@ -258,3 +258,18 @@ How trustworthy a tool's content is and what it affects is set in the **MCP serv
 </figure>
 </div>
 :::
+
+**Signing in per user (Entra On-Behalf-Of):** For Microsoft 365 related MCP servers there is the method `entra-obo`. The profile form holds the issuer, the gateway's app registration and the delegated scopes; the user's Entra token is exchanged, never passed through. **Effective for …** can additionally be evaluated for a user and shows the per-user upstream identity.
+
+::: html
+<div class="shot-grid">
+<figure class="shot">
+  <img src="../assets/img/ui/mcp-obo-profil-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Register MCP server form (German UI) with the method entra-obo: note “per user, never passed through”, issuer, the gateway app's Entra sign-in with tenant ID, client ID and secret, below the delegated scopes.">
+  <figcaption>Profile <code>entra-obo</code>: gateway app, issuer and delegated scopes.</figcaption>
+</figure>
+<figure class="shot">
+  <img src="../assets/img/ui/mcp-wirksam-obo-hell.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Effective for … tab with API key and user (German UI): sign-in via the default profile entra-obo, marked “per user”, with the user's upstream identity.">
+  <figcaption>Effective for … with a user: per-user upstream identity.</figcaption>
+</figure>
+</div>
+:::

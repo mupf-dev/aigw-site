@@ -118,7 +118,10 @@ OAuth 2.0 Client Credentials mit Discovery, Microsoft Entra ID mit Secret, Zerti
 föderierter Managed Identity, Managed bzw. Workload Identity des Gateways) und **Bindungen** je
 Organisation, Team oder Key legen fest, welches Profil gilt. Tokens werden je Anfrage gesetzt,
 vor Ablauf erneuert und nach einer Ablehnung einmal neu geholt; Tokens der Gateway-Identität
-gibt es nur für ausdrücklich freigegebene Ziele. Zusätzlich führt SymphonAI ein **Inventar aller Tools**, die
+gibt es nur für ausdrücklich freigegebene Ziele. Für Daten **im Namen des Nutzers** (etwa
+Microsoft 365) tauscht SymphonAI das Entra-Token des Nutzers per **On-Behalf-Of** gegen ein Token
+für den Upstream – mit Verbindungen und Sessions je Nutzer, Weitergabe von Claims-Challenges
+(MFA, Conditional Access) an den Client und ohne stillen Rückfall auf eine geteilte Identität. Zusätzlich führt SymphonAI ein **Inventar aller Tools**, die
 Anwendungen in ihren Anfragen mitschicken, erkennt Änderungen an Beschreibungen und setzt
 **Tool-Richtlinien** durch. Mehr: [MCP-Gateway](doku/mcp-gateway.html),
 [Tool-Inventar und Tool-Richtlinien](doku/tool-richtlinien.html).
