@@ -1,10 +1,10 @@
 title: Mitmachen und Lizenz
-summary: Wie man zu ai-gw beitragen kann, unter welchen Lizenzen Code und Dokumentation stehen und wie Sicherheitslücken gemeldet werden.
+summary: Wie man zu SymphonAI beitragen kann, unter welchen Lizenzen Code und Dokumentation stehen und wie Sicherheitslücken gemeldet werden.
 toc: ja
 ---
 ## Mitmachen {#mitmachen}
 
-ai-gw wird offen entwickelt; Quellcode, Konzepte und Betriebshandbuch liegen im Repository
+SymphonAI wird offen entwickelt; Quellcode, Konzepte und Betriebshandbuch liegen im Repository
 [github.com/mupf-dev/ai-gw](https://github.com/mupf-dev/ai-gw). Willkommen sind insbesondere:
 
 - **Erfahrungsberichte und Fehlermeldungen** als Issue – mit Version, Startkonfiguration (ohne

@@ -7,7 +7,7 @@ de: workload-identitaeten
 ---
 Virtual API keys are simple, but they have to be distributed, stored securely and rotated. For
 AI agents and services with their own identity this is unnecessary: they can obtain a short-lived access token
-from their identity provider. ai-gw accepts such **signed tokens
+from their identity provider. SymphonAI accepts such **signed tokens
 (JWT)** on the data plane – OpenAI and Anthropic entry points, embeddings, images, audio,
 model list – and in the MCP gateway as `Authorization: Bearer …`.
 
@@ -17,7 +17,7 @@ principals, managed identities or other OAuth 2.0 issuers.
 
 ```text
 Agent ──Client Credentials / On-Behalf-Of──► Entra ID: token for the gateway API
-  └─ Authorization: Bearer eyJ… ─► ai-gw
+  └─ Authorization: Bearer eyJ… ─► SymphonAI
         1. Check signature, issuer, audience, lifetime, tenant, and if set role/scope
         2. (issuer, identifier) → mapped API key
         3. from here on as with the key: grants, limits, budgets, guardrails, tools, MCP
@@ -48,7 +48,7 @@ OpenID discovery.
 
 ## Mapping to keys {#zuordnung}
 
-Instead of a new resource kind, ai-gw extends the **virtual key**: a key carries a list
+Instead of a new resource kind, SymphonAI extends the **virtual key**: a key carries a list
 of identities made up of issuer and identifier (by default the app ID of the agent identity). A
 token with a matching combination acts **exactly like this key** – model grants, limits,
 budgets, team and organization, guardrail bindings, tool policies, MCP grants,
@@ -92,7 +92,7 @@ because the number of identities is unbounded.
 
 - **Tokens never go to providers:** Outbound requests are built from the credentials of the
   deployment or MCP server; incoming headers are not passed through.
-- **Revocation:** Tokens are valid until they expire; ai-gw does not query the issuer for
+- **Revocation:** Tokens are valid until they expire; SymphonAI does not query the issuer for
   revocation. Removing the identity from the key or blocking the key takes effect immediately.
 - **Tenant-wide tokens:** Without a role or scope requirement, any application in the tenant can obtain a
   token for the gateway API – but only registered identities are mapped.

@@ -1,5 +1,5 @@
 title: Betrieb und Härtung
-summary: Empfehlungen für den Betrieb von ai-gw – Netz und Listener, Geheimnisse, Datenhaltung und mehrere Instanzen, Admin-Zugang, Datenebene, Plugins, Monitoring und Audit.
+summary: Empfehlungen für den Betrieb von SymphonAI – Netz und Listener, Geheimnisse, Datenhaltung und mehrere Instanzen, Admin-Zugang, Datenebene, Plugins, Monitoring und Audit.
 group: betrieb
 order: 20
 quelle: Betriebshandbuch (Installation, Datenhaltung, Monitoring, Härtung)
@@ -13,7 +13,7 @@ Diese Seite fasst die wichtigsten Empfehlungen zusammen.
 - **Daten- und Steuerebene trennen.** Die Datenebene (Port 4000) ist für Anwendungen da; die
   Steuerebene (Port 4001) mit Admin-API, UI und Metriken gehört ins Verwaltungsnetz oder hinter
   einen Ingress mit Zugriffsbeschränkung.
-- **Reverse Proxy vor die Datenebene:** TLS-Terminierung (ai-gw spricht selbst Klartext-HTTP/1.1
+- **Reverse Proxy vor die Datenebene:** TLS-Terminierung (SymphonAI spricht selbst Klartext-HTTP/1.1
   und h2c), HSTS, Verbindungs- und Ratenlimits je Client-IP.
 - **Verbindungsschutz im Gateway:** Höchstzahl gleichzeitiger Verbindungen je Listener (darüber
   sofort `503`), Lese-Timeouts für Kopf und Körper der Anfrage gegen Slowloris, Keep-Alive-Leerlauf

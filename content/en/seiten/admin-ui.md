@@ -1,5 +1,5 @@
 title: The admin UI
-summary: Screenshots of the ai-gw admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log, command palette, agent runs and approvals, and configuration in the UI.
+summary: Screenshots of the SymphonAI admin UI – overview, model groups and routing, keys, log explorer, guardrail profiles, YAML import, audit log, command palette, agent runs and approvals, and configuration in the UI.
 wide: ja
 de: oberflaeche
 ---

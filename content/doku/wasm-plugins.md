@@ -6,7 +6,7 @@ quelle: Konzept 17 „WASM-Plugins“ und Messwerte
 ---
 Die eingebauten Plugins decken die häufigen Fälle ab; für eigene Regeln gab es bisher den
 Webhook – mit einer Netzwerk-Rundreise je Aufruf. WASM-Plugins schließen die Lücke: Betreiber
-laden eine **WebAssembly-Komponente** hoch, die ai-gw ohne Fork und ohne externen Dienst in der
+laden eine **WebAssembly-Komponente** hoch, die SymphonAI ohne Fork und ohne externen Dienst in der
 Plugin-Kette ausführt – im Prozess, mit wenigen zehn Mikrosekunden je Aufruf und auch im
 Stream-Pfad.
 
@@ -62,14 +62,14 @@ asynchronen Worker des Gateways, damit ein langsames Modul keine anderen Anfrage
 - **Nur globale Admins laden hoch**, denn ein Modul läuft im Gateway-Prozess. Organisations- und
   Team-Admins dürfen freigegebene Module auf ihrer Ebene **binden**.
 - Bindungen können den SHA-256 festschreiben und damit genau eine Version zulassen.
-- **Signaturen:** Mit konfigurierten vertrauenswürdigen Schlüsseln verlangt ai-gw eine
+- **Signaturen:** Mit konfigurierten vertrauenswürdigen Schlüsseln verlangt SymphonAI eine
   Ed25519-Signatur über den Hash des Moduls (mit eigenem Domänen-Präfix). Der private Schlüssel
   bleibt außerhalb des Gateways, etwa im Build-System; `aigw wasm keygen` und `aigw wasm sign`
   helfen dabei. Das schützt auch gegen Schreibzugriff auf die Datenbank oder ein übernommenes
   Admin-Konto.
 - **Sigstore (schlüssellos):** Statt einen Schlüssel zu verwalten, signiert der Build mit einem
   kurzlebigen Zertifikat, das an eine OIDC-Identität gebunden ist – typischerweise den
-  Release-Workflow eines Repositorys –, etwa mit `cosign sign-blob --bundle`. ai-gw vertraut
+  Release-Workflow eines Repositorys –, etwa mit `cosign sign-blob --bundle`. SymphonAI vertraut
   dann einer **Identität** (Aussteller und Subjekt als reguläre Ausdrücke, vollständig
   verglichen) und prüft das Bundle **offline** gegen ein mitgeliefertes Trust-Root:
   Zertifikatskette, Certificate-Transparency-Nachweis, signierten Zeitstempel und

@@ -1,5 +1,5 @@
 title: Guardrails & security
-summary: How ai-gw inspects prompts and responses – PII, prompt injection, system-prompt leaks, data exfiltration via links, languages, structured output, external content safety –, how it limits outbound traffic from agents and which protections apply inside the gateway itself.
+summary: How SymphonAI inspects prompts and responses – PII, prompt injection, system-prompt leaks, data exfiltration via links, languages, structured output, external content safety –, how it limits outbound traffic from agents and which protections apply inside the gateway itself.
 toc: ja
 de: sicherheit
 ---
@@ -102,7 +102,7 @@ Profiles are applied to a level via UI or admin API – with diff and dry run.
 
 ## Tools and MCP {#tools}
 
-Applications send the tools a model may call with every request. ai-gw inventories them, detects
+Applications send the tools a model may call with every request. SymphonAI inventories them, detects
 descriptions changed after the fact (“rug pull”), checks descriptions for injection signals and
 enforces **tool policies**: allow, strip, reject, observe or approval required – including tool
 calls in the response. MCP servers behind the gateway are invisible to everyone by default; grants
@@ -112,7 +112,7 @@ apply per team and key down to individual tools. More: [Tool policies](docs/tool
 ## Agents: exfiltration and untrusted sources {#egress}
 
 An agent with tools can leak data not only through responses but through any outbound connection
-– and it reads content from sources nobody has vetted. ai-gw relies on a **single controlled way
+– and it reads content from sources nobody has vetted. SymphonAI relies on a **single controlled way
 out** for this (since v0.2.1):
 
 - **Egress proxy:** the agent's sandbox is firewalled so that it reaches only the LLM gateway, the

@@ -1,5 +1,5 @@
 title: Tool inventory and tool policies
-summary: ai-gw records every tool that applications send along in model requests, detects changed or suspicious descriptions and enforces policies – from removing individual tools to approval on a case-by-case basis.
+summary: SymphonAI records every tool that applications send along in model requests, detects changed or suspicious descriptions and enforces policies – from removing individual tools to approval on a case-by-case basis.
 group: konzept
 order: 20
 quelle: Concept 16 “Tool inventory and tool policies”
@@ -7,7 +7,7 @@ de: tool-richtlinien
 ---
 With every model request, applications send along the tools the model may call –
 coding assistants, for example, all the tools of their MCP servers as `mcp__<server>__<tool>`. The gateway
-does not run these tools, but it sees them in full. ai-gw makes use of exactly that:
+does not run these tools, but it sees them in full. SymphonAI makes use of exactly that:
 
 - **Inventory:** every tool with name, kind, presumed origin, client, organization, team and
   key, first and last sighting, number of requests and of calls by the model.
@@ -41,7 +41,7 @@ Sign-in ─► Body ─► Model grant ─► [Tool policies + inventory] ─►
 | Client | Configurable header (e.g. `x-aigw-client`), otherwise `User-Agent` |
 | Assignment | Organization, team, key and name – one entry per application |
 
-For description and schema, ai-gw stores one hash each; the schema is hashed as a JSON tree,
+For description and schema, SymphonAI stores one hash each; the schema is hashed as a JSON tree,
 independent of whitespace and key order. The **contents** are only
 stored if the key's payload policy allows it – complete or masked. The description is always
 checked, in memory.
@@ -55,7 +55,7 @@ request path. Multiple instances write additively to the same entries.
 
 - **Changed:** If a hash deviates from the stored state, the entry is flagged, the
   history is extended, an audit entry is written and the `tool.changed` event is sent to the
-  event webhooks. If desired, ai-gw automatically blocks the tool for that key until
+  event webhooks. If desired, SymphonAI automatically blocks the tool for that key until
   someone confirms the change.
 - **Suspicious:** The prompt-injection signals of the `prompt-filter` run over every new or
   changed description. Hits are stored with the signal names, audited and reported as
@@ -96,7 +96,7 @@ tool in the context of the request:
 | reject (`block-reject`) | `403` with code `tool_blocked` in the format of the entry point | – |
 
 If a model nevertheless calls a tool that is not allowed – hallucinated, from the history or as a
-built-in provider tool –, ai-gw treats it like an output rejection by the guardrails:
+built-in provider tool –, SymphonAI treats it like an output rejection by the guardrails:
 `finish_reason: content_filter` or `stop_reason: refusal` and header
 `x-aigw-guardrail: tool-policy`. In a stream, no further content is passed on from that call;
 text already sent remains, and the usage is billed.

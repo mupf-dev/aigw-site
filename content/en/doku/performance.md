@@ -1,12 +1,12 @@
 title: Performance and load comparison
-summary: Test setup and results of the latency and load tests of ai-gw, plus a comparison with the LiteLLM proxy under identical conditions – with method, raw values and the limits of what the results show.
+summary: Test setup and results of the latency and load tests of SymphonAI, plus a comparison with the LiteLLM proxy under identical conditions – with method, raw values and the limits of what the results show.
 group: betrieb
 order: 10
 quelle: Operations manual “Performance” and measurement logs (November 2026)
 de: leistung
 ---
 A gateway sits in front of every model request. What it costs – latency, CPU, memory – is paid by every
-application. ai-gw therefore measures this regularly with its own scripts, included in the repository.
+application. SymphonAI therefore measures this regularly with its own scripts, included in the repository.
 The figures on this page come from runs in November 2026.
 
 > **Context.** Measurements were taken against a test upstream that responds immediately. With real
@@ -53,7 +53,7 @@ gateway still on two cores:
 
 ## Comparison with LiteLLM {#litellm}
 
-LiteLLM is one of the models for ai-gw and a widely used, feature-rich
+LiteLLM is one of the models for SymphonAI and a widely used, feature-rich
 open-source gateway. The comparison is meant to show how the different technical
 approaches (Rust with in-memory configuration versus Python) play out under **identical conditions**.
 It is not an overall assessment: feature scope, ecosystem and operational experience
@@ -63,15 +63,15 @@ are not reflected in the figures.
 
 | Variant | Setup |
 |---|---|
-| ai-gw with SQLite | Container from the repository; key with organization, team and key limits, budgets, price, request log |
-| ai-gw with Postgres | as above, Postgres 17 |
+| SymphonAI with SQLite | Container from the repository; key with organization, team and key limits, budgets, price, request log |
+| SymphonAI with Postgres | as above, Postgres 17 |
 | LiteLLM without database | official image v1.108.8 (LTS); check against the master key – without a database the only key type |
 | LiteLLM with Postgres | official database image v1.108.8; virtual key with models, budget, RPM and TPM limit; spend logs on |
 
 - Each gateway container on the same **two cores**, host network, one instance.
 - LiteLLM according to the published recommendations for production operation: two workers (equal
   to the core count), production mode, logging reduced to errors, batched writing of
-  spend data, local price list. Redis is omitted with a single instance; ai-gw likewise uses the
+  spend data, local price list. Redis is omitted with a single instance; SymphonAI likewise uses the
   local counter.
 - Measured: overhead on one connection and at 200 requests per second over 10
   connections, throughput at saturation with 10, 100 and 500 connections, errors, CPU per
@@ -82,7 +82,7 @@ are not reflected in the figures.
 **Overhead compared with direct upstream** (JSON = total time, stream = time-to-first-token;
 p50 / p90 / p99):
 
-| Scenario | direct | ai-gw SQLite | ai-gw Postgres | LiteLLM | LiteLLM Postgres |
+| Scenario | direct | SymphonAI SQLite | SymphonAI Postgres | LiteLLM | LiteLLM Postgres |
 |---|---|---|---|---|---|
 | JSON, 1 connection | 51 / 78 / 122 µs | +0.32 / +0.41 / +0.46 ms | +0.30 / +0.42 / +0.50 ms | +8.2 / +12.3 / +17.2 ms | +10.7 / +15.3 / +32.6 ms |
 | Stream, 1 connection | 85 / 127 / 248 µs | +0.33 / +0.41 / +0.45 ms | +0.32 / +0.41 / +0.43 ms | +10.4 / +17.7 / +22.2 ms | +11.1 / +18.4 / +26.9 ms |
@@ -94,7 +94,7 @@ p50 / p90 / p99):
 **Throughput at saturation** (requests per second; error rate in parentheses, otherwise no
 errors):
 
-| Mode, connections | ai-gw SQLite | ai-gw Postgres | LiteLLM | LiteLLM Postgres |
+| Mode, connections | SymphonAI SQLite | SymphonAI Postgres | LiteLLM | LiteLLM Postgres |
 |---|---|---|---|---|
 | JSON, 10 | 16,413 | 18,076 | 269 | 206 |
 | JSON, 100 | 26,313 | 20,210 | 151 (0.5%) | 157 |
@@ -105,7 +105,7 @@ errors):
 
 **Resources:**
 
-| | ai-gw SQLite | ai-gw Postgres | LiteLLM | LiteLLM Postgres |
+| | SymphonAI SQLite | SymphonAI Postgres | LiteLLM | LiteLLM Postgres |
 |---|---|---|---|---|
 | CPU per request (JSON, 100 conn.) | 79 µs | 101 µs | 8,810 µs | 10,598 µs |
 | CPU per request (stream, 100 conn.) | 134 µs | 124 µs | 13,420 µs | 18,561 µs |
@@ -117,13 +117,13 @@ errors):
 
 ### Interpretation {#einordnung}
 
-- On the same two cores, the overhead of ai-gw on a single connection was lower by a factor of 25
+- On the same two cores, the overhead of SymphonAI on a single connection was lower by a factor of 25
   to 35, the throughput at saturation higher by a factor of 60 to 230 and the CPU per
   request lower by a factor of 100 to 150. The differences are considerably larger than the
   fluctuations of the measurement machine.
 - From 100 connections, LiteLLM did not complete all requests (connection drops, with Postgres
-  at 500 connections additionally `503`); ai-gw remained error-free in all runs.
-- The overhead of ai-gw in the container (around 0.3 ms) is above that of the native binary (around
+  at 500 connections additionally `503`); SymphonAI remained error-free in all runs.
+- The overhead of SymphonAI in the container (around 0.3 ms) is above that of the native binary (around
   0.09 ms) – causes are the container cgroup, the shared machine and wake-up costs at
   low rates.
 
@@ -134,7 +134,7 @@ errors):
   and instances (according to its documentation one vCPU and at least 4 GiB per worker); more workers, Redis
   and other ASGI servers were not measured.
 - LiteLLM without a database checks only the master key and therefore has less to do than the
-  ai-gw chain; the functionally comparable variant is LiteLLM with Postgres.
+  SymphonAI chain; the functionally comparable variant is LiteLLM with Postgres.
 - The machine was not exclusive; absolute figures vary, the ratios are reliable.
 
 ## Measure it yourself {#reproduktion}

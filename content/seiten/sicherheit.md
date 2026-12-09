@@ -1,5 +1,5 @@
 title: Guardrails & Sicherheit
-summary: Wie ai-gw Prompts und Antworten prüft – PII, Prompt-Injection, System-Prompt-Lecks, Datenabfluss über Links, Sprachen, strukturierte Ausgaben, externe Inhaltsprüfung –, wie es den ausgehenden Verkehr von Agenten begrenzt und welche Schutzmaßnahmen im Gateway selbst greifen.
+summary: Wie SymphonAI Prompts und Antworten prüft – PII, Prompt-Injection, System-Prompt-Lecks, Datenabfluss über Links, Sprachen, strukturierte Ausgaben, externe Inhaltsprüfung –, wie es den ausgehenden Verkehr von Agenten begrenzt und welche Schutzmaßnahmen im Gateway selbst greifen.
 toc: ja
 ---
 Ein AI-Gateway sieht jede Anfrage und jede Antwort. Das macht es zum richtigen Ort für
@@ -104,7 +104,7 @@ Profile werden per UI oder Admin-API auf eine Ebene angewendet – mit Diff und 
 
 ## Tools und MCP {#tools}
 
-Anwendungen schicken die Tools, die ein Modell aufrufen darf, mit jeder Anfrage mit. ai-gw
+Anwendungen schicken die Tools, die ein Modell aufrufen darf, mit jeder Anfrage mit. SymphonAI
 inventarisiert sie, erkennt nachträglich geänderte Beschreibungen („Rug Pull“), prüft
 Beschreibungen auf Injection-Signale und setzt **Tool-Richtlinien** durch: erlauben, entfernen,
 ablehnen, beobachten oder erst nach Freigabe – auch für Tool-Aufrufe in der Antwort. MCP-Server
@@ -115,7 +115,7 @@ bis auf einzelne Tools. Mehr: [Tool-Richtlinien](doku/tool-richtlinien.html),
 ## Agenten: Abfluss und fremde Quellen {#egress}
 
 Ein Agent mit Werkzeugen kann Daten nicht nur über Antworten abfließen lassen, sondern über jede
-ausgehende Verbindung – und er liest Inhalte aus Quellen, die niemand geprüft hat. ai-gw setzt
+ausgehende Verbindung – und er liest Inhalte aus Quellen, die niemand geprüft hat. SymphonAI setzt
 dafür auf einen **einzigen kontrollierten Weg nach außen** (seit v0.2.1):
 
 - **Egress-Proxy:** Die Sandbox des Agenten erreicht per Firewall nur LLM-Gateway, Tool-Gateway

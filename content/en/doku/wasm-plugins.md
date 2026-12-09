@@ -7,7 +7,7 @@ de: wasm-plugins
 ---
 The built-in plugins cover the common cases; for custom rules there used to be only the
 webhook – with a network round trip per call. WASM plugins close the gap: operators
-upload a **WebAssembly component** that ai-gw runs in the plugin chain without a fork and without an
+upload a **WebAssembly component** that SymphonAI runs in the plugin chain without a fork and without an
 external service – in-process, at a few tens of microseconds per call and also on the
 stream path.
 
@@ -63,14 +63,14 @@ gateway's async workers, so that a slow module does not hold up other requests.
 - **Only global admins upload**, because a module runs in the gateway process. Organization and
   team admins may **bind** approved modules at their level.
 - Bindings can pin the SHA-256 and thereby allow exactly one version.
-- **Signatures:** With configured trusted keys, ai-gw requires an
+- **Signatures:** With configured trusted keys, SymphonAI requires an
   Ed25519 signature over the module's hash (with its own domain prefix). The private key
   stays outside the gateway, for example in the build system; `aigw wasm keygen` and `aigw wasm sign`
   help with this. This also protects against write access to the database or a compromised
   admin account.
 - **Sigstore (keyless):** instead of managing a key, the build signs with a short-lived
   certificate bound to an OIDC identity – typically a repository's release workflow – for example
-  with `cosign sign-blob --bundle`. ai-gw then trusts an **identity** (issuer and subject as
+  with `cosign sign-blob --bundle`. SymphonAI then trusts an **identity** (issuer and subject as
   regular expressions, matched in full) and verifies the bundle **offline** against a supplied
   trust root: certificate chain, certificate transparency proof, signed timestamp and inclusion
   proof of the transparency log. There are no network calls at runtime. Verification happens at

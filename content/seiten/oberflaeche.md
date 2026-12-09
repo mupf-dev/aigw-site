@@ -1,5 +1,5 @@
 title: Die Oberfläche
-summary: Aufnahmen der Admin-UI von ai-gw – Übersicht, Modellgruppen und Routing, Keys, Log-Explorer, Guardrail-Profile, YAML-Import, Audit-Log, Befehlspalette, Agenten-Läufe und Freigaben sowie Konfiguration in der Oberfläche.
+summary: Aufnahmen der Admin-UI von SymphonAI – Übersicht, Modellgruppen und Routing, Keys, Log-Explorer, Guardrail-Profile, YAML-Import, Audit-Log, Befehlspalette, Agenten-Läufe und Freigaben sowie Konfiguration in der Oberfläche.
 wide: ja
 ---
 ::: html

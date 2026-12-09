@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 ai-gw contributors
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Website von ai-gw (AI-Gateway) – Angaben der Website; der Generator ist der gemeinsame Kern site-kit (kit/sitekit.py).
+"""Website von SymphonAI (AI-Gateway) – Angaben der Website; der Generator ist der gemeinsame Kern site-kit (kit/sitekit.py).
 
 Aufruf:  python3 build.py            # baut nach docs/
          python3 build.py --out DIR  # anderes Zielverzeichnis
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "kit"))
 import sitekit  # noqa: E402  (Kopie aus site-kit, siehe kit/README.md)
 
-SITE_NAME = "ai-gw"
+SITE_NAME = "SymphonAI"
 SITE_SHORT = "AI-Gateway"
 # Öffentliche Adresse (nur für Open-Graph-Angaben; alle Links der Seiten bleiben relativ)
 SITE_URL = "https://mupf-dev.github.io/aigw-site/"
@@ -51,14 +51,14 @@ LANGS = {
             "docs": "Dokumentation", "pager": "Weitere Seiten", "source": "Aufbereitet aus",
             "switch": "English", "switch_short": "EN", "switch_label": "English version of this page",
             "tagline": "Quelloffenes, selbst gehostetes AI-Gateway in Rust – ein Endpunkt für viele KI-Anbieter.",
-            "og_title": "ai-gw – Selbst gehostetes AI-Gateway",
+            "og_title": "SymphonAI – Selbst gehostetes AI-Gateway",
             "foot_license": 'Dokumentation unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license noopener">CC BY 4.0</a>, Code unter FSL-1.1-ALv2. Keine Cookies, kein Tracking, keine externen Ressourcen.',
             "foot_links": [("mitmachen.html#lizenz", "Lizenz"), ("mitmachen.html#sicherheit", "Sicherheitslücke melden"), (REPO_URL, "Quellcode"),
                            ("suche.html", "Suche"), ("impressum.html", "Impressum"), ("datenschutz.html", "Datenschutz")],
             "foot_nav": "Rechtliches und Service",
             "prefix_note": "Ein Binary für Gateway, Admin-API und Admin-UI.",
-            "docs_lead": "Aufbereitete Fassungen der Konzepte und des Betriebshandbuchs von ai-gw. Die vollständigen Dokumente liegen im Repository unter <code>docs/</code>.",
-            "docs_desc": "Konzepte, Betrieb und Messwerte von ai-gw (AI-Gateway).",
+            "docs_lead": "Aufbereitete Fassungen der Konzepte und des Betriebshandbuchs von SymphonAI. Die vollständigen Dokumente liegen im Repository unter <code>docs/</code>.",
+            "docs_desc": "Konzepte, Betrieb und Messwerte von SymphonAI (AI-Gateway).",
             "docs_index_s": "Übersicht aller Konzepte und Betriebsthemen",
             "pages": "Seiten",
             "search_label": "Suchbegriff", "search_btn": "Suchen", "search_desc": "Volltextsuche",
@@ -91,14 +91,14 @@ LANGS = {
             "docs": "Docs", "pager": "More pages", "source": "Adapted from",
             "switch": "Deutsch", "switch_short": "DE", "switch_label": "Deutsche Fassung dieser Seite",
             "tagline": "Open-source, self-hosted AI gateway in Rust – one endpoint for many AI providers.",
-            "og_title": "ai-gw – Self-hosted AI gateway",
+            "og_title": "SymphonAI – Self-hosted AI gateway",
             "foot_license": 'Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under FSL-1.1-ALv2. No cookies, no tracking, no third-party resources.',
             "foot_links": [("contribute.html#license", "License"), ("contribute.html#security", "Report a vulnerability"), (REPO_URL, "Source code"),
                            ("search.html", "Search"), ("legal-notice.html", "Legal notice"), ("privacy.html", "Privacy policy")],
             "foot_nav": "Legal and service",
             "prefix_note": "One binary for gateway, admin API and admin UI.",
-            "docs_lead": "Condensed public editions of ai-gw's concept documents and operations handbook. The full documents (German) live in the repository under <code>docs/</code>.",
-            "docs_desc": "Concepts, operations and measurements of ai-gw (AI gateway).",
+            "docs_lead": "Condensed public editions of SymphonAI's concept documents and operations handbook. The full documents (German) live in the repository under <code>docs/</code>.",
+            "docs_desc": "Concepts, operations and measurements of SymphonAI (AI gateway).",
             "docs_index_s": "Overview of all concepts and operations topics",
             "pages": "Pages",
             "search_label": "Search term", "search_btn": "Search", "search_desc": "Full-text search",

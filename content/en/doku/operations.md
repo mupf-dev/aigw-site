@@ -1,5 +1,5 @@
 title: Operations and hardening
-summary: Recommendations for operating ai-gw – network and listeners, secrets, data storage and multiple instances, admin access, data plane, plugins, monitoring and audit.
+summary: Recommendations for operating SymphonAI – network and listeners, secrets, data storage and multiple instances, admin access, data plane, plugins, monitoring and audit.
 group: betrieb
 order: 20
 quelle: Operations manual (installation, data storage, monitoring, hardening)
@@ -14,7 +14,7 @@ This page summarizes the most important recommendations.
 - **Separate data plane and control plane.** The data plane (port 4000) is for applications; the
   control plane (port 4001) with admin API, UI and metrics belongs in the management network or behind
   an ingress with access restrictions.
-- **Put a reverse proxy in front of the data plane:** TLS termination (ai-gw itself speaks plaintext HTTP/1.1
+- **Put a reverse proxy in front of the data plane:** TLS termination (SymphonAI itself speaks plaintext HTTP/1.1
   and h2c), HSTS, connection and rate limits per client IP.
 - **Connection protection in the gateway:** maximum number of concurrent connections per listener (beyond that
   immediately `503`), read timeouts for request head and body against Slowloris, keep-alive idle

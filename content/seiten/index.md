@@ -1,5 +1,5 @@
 title: Start
-summary: ai-gw – quelloffenes, selbst gehostetes AI-Gateway in Rust. Ein OpenAI- und Anthropic-kompatibler Endpunkt vor vielen KI-Anbietern, mit Routing, Mandanten, Budgets, Guardrails, MCP-Gateway und Admin-UI in einem Binary.
+summary: SymphonAI – quelloffenes, selbst gehostetes AI-Gateway in Rust. Ein OpenAI- und Anthropic-kompatibler Endpunkt vor vielen KI-Anbietern, mit Routing, Mandanten, Budgets, Guardrails, MCP-Gateway und Admin-UI in einem Binary.
 hero: ja
 ---
 ::: html
@@ -8,10 +8,10 @@ hero: ja
     <div>
       <p class="eyebrow">Source Available · Rust · FSL-1.1 · Release v0.3.0</p>
       <h1 id="hero-titel">Ein Endpunkt.<br><span class="hl">Alle Modelle.</span></h1>
-      <p class="lead"><strong>ai-gw</strong> ist ein selbst gehostetes AI-Gateway: Anwendungen und Agenten sprechen eine OpenAI- oder Anthropic-kompatible API, ai-gw verteilt die Anfragen auf OpenAI, Azure OpenAI, Anthropic, AWS Bedrock, Gemini, Mistral, Ollama, vLLM und weitere – mit Schlüsseln je Team, Limits, Budgets, Guardrails und vollständigem Log. Gateway, Admin-API und Admin-UI stecken in einem Binary.</p>
+      <p class="lead"><strong>SymphonAI</strong> (früher ai-gw) ist ein selbst gehostetes AI-Gateway: Anwendungen und Agenten sprechen eine OpenAI- oder Anthropic-kompatible API, SymphonAI verteilt die Anfragen auf OpenAI, Azure OpenAI, Anthropic, AWS Bedrock, Gemini, Mistral, Ollama, vLLM und weitere – mit Schlüsseln je Team, Limits, Budgets, Guardrails und vollständigem Log. Gateway, Admin-API und Admin-UI stecken in einem Binary.</p>
       <div class="buttons">
         <a class="btn primary" href="schnellstart.html">Schnellstart</a>
-        <a class="btn" href="funktionen.html">Was ai-gw kann</a>
+        <a class="btn" href="funktionen.html">Was SymphonAI kann</a>
         <a class="btn" href="https://github.com/mupf-dev/ai-gw" rel="noopener">Quellcode</a>
       </div>
       <ol class="flow" aria-label="Weg einer Anfrage in Kurzform">
@@ -20,8 +20,8 @@ hero: ja
     </div>
     <div class="hero-art">
       <svg class="art" viewBox="0 0 520 400" role="img" aria-labelledby="art-t art-d">
-        <title id="art-t">Anwendungen sprechen über ai-gw mit vielen KI-Anbietern</title>
-        <desc id="art-d">Links eine Chat-Anwendung, ein KI-Agent und ein MCP-Client. Sie sind mit dem Gateway ai-gw in der Mitte verbunden, das nacheinander Anmeldung, Limits und Budgets, Guardrails, Cache, Routing und Protokollierung ausführt. Rechts ist das Gateway mit OpenAI, Anthropic, Azure OpenAI, AWS Bedrock, Vertex AI und lokalen Modellen über Ollama oder vLLM verbunden.</desc>
+        <title id="art-t">Anwendungen sprechen über SymphonAI mit vielen KI-Anbietern</title>
+        <desc id="art-d">Links eine Chat-Anwendung, ein KI-Agent und ein MCP-Client. Sie sind mit dem Gateway SymphonAI in der Mitte verbunden, das nacheinander Anmeldung, Limits und Budgets, Guardrails, Cache, Routing und Protokollierung ausführt. Rechts ist das Gateway mit OpenAI, Anthropic, Azure OpenAI, AWS Bedrock, Vertex AI und lokalen Modellen über Ollama oder vLLM verbunden.</desc>
         <circle class="ring" cx="255" cy="200" r="118" style="transform-origin: 255px 200px"/>
         <!-- Clients -->
         <rect class="dev" x="8" y="80" width="124" height="52" rx="6"/><text class="t-strong" x="20" y="102">Chat-App</text><text x="20" y="120">OpenAI-SDK</text>
@@ -32,7 +32,7 @@ hero: ja
         <!-- Gateway -->
         <g class="float">
           <rect class="cloud" x="180" y="62" width="150" height="276" rx="10"/>
-          <text class="t-strong" x="255" y="86" text-anchor="middle">ai-gw</text>
+          <text class="t-strong" x="255" y="86" text-anchor="middle">SymphonAI</text>
           <rect class="dev-2" x="192" y="98" width="126" height="30" rx="4"/><text x="255" y="117" text-anchor="middle">Auth · Key · JWT</text>
           <rect class="dev-2" x="192" y="136" width="126" height="30" rx="4"/><text x="255" y="155" text-anchor="middle">Limits · Budgets</text>
           <rect class="dev-2" x="192" y="174" width="126" height="30" rx="4"/><text x="255" y="193" text-anchor="middle">Guardrails</text>
@@ -70,7 +70,7 @@ hero: ja
     <div class="section-head">
       <p class="eyebrow">Funktionen</p>
       <h2 id="funktionen-kurz">Alles, was zwischen Anwendung und Modell gehört.</h2>
-      <p>Wer KI-Modelle in mehreren Teams einsetzt, braucht Schlüsselverwaltung, Kostenkontrolle, Ausfallsicherheit, Schutz vor Datenabfluss und Nachvollziehbarkeit. ai-gw bündelt das an einer Stelle – im eigenen Netz und unter eigener Kontrolle.</p>
+      <p>Wer KI-Modelle in mehreren Teams einsetzt, braucht Schlüsselverwaltung, Kostenkontrolle, Ausfallsicherheit, Schutz vor Datenabfluss und Nachvollziehbarkeit. SymphonAI bündelt das an einer Stelle – im eigenen Netz und unter eigener Kontrolle.</p>
     </div>
     <ul class="features">
       <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><h3>Ein Format, viele Anbieter</h3><p>OpenAI- und Anthropic-kompatible Endpunkte für Chat, Responses, Embeddings, Bilder und Audio. Übersetzung über eine gemeinsame Zwischendarstellung – inklusive Tools, Vision und Streaming.</p></li>
@@ -133,7 +133,7 @@ hero: ja
     <div class="section-head">
       <p class="eyebrow">Anbieter</p>
       <h2 id="anbieter">Eigene Zugangsdaten, eigene Verträge.</h2>
-      <p>ai-gw ruft die Anbieter mit den hinterlegten Zugangsdaten des Betreibers auf. Geheimnisse liegen verschlüsselt (AES-256-GCM) in der Datenbank oder werden aus Umgebung und Dateien gelesen.</p>
+      <p>SymphonAI ruft die Anbieter mit den hinterlegten Zugangsdaten des Betreibers auf. Geheimnisse liegen verschlüsselt (AES-256-GCM) in der Datenbank oder werden aus Umgebung und Dateien gelesen.</p>
     </div>
     <div class="svc">
       <div class="table-wrap" tabindex="0" role="region" aria-label="Unterstützte Anbieter"><table>

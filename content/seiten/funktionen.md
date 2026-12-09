@@ -1,8 +1,8 @@
 title: Funktionen
-summary: Was ai-gw heute kann – Endpunkte und Anbieter, Routing, Mandanten und Kostenanalyse, Guardrails, Cache, MCP-Gateway, Egress-Proxy und Lauf-Kontrolle für Agenten, Agent-Identitäten, Beobachtung, GitOps und Betrieb.
+summary: Was SymphonAI heute kann – Endpunkte und Anbieter, Routing, Mandanten und Kostenanalyse, Guardrails, Cache, MCP-Gateway, Egress-Proxy und Lauf-Kontrolle für Agenten, Agent-Identitäten, Beobachtung, GitOps und Betrieb.
 toc: ja
 ---
-ai-gw ist ein eigenständiges AI-Gateway nach dem Vorbild bekannter Produkte wie LiteLLM, Kong AI
+SymphonAI ist ein eigenständiges AI-Gateway nach dem Vorbild bekannter Produkte wie LiteLLM, Kong AI
 Gateway und Azure AI Gateway (API Management). Der Schwerpunkt liegt auf einem schlanken,
 schnellen heißen Pfad und einer modernen Web-Administration. Alles läuft in **einem Binary**:
 Datenebene (Standard-Port 4000) und Steuerebene mit Admin-API, Admin-UI und Metriken (Standard-Port 4001),
@@ -68,8 +68,8 @@ Zustand (Circuit Breaker, Health Checks); die Übersichtsseite zeigt zusätzlich
   mit Prepaid-Guthaben, hinter einer Modellgruppe bündeln: Ist ein Account erschöpft, überspringt
   das Routing ihn ohne Fehler für den Client – **nacheinander** über Prioritäten oder
   **gleichmäßig verteilt** mit der Strategie `budget-balanced`. Meldet der Anbieter selbst ein
-  leeres Guthaben oder ein erreichtes Ausgabenlimit, wechselt ai-gw ebenfalls sofort zum nächsten
-  Account. Erst wenn alle erschöpft sind, antwortet ai-gw mit `429 deployment_budget_exhausted`.
+  leeres Guthaben oder ein erreichtes Ausgabenlimit, wechselt SymphonAI ebenfalls sofort zum nächsten
+  Account. Erst wenn alle erschöpft sind, antwortet SymphonAI mit `429 deployment_budget_exhausted`.
   Nachladen heißt: Betrag erhöhen, wirksam per Hot Reload. Verbrauch und Prognose stehen in der
   Admin-UI und der Admin-API, dazu Webhook-Ereignisse (`budget.warning`, `budget.exhausted`)
   und Metriken je Deployment.
@@ -103,9 +103,9 @@ Anwenden einen Diff. Details: [Guardrails & Sicherheit](sicherheit.html).
 
 ## MCP-Gateway und Tools {#mcp}
 
-ai-gw ist MCP-Server für Clients und MCP-Client für angebundene MCP-Server. Clients sehen über
+SymphonAI ist MCP-Server für Clients und MCP-Client für angebundene MCP-Server. Clients sehen über
 einen Endpunkt alle für ihren Key freigegebenen Tools, Prompts und Ressourcen; Freigaben gelten
-je Team und Key bis auf Tool-Ebene. Zusätzlich führt ai-gw ein **Inventar aller Tools**, die
+je Team und Key bis auf Tool-Ebene. Zusätzlich führt SymphonAI ein **Inventar aller Tools**, die
 Anwendungen in ihren Anfragen mitschicken, erkennt Änderungen an Beschreibungen und setzt
 **Tool-Richtlinien** durch. Mehr: [MCP-Gateway](doku/mcp-gateway.html),
 [Tool-Inventar und Tool-Richtlinien](doku/tool-richtlinien.html).
@@ -113,7 +113,7 @@ Anwendungen in ihren Anfragen mitschicken, erkennt Änderungen an Beschreibungen
 ## Agenten kontrolliert anbinden {#agenten}
 
 Coding- und Recherche-Agenten brauchen mehr als ein Modell: Sie lesen Webseiten, laden Pakete
-und rufen Werkzeuge auf. ai-gw wird dafür zum **einzigen Weg nach außen** – die Sandbox des
+und rufen Werkzeuge auf. SymphonAI wird dafür zum **einzigen Weg nach außen** – die Sandbox des
 Agenten darf per Firewall nur noch LLM-Gateway, Tool-Gateway und Egress-Proxy erreichen. Diese
 Bausteine gibt es seit Release v0.2.1:
 
@@ -214,7 +214,7 @@ Sandbox von Claude Code gilt nur für Bash.
 Eine Freigabe verlangt die Tool-Richtlinie `require-approval` oder – im Profil `strict` – die
 eingebaute Regel „fremde Inhalte gelesen + schreibendes Werkzeug“. Der Ablauf:
 
-1. **Antrag:** Der Agent ruft das Werkzeug auf, ai-gw hält den Aufruf an und legt einen Antrag
+1. **Antrag:** Der Agent ruft das Werkzeug auf, SymphonAI hält den Aufruf an und legt einen Antrag
    an – mit Lauf, Agent, Auftraggeber, Auslöser, Werkzeug, Einstufung, Regel und den Argumenten
    in kanonischer Form (JSON Canonicalization Scheme, RFC 8785) samt SHA-256-Hash. Der Agent
    erhält als Tool-Ergebnis „Freigabe ausstehend“ mit der Antragsnummer. Wiederholt er den
@@ -227,7 +227,7 @@ eingebaute Regel „fremde Inhalte gelesen + schreibendes Werkzeug“. Der Ablau
    mit Kommentar frei oder lehnt ihn ab. Die Entscheidung steht im Audit-Log und als Ereignis
    in der Zeitleiste des Laufs; eine Ablehnung samt Kommentar sieht auch der Agent.
 4. **Ausführung genau einmal:** Wiederholt der Agent danach den **identischen** Aufruf, führt
-   ai-gw ihn genau einmal aus – mit genau den Argumenten, die der Mensch gesehen hat. Geänderte
+   SymphonAI ihn genau einmal aus – mit genau den Argumenten, die der Mensch gesehen hat. Geänderte
    Argumente ergeben einen anderen Hash und damit einen neuen Antrag; ein weiterer identischer
    Aufruf nach der Ausführung ebenso.
 
@@ -257,7 +257,7 @@ nacheinander) sind noch nicht umgesetzt. Argumente im Webhook gibt es bewusst ni
 
 ## Agent- und Workload-Identitäten {#identitaeten}
 
-Neben API-Keys nimmt ai-gw signierte Access-Tokens (JWT) vertrauenswürdiger Aussteller an –
+Neben API-Keys nimmt SymphonAI signierte Access-Tokens (JWT) vertrauenswürdiger Aussteller an –
 vor allem aus **Microsoft Entra Agent ID**, aber auch von anderen OAuth-2.0-Ausstellern. Ein
 Token wirkt genau wie der Key, dem die Identität zugeordnet ist. Mehr:
 [Workload- und Agent-Identitäten](doku/workload-identitaeten.html).

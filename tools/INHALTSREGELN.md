@@ -32,7 +32,7 @@ Danach Markdown-Teilmenge:
   (z. B. `netzwerk.md` → `network.md`), Kopffeld `de: netzwerk` zusätzlich.
 - `group`, `order`, `toc`, `noindex`, `hero` unverändert übernehmen; Links auf englische Slugs
   (Hauptseiten verlinken Doku als `docs/<slug>.html`).
-- Projektname „ai-gw“ wird nicht übersetzt und immer kleingeschrieben.
+- Produktname „SymphonAI“ wird nicht übersetzt und genau so geschrieben (früher „ai-gw“; technische Bezeichner wie Repo, Image, Helm-Chart `ai-gw` und Binary `aigw` bleiben).
 
 ## Inhalt
 

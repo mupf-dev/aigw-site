@@ -1,5 +1,5 @@
 title: MCP gateway
-summary: ai-gw as an MCP server for clients and as an MCP client to connected servers – with grants per team and key down to the tool level, credentials, limits, logging and SSRF protection.
+summary: SymphonAI as an MCP server for clients and as an MCP client to connected servers – with grants per team and key down to the tool level, credentials, limits, logging and SSRF protection.
 group: konzept
 order: 10
 quelle: Concept 15 “MCP gateway”
@@ -7,7 +7,7 @@ de: mcp-gateway
 ---
 The Model Context Protocol (MCP) connects AI applications with tools and data sources.
 In organizations, MCP servers quickly proliferate, with their credentials stored separately in every
-IDE and every agent. ai-gw consolidates them: clients talk to one
+IDE and every agent. SymphonAI consolidates them: clients talk to one
 endpoint and see exactly the tools, prompts and resources granted to their key, and the
 gateway sets the upstream credentials, applies limits and logs every
 tool call.
@@ -57,7 +57,7 @@ spec:
 An `McpServer` describes transport, address and credentials. Secrets (bearer tokens,
 header values) are stored encrypted in the database, like those of the model providers, or are given as
 a reference to the environment or a file; when saving, the gateway checks that the reference can
-be resolved. For stdio servers, ai-gw starts and monitors the process itself – this is
+be resolved. For stdio servers, SymphonAI starts and monitors the process itself – this is
 blocked by default and must be enabled in the startup configuration.
 
 ## SSRF protection {#ssrf}
@@ -87,7 +87,7 @@ mapped key.
 
 ## Distinction from tool policies {#abgrenzung}
 
-The MCP gateway controls which tools a client reaches **through ai-gw**. Many applications,
+The MCP gateway controls which tools a client reaches **through SymphonAI**. Many applications,
 however, connect MCP servers themselves and only send the tool definitions along in the model request.
 For this case there are the [tool inventory and tool policies](tool-policies.html).
 

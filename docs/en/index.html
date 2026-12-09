@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ai-gw – Self-hosted AI gateway</title>
-<meta name="description" content="ai-gw – source-available, self-hosted AI gateway in Rust. One OpenAI- and Anthropic-compatible endpoint in front of many AI providers, with routing, multi-tenancy, budgets, guardrails, MCP gateway and admin UI in a single binary.">
+<title>SymphonAI – Self-hosted AI gateway</title>
+<meta name="description" content="SymphonAI – source-available, self-hosted AI gateway in Rust. One OpenAI- and Anthropic-compatible endpoint in front of many AI providers, with routing, multi-tenancy, budgets, guardrails, MCP gateway and admin UI in a single binary.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ai-gw">
-<meta property="og:title" content="ai-gw – Self-hosted AI gateway">
-<meta property="og:description" content="ai-gw – source-available, self-hosted AI gateway in Rust. One OpenAI- and Anthropic-compatible endpoint in front of many AI providers, with routing, multi-tenancy, budgets, guardrails, MCP gateway and admin UI in a single binary.">
+<meta property="og:site_name" content="SymphonAI">
+<meta property="og:title" content="SymphonAI – Self-hosted AI gateway">
+<meta property="og:description" content="SymphonAI – source-available, self-hosted AI gateway in Rust. One OpenAI- and Anthropic-compatible endpoint in front of many AI providers, with routing, multi-tenancy, budgets, guardrails, MCP gateway and admin UI in a single binary.">
 <meta property="og:image" content="https://mupf-dev.github.io/aigw-site/assets/img/ui/uebersicht-dunkel.webp">
 <meta property="og:locale" content="en_US">
 <meta name="theme-color" content="#0e1115">
@@ -24,8 +24,8 @@
 <a class="skip" href="#inhalt">Skip to content</a>
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="../en/index.html" aria-label="ai-gw (AI-Gateway) – Home">
-      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9.5 25V15a6.5 6.5 0 0 1 13 0v10" class="logo-cloud" stroke-linecap="round"/><path d="M4 11h4M4 16h4M24 16h4M24 11h4" class="logo-wire" stroke-linecap="round"/><g class="logo-dots"><circle cx="16" cy="17" r="2.2"/></g></svg><span class="brand-text"><span class="brand-name">ai-gw</span><span class="brand-sub">AI-Gateway · alpha</span></span>
+    <a class="brand" href="../en/index.html" aria-label="SymphonAI (AI-Gateway) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9.5 25V15a6.5 6.5 0 0 1 13 0v10" class="logo-cloud" stroke-linecap="round"/><path d="M4 11h4M4 16h4M24 16h4M24 11h4" class="logo-wire" stroke-linecap="round"/><g class="logo-dots"><circle cx="16" cy="17" r="2.2"/></g></svg><span class="brand-text"><span class="brand-name">SymphonAI</span><span class="brand-sub">AI-Gateway · alpha</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
     <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html" aria-current="page">Home</a></li><li><a href="../en/features.html">Features</a></li><li><a href="../en/admin-ui.html">Admin UI</a></li><li><a href="../en/architecture.html">Architecture</a></li><li><a href="../en/security.html">Security</a></li><li><a href="../en/docs/index.html">Docs</a></li><li><a href="../en/quickstart.html">Quickstart</a></li><li><a href="../en/roadmap.html">Roadmap</a></li><li><a href="../en/contribute.html">Contribute</a></li></ul></nav>
@@ -44,10 +44,10 @@
     <div>
       <p class="eyebrow">Source available · Rust · FSL-1.1 · Release v0.3.0</p>
       <h1 id="hero-titel">One endpoint.<br><span class="hl">Every model.</span></h1>
-      <p class="lead"><strong>ai-gw</strong> is a self-hosted AI gateway: applications and agents speak an OpenAI- or Anthropic-compatible API, and ai-gw routes the requests to OpenAI, Azure OpenAI, Anthropic, AWS Bedrock, Gemini, Mistral, Ollama, vLLM and more – with keys per team, limits, budgets, guardrails and a complete request log. Gateway, admin API and admin UI ship as one binary.</p>
+      <p class="lead"><strong>SymphonAI</strong> (formerly ai-gw) is a self-hosted AI gateway: applications and agents speak an OpenAI- or Anthropic-compatible API, and SymphonAI routes the requests to OpenAI, Azure OpenAI, Anthropic, AWS Bedrock, Gemini, Mistral, Ollama, vLLM and more – with keys per team, limits, budgets, guardrails and a complete request log. Gateway, admin API and admin UI ship as one binary.</p>
       <div class="buttons">
         <a class="btn primary" href="quickstart.html">Quickstart</a>
-        <a class="btn" href="features.html">What ai-gw does</a>
+        <a class="btn" href="features.html">What SymphonAI does</a>
         <a class="btn" href="https://github.com/mupf-dev/ai-gw" rel="noopener">Source code</a>
       </div>
       <ol class="flow" aria-label="Path of a request in brief">
@@ -56,8 +56,8 @@
     </div>
     <div class="hero-art">
       <svg class="art" viewBox="0 0 520 400" role="img" aria-labelledby="art-t art-d">
-        <title id="art-t">Applications talk to many AI providers through ai-gw</title>
-        <desc id="art-d">On the left a chat application, an AI agent and an MCP client. They connect to the ai-gw gateway in the middle, which runs authentication, limits and budgets, guardrails, cache, routing and logging in turn. On the right the gateway connects to OpenAI, Anthropic, Azure OpenAI, AWS Bedrock, Vertex AI and local models via Ollama or vLLM.</desc>
+        <title id="art-t">Applications talk to many AI providers through SymphonAI</title>
+        <desc id="art-d">On the left a chat application, an AI agent and an MCP client. They connect to the SymphonAI gateway in the middle, which runs authentication, limits and budgets, guardrails, cache, routing and logging in turn. On the right the gateway connects to OpenAI, Anthropic, Azure OpenAI, AWS Bedrock, Vertex AI and local models via Ollama or vLLM.</desc>
         <circle class="ring" cx="255" cy="200" r="118" style="transform-origin: 255px 200px"/>
         <!-- Clients -->
         <rect class="dev" x="8" y="80" width="124" height="52" rx="6"/><text class="t-strong" x="20" y="102">Chat app</text><text x="20" y="120">OpenAI SDK</text>
@@ -68,7 +68,7 @@
         <!-- Gateway -->
         <g class="float">
           <rect class="cloud" x="180" y="62" width="150" height="276" rx="10"/>
-          <text class="t-strong" x="255" y="86" text-anchor="middle">ai-gw</text>
+          <text class="t-strong" x="255" y="86" text-anchor="middle">SymphonAI</text>
           <rect class="dev-2" x="192" y="98" width="126" height="30" rx="4"/><text x="255" y="117" text-anchor="middle">Auth · Key · JWT</text>
           <rect class="dev-2" x="192" y="136" width="126" height="30" rx="4"/><text x="255" y="155" text-anchor="middle">Limits · Budgets</text>
           <rect class="dev-2" x="192" y="174" width="126" height="30" rx="4"/><text x="255" y="193" text-anchor="middle">Guardrails</text>
@@ -106,7 +106,7 @@
     <div class="section-head">
       <p class="eyebrow">Features</p>
       <h2 id="funktionen-kurz">Everything that belongs between application and model.</h2>
-      <p>Using AI models across several teams calls for key management, cost control, resilience, protection against data leakage and traceability. ai-gw brings this together in one place – in your own network and under your own control.</p>
+      <p>Using AI models across several teams calls for key management, cost control, resilience, protection against data leakage and traceability. SymphonAI brings this together in one place – in your own network and under your own control.</p>
     </div>
     <ul class="features">
       <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><h3>One format, many providers</h3><p>OpenAI- and Anthropic-compatible endpoints for chat, responses, embeddings, images and audio. Translation through a shared intermediate representation – including tools, vision and streaming.</p></li>
@@ -169,7 +169,7 @@
     <div class="section-head">
       <p class="eyebrow">Providers</p>
       <h2 id="anbieter">Your credentials, your contracts.</h2>
-      <p>ai-gw calls providers with the operator's stored credentials. Secrets are encrypted (AES-256-GCM) in the database or read from the environment and files.</p>
+      <p>SymphonAI calls providers with the operator's stored credentials. Secrets are encrypted (AES-256-GCM) in the database or read from the environment and files.</p>
     </div>
     <div class="svc">
       <div class="table-wrap" tabindex="0" role="region" aria-label="Supported providers"><table>
@@ -212,7 +212,7 @@
 </main>
 <footer class="site-footer">
   <div class="bar">
-    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9.5 25V15a6.5 6.5 0 0 1 13 0v10" class="logo-cloud" stroke-linecap="round"/><path d="M4 11h4M4 16h4M24 16h4M24 11h4" class="logo-wire" stroke-linecap="round"/><g class="logo-dots"><circle cx="16" cy="17" r="2.2"/></g></svg><p><strong>ai-gw</strong> (AI-Gateway) – Open-source, self-hosted AI gateway in Rust – one endpoint for many AI providers. One binary for gateway, admin API and admin UI.</p></div>
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M9.5 25V15a6.5 6.5 0 0 1 13 0v10" class="logo-cloud" stroke-linecap="round"/><path d="M4 11h4M4 16h4M24 16h4M24 11h4" class="logo-wire" stroke-linecap="round"/><g class="logo-dots"><circle cx="16" cy="17" r="2.2"/></g></svg><p><strong>SymphonAI</strong> (AI-Gateway) – Open-source, self-hosted AI gateway in Rust – one endpoint for many AI providers. One binary for gateway, admin API and admin UI.</p></div>
     <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under FSL-1.1-ALv2. No cookies, no tracking, no third-party resources.</p>
     <nav aria-label="Legal and service"><p><a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/ai-gw" rel="noopener">Source code</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
   </div>

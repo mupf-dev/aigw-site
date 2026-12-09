@@ -1,6 +1,6 @@
-# ai-gw – Projekt-Website
+# SymphonAI – Projekt-Website
 
-Quellen und Generator der öffentlichen Website von **ai-gw**, einem quelloffenen, selbst
+Quellen und Generator der öffentlichen Website von **SymphonAI** (früher ai-gw), einem quelloffenen, selbst
 gehosteten AI-Gateway in Rust: <https://mupf-dev.github.io/aigw-site/>.
 Quellcode des Gateways: <https://github.com/mupf-dev/ai-gw>.
 
@@ -34,7 +34,7 @@ Sprungmarke `## Titel {#id}`, Absätze, Listen, Tabellen, Zitate, Code-Blöcke, 
 die Startseite sind Inline-SVG/HTML in Blöcken `::: html … :::`. Es gibt kein externes JavaScript,
 keine Webfonts, kein CDN und kein Tracking; hell/dunkel folgt `prefers-color-scheme`, Animationen
 entfallen bei `prefers-reduced-motion`. Farben, Radien und Schatten folgen den Design-Tokens der
-BYOC-Website, Akzent Violett wie die Admin-UI von ai-gw.
+BYOC-Website, Akzent Violett wie die Admin-UI von SymphonAI.
 
 Kopffeld `wide: ja` hebt die Lesebreite einer Hauptseite auf (z. B. für die Screenshot-Galerie `oberflaeche.html`).
 Screenshots stehen in `<picture>` mit `<source media="(prefers-color-scheme: dark)">`, mit `width`/`height`,
@@ -97,8 +97,8 @@ ebenso wie unter einer eigenen Domain.
 ## Lizenz
 
 - **Inhalte der Website** (Texte, Diagramme, `content/`, generiertes `docs/`):
-  [CC BY 4.0](LICENSES/CC-BY-4.0.txt) – wie die Dokumentation im Repository von ai-gw.
+  [CC BY 4.0](LICENSES/CC-BY-4.0.txt) – wie die Dokumentation im Repository von SymphonAI.
 - **Generator, Prüfskript, Stylesheet und Skript** (`build.py`, `check-leaks.*`, `kit/`):
-  [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt) – wie der Code von ai-gw.
+  [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt) – wie der Code von SymphonAI.
 
 Namensnennung: „ai-gw contributors“ (Urheberbezeichnung wie im Projekt-Repository).

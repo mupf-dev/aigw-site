@@ -1,11 +1,11 @@
 title: Leistung und Lastvergleich
-summary: Messaufbau und Ergebnisse der Latenz- und Lasttests von ai-gw sowie ein Vergleich mit dem LiteLLM-Proxy unter gleichen Bedingungen – mit Methode, Rohwerten und den Grenzen der Aussage.
+summary: Messaufbau und Ergebnisse der Latenz- und Lasttests von SymphonAI sowie ein Vergleich mit dem LiteLLM-Proxy unter gleichen Bedingungen – mit Methode, Rohwerten und den Grenzen der Aussage.
 group: betrieb
 order: 10
 quelle: Betriebshandbuch „Leistung“ und Messprotokolle (November 2026)
 ---
 Ein Gateway sitzt vor jeder Modellanfrage. Was es kostet – Latenz, CPU, Speicher – zahlt jede
-Anwendung mit. ai-gw misst das deshalb regelmäßig mit eigenen, im Repository enthaltenen
+Anwendung mit. SymphonAI misst das deshalb regelmäßig mit eigenen, im Repository enthaltenen
 Skripten. Die Zahlen auf dieser Seite stammen aus Läufen vom November 2026.
 
 > **Einordnung.** Gemessen wurde gegen einen Test-Upstream, der sofort antwortet. Bei echten
@@ -52,7 +52,7 @@ Gateway weiterhin auf zwei Kernen:
 
 ## Vergleich mit LiteLLM {#litellm}
 
-LiteLLM ist eines der Vorbilder von ai-gw und ein weit verbreitetes, funktionsreiches
+LiteLLM ist eines der Vorbilder von SymphonAI und ein weit verbreitetes, funktionsreiches
 Open-Source-Gateway. Der Vergleich soll zeigen, wie sich die unterschiedlichen technischen
 Ansätze (Rust mit Konfiguration im Speicher gegenüber Python) unter **gleichen Bedingungen**
 auswirken. Er ist keine Gesamtbewertung: Funktionsumfang, Ökosystem und Betriebserfahrung
@@ -62,15 +62,15 @@ gehen in die Zahlen nicht ein.
 
 | Variante | Aufbau |
 |---|---|
-| ai-gw mit SQLite | Container aus dem Repository; Key mit Organisations-, Team- und Key-Limits, Budgets, Preis, Request-Log |
-| ai-gw mit Postgres | wie oben, Postgres 17 |
+| SymphonAI mit SQLite | Container aus dem Repository; Key mit Organisations-, Team- und Key-Limits, Budgets, Preis, Request-Log |
+| SymphonAI mit Postgres | wie oben, Postgres 17 |
 | LiteLLM ohne Datenbank | offizielles Image v1.108.8 (LTS); Prüfung gegen den Master-Key – ohne Datenbank die einzige Key-Art |
 | LiteLLM mit Postgres | offizielles Datenbank-Image v1.108.8; virtueller Key mit Modellen, Budget, RPM- und TPM-Limit; Spend-Logs an |
 
 - Jeder Gateway-Container auf denselben **zwei Kernen**, Netzwerk des Hosts, eine Instanz.
 - LiteLLM nach den veröffentlichten Empfehlungen für den Produktionsbetrieb: zwei Worker (gleich
   der Kernzahl), Produktionsmodus, Logging auf Fehler reduziert, gebündeltes Schreiben der
-  Spend-Daten, lokale Preisliste. Redis entfällt bei einer Instanz; ai-gw nutzt ebenfalls den
+  Spend-Daten, lokale Preisliste. Redis entfällt bei einer Instanz; SymphonAI nutzt ebenfalls den
   lokalen Zähler.
 - Gemessen: Aufschlag bei einer Verbindung und bei 200 Anfragen pro Sekunde über 10
   Verbindungen, Durchsatz bei Sättigung mit 10, 100 und 500 Verbindungen, Fehler, CPU je
@@ -81,7 +81,7 @@ gehen in die Zahlen nicht ein.
 **Aufschlag gegenüber direktem Upstream** (JSON = Gesamtzeit, Stream = Time-to-first-token;
 p50 / p90 / p99):
 
-| Szenario | direkt | ai-gw SQLite | ai-gw Postgres | LiteLLM | LiteLLM Postgres |
+| Szenario | direkt | SymphonAI SQLite | SymphonAI Postgres | LiteLLM | LiteLLM Postgres |
 |---|---|---|---|---|---|
 | JSON, 1 Verbindung | 51 / 78 / 122 µs | +0,32 / +0,41 / +0,46 ms | +0,30 / +0,42 / +0,50 ms | +8,2 / +12,3 / +17,2 ms | +10,7 / +15,3 / +32,6 ms |
 | Stream, 1 Verbindung | 85 / 127 / 248 µs | +0,33 / +0,41 / +0,45 ms | +0,32 / +0,41 / +0,43 ms | +10,4 / +17,7 / +22,2 ms | +11,1 / +18,4 / +26,9 ms |
@@ -93,7 +93,7 @@ p50 / p90 / p99):
 **Durchsatz bei Sättigung** (Anfragen pro Sekunde; Fehleranteil in Klammern, sonst keine
 Fehler):
 
-| Modus, Verbindungen | ai-gw SQLite | ai-gw Postgres | LiteLLM | LiteLLM Postgres |
+| Modus, Verbindungen | SymphonAI SQLite | SymphonAI Postgres | LiteLLM | LiteLLM Postgres |
 |---|---|---|---|---|
 | JSON, 10 | 16.413 | 18.076 | 269 | 206 |
 | JSON, 100 | 26.313 | 20.210 | 151 (0,5 %) | 157 |
@@ -104,7 +104,7 @@ Fehler):
 
 **Ressourcen:**
 
-| | ai-gw SQLite | ai-gw Postgres | LiteLLM | LiteLLM Postgres |
+| | SymphonAI SQLite | SymphonAI Postgres | LiteLLM | LiteLLM Postgres |
 |---|---|---|---|---|
 | CPU je Anfrage (JSON, 100 Verb.) | 79 µs | 101 µs | 8.810 µs | 10.598 µs |
 | CPU je Anfrage (Stream, 100 Verb.) | 134 µs | 124 µs | 13.420 µs | 18.561 µs |
@@ -116,13 +116,13 @@ Fehler):
 
 ### Einordnung {#einordnung}
 
-- Auf denselben zwei Kernen lag der Aufschlag von ai-gw bei einer Verbindung um den Faktor 25
+- Auf denselben zwei Kernen lag der Aufschlag von SymphonAI bei einer Verbindung um den Faktor 25
   bis 35 niedriger, der Durchsatz bei Sättigung um den Faktor 60 bis 230 höher und die CPU je
   Anfrage um den Faktor 100 bis 150 niedriger. Die Unterschiede sind deutlich größer als die
   Schwankungen der Messmaschine.
 - LiteLLM erreichte ab 100 Verbindungen nicht alle Anfragen (Verbindungsabbrüche, mit Postgres
-  bei 500 Verbindungen zusätzlich `503`); ai-gw blieb in allen Läufen fehlerfrei.
-- Der Aufschlag von ai-gw im Container (rund 0,3 ms) liegt über dem des nativen Binarys (rund
+  bei 500 Verbindungen zusätzlich `503`); SymphonAI blieb in allen Läufen fehlerfrei.
+- Der Aufschlag von SymphonAI im Container (rund 0,3 ms) liegt über dem des nativen Binarys (rund
   0,09 ms) – Ursachen sind Container-cgroup, die geteilte Maschine und Aufwachkosten bei
   geringer Rate.
 
@@ -133,7 +133,7 @@ Fehler):
   und Instanzen (laut Dokumentation eine vCPU und mindestens 4 GiB je Worker); mehr Worker, Redis
   und andere ASGI-Server wurden nicht gemessen.
 - LiteLLM ohne Datenbank prüft nur den Master-Key und hat damit weniger zu tun als die
-  ai-gw-Kette; die funktional vergleichbare Variante ist LiteLLM mit Postgres.
+  SymphonAI-Kette; die funktional vergleichbare Variante ist LiteLLM mit Postgres.
 - Die Maschine war nicht exklusiv; absolute Zahlen schwanken, die Verhältnisse sind belastbar.
 
 ## Selbst messen {#reproduktion}

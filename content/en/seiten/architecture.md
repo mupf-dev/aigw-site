@@ -1,11 +1,11 @@
 title: Architecture
-summary: How ai-gw is built – one binary with data and control plane, an in-memory configuration snapshot, a hot path without database access and streaming with backpressure.
+summary: How SymphonAI is built – one binary with data and control plane, an in-memory configuration snapshot, a hot path without database access and streaming with backpressure.
 toc: ja
 de: architektur
 ---
 ## Goals {#ziele}
 
-ai-gw aims to cost as little as possible on the hot path and to stay simple to operate. The
+SymphonAI aims to cost as little as possible on the hot path and to stay simple to operate. The
 quality goals of the first version:
 
 | Goal | Target |
@@ -29,7 +29,7 @@ The `aigw` binary opens two listeners, which can be merged onto one port:
   `/metrics`, `/healthz` and `/readyz`.
 
 The split allows the control plane to be exposed only on the management network. The runtime is
-tokio with hyper (HTTP/1.1 and HTTP/2) and rustls; towards the providers ai-gw keeps a connection
+tokio with hyper (HTTP/1.1 and HTTP/2) and rustls; towards the providers SymphonAI keeps a connection
 pool per endpoint with keep-alive and HTTP/2.
 
 For agent environments there is a **third, optional listener** (since v0.2.1):
@@ -54,7 +54,7 @@ separate databases, master keys and keys – two independent lines of defense in
 ::: html
 <figure class="diagram">
 <svg class="g" viewBox="0 0 760 250" role="img" aria-labelledby="pipe-t pipe-d">
-  <title id="pipe-t">Path of a request through ai-gw</title>
+  <title id="pipe-t">Path of a request through SymphonAI</title>
   <desc id="pipe-d">A request passes intake, authentication, context with model access, limit reservation, request plugins and cache. A cache hit answers immediately. Otherwise routing selects a deployment, the adapter translates into the provider format and sends it to the provider; errors before the first byte trigger retry or fallback. The response flows chunk by chunk through adapter and stream plugins to the client; afterwards usage and cost are accounted and a log event is written.</desc>
   <defs><marker id="pp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="ah-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs>
   <rect class="box" x="6" y="20" width="96" height="44" rx="5"/><text class="b" x="54" y="40" text-anchor="middle">Intake</text><text class="s" x="54" y="55" text-anchor="middle">headers, size</text>
@@ -112,7 +112,7 @@ snapshot; new ones see the new one immediately.
   `LISTEN/NOTIFY`; a periodic version check catches lost notifications.
 - Rebuilds are **incremental**: the audit log serves as the change journal and only affected
   objects are reloaded. A periodic consistency check compares against a full rebuild.
-- Optionally ai-gw writes the snapshot to disk **encrypted** (AES-256-GCM with the master key). If
+- Optionally SymphonAI writes the snapshot to disk **encrypted** (AES-256-GCM with the master key). If
   the database is unreachable at startup, the gateway starts from this state and reports
   `degraded` on `/readyz`.
 

@@ -1,11 +1,11 @@
 title: Status & roadmap
-summary: Where ai-gw stands in early December 2026 – release v0.3.0 with configuration in the admin UI, before that v0.2.1 with phase 16 “run control” for agents, what is implemented and which topics come next.
+summary: Where SymphonAI stands in early December 2026 – release v0.3.0 with configuration in the admin UI, before that v0.2.1 with phase 16 “run control” for agents, what is implemented and which topics come next.
 toc: ja
 de: roadmap
 ---
 ## Status in early December 2026 {#stand}
 
-ai-gw has been public since November 2026; the first release, **v0.1.0**, was published on
+SymphonAI has been public since November 2026; the first release, **v0.1.0**, was published on
 2026-11-25, followed by **v0.2.1** and **v0.3.0** on 2026-12-08. The planned feature set of the first version is **implemented and tested**: data plane with OpenAI and Anthropic input, all listed providers,
 routing and resilience, tenants, limits and budgets, a plugin chain with guardrails, response
 cache, MCP gateway, admin API and admin UI, GitOps, observability, SQLite and Postgres, container
@@ -139,7 +139,7 @@ Topics marked as open or “later” in the concept documents – in no fixed or
 - **Performance:** a faster stream path (fewer small allocations per chunk), batched counter calls
   for Redis, the request-log writer on its own core.
 - **Logs:** an optional backend for very large log volumes.
-- **Embedding in platforms:** ai-gw is API-first, a single binary and declaratively configured so
+- **Embedding in platforms:** SymphonAI is API-first, a single binary and declaratively configured so
   that platforms can embed it – for example [BYOC (Build Your Own Cloud)](https://mupf-dev.github.io/cloud-project-site/en/index.html),
   whose service catalog includes an AI gateway.
 

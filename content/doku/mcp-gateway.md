@@ -1,12 +1,12 @@
 title: MCP-Gateway
-summary: ai-gw als MCP-Server für Clients und MCP-Client zu angebundenen Servern – mit Freigaben je Team und Key bis auf Tool-Ebene, Zugangsdaten, Limits, Log und SSRF-Schutz.
+summary: SymphonAI als MCP-Server für Clients und MCP-Client zu angebundenen Servern – mit Freigaben je Team und Key bis auf Tool-Ebene, Zugangsdaten, Limits, Log und SSRF-Schutz.
 group: konzept
 order: 10
 quelle: Konzept 15 „MCP-Gateway“
 ---
 Das Model Context Protocol (MCP) verbindet KI-Anwendungen mit Werkzeugen und Datenquellen.
 In Organisationen entsteht schnell ein Wildwuchs aus MCP-Servern, deren Zugangsdaten in jeder
-IDE und jedem Agenten einzeln hinterlegt sind. ai-gw bündelt sie: Clients sprechen einen
+IDE und jedem Agenten einzeln hinterlegt sind. SymphonAI bündelt sie: Clients sprechen einen
 Endpunkt, sehen genau die für ihren Key freigegebenen Tools, Prompts und Ressourcen, und das
 Gateway setzt die Zugangsdaten zum Upstream, wendet Limits an und protokolliert jeden
 Tool-Aufruf.
@@ -56,7 +56,7 @@ spec:
 Ein `McpServer` beschreibt Transport, Adresse und Zugangsdaten. Geheimnisse (Bearer-Token,
 Header-Werte) liegen wie die der Modellanbieter verschlüsselt in der Datenbank oder werden als
 Verweis auf Umgebung oder Datei angegeben; beim Speichern prüft das Gateway, ob der Verweis
-auflösbar ist. Für stdio-Server startet ai-gw den Prozess selbst und überwacht ihn – das ist
+auflösbar ist. Für stdio-Server startet SymphonAI den Prozess selbst und überwacht ihn – das ist
 standardmäßig gesperrt und muss in der Startkonfiguration freigeschaltet werden.
 
 ## SSRF-Schutz {#ssrf}
@@ -86,7 +86,7 @@ zugeordneten Keys.
 
 ## Abgrenzung zu Tool-Richtlinien {#abgrenzung}
 
-Das MCP-Gateway steuert, welche Tools ein Client **über ai-gw** erreicht. Viele Anwendungen
+Das MCP-Gateway steuert, welche Tools ein Client **über SymphonAI** erreicht. Viele Anwendungen
 binden MCP-Server aber selbst an und schicken die Tool-Definitionen nur in der Modellanfrage mit.
 Für diesen Fall gibt es das [Tool-Inventar und die Tool-Richtlinien](tool-richtlinien.html).
 

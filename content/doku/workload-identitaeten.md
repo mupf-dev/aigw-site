@@ -6,7 +6,7 @@ quelle: Konzept 18 „Workload- und Agent-Identitäten“
 ---
 Virtuelle API-Keys sind einfach, müssen aber verteilt, sicher abgelegt und rotiert werden. Für
 KI-Agenten und Dienste mit eigener Identität ist das unnötig: Sie können bei ihrem
-Identitätsanbieter ein kurzlebiges Access-Token holen. ai-gw nimmt solche **signierten Tokens
+Identitätsanbieter ein kurzlebiges Access-Token holen. SymphonAI nimmt solche **signierten Tokens
 (JWT)** auf der Datenebene – OpenAI- und Anthropic-Eingang, Embeddings, Bilder, Audio,
 Modell-Liste – und im MCP-Gateway als `Authorization: Bearer …` an.
 
@@ -16,7 +16,7 @@ Principals, Managed Identities oder andere OAuth-2.0-Aussteller.
 
 ```text
 Agent ──Client Credentials / On-Behalf-Of──► Entra ID: Token für die Gateway-API
-  └─ Authorization: Bearer eyJ… ─► ai-gw
+  └─ Authorization: Bearer eyJ… ─► SymphonAI
         1. Signatur, Aussteller, Zielgruppe, Laufzeit, Tenant, ggf. Rolle/Scope prüfen
         2. (Aussteller, Kennung) → zugeordneter API-Key
         3. ab hier wie mit dem Key: Freigaben, Limits, Budgets, Guardrails, Tools, MCP
@@ -47,7 +47,7 @@ OpenID-Discovery.
 
 ## Zuordnung zu Keys {#zuordnung}
 
-Statt einer neuen Ressourcenart erweitert ai-gw den **virtuellen Key**: Ein Key trägt eine Liste
+Statt einer neuen Ressourcenart erweitert SymphonAI den **virtuellen Key**: Ein Key trägt eine Liste
 von Identitäten aus Aussteller und Kennung (standardmäßig die App-ID der Agent-Identität). Ein
 Token mit passender Kombination wirkt **genau wie dieser Key** – Modellfreigaben, Limits,
 Budgets, Team und Organisation, Guardrail-Bindungen, Tool-Richtlinien, MCP-Freigaben,
@@ -92,7 +92,7 @@ bewusst nicht, weil die Zahl der Identitäten unbegrenzt ist.
 
 - **Tokens gehen nie an Anbieter:** Ausgehende Anfragen werden aus den Zugangsdaten des
   Deployments bzw. MCP-Servers gebaut; eingehende Header werden nicht durchgereicht.
-- **Widerruf:** Tokens sind bis zu ihrem Ablauf gültig; ai-gw fragt beim Aussteller keinen
+- **Widerruf:** Tokens sind bis zu ihrem Ablauf gültig; SymphonAI fragt beim Aussteller keinen
   Widerruf ab. Sofort wirksam ist, die Identität vom Key zu entfernen oder den Key zu sperren.
 - **Tenant-weite Tokens:** Ohne Rollen- oder Scope-Pflicht kann jede Anwendung des Tenants ein
   Token für die Gateway-API holen – zugeordnet werden aber nur eingetragene Identitäten.

@@ -1,11 +1,11 @@
 title: Contribute and license
-summary: How to contribute to ai-gw, which licenses apply to code and documentation, and how to report vulnerabilities.
+summary: How to contribute to SymphonAI, which licenses apply to code and documentation, and how to report vulnerabilities.
 toc: ja
 de: mitmachen
 ---
 ## Contribute {#mitmachen}
 
-ai-gw is developed in the open; source code, concepts and operations handbook live in the
+SymphonAI is developed in the open; source code, concepts and operations handbook live in the
 repository [github.com/mupf-dev/ai-gw](https://github.com/mupf-dev/ai-gw). Especially welcome:
 
 - **Experience reports and bug reports** as issues – with version, startup configuration (without

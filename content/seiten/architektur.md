@@ -1,10 +1,10 @@
 title: Architektur
-summary: Wie ai-gw aufgebaut ist – ein Binary mit Daten- und Steuerebene, ein Konfigurations-Snapshot im Speicher, ein heißer Pfad ohne Datenbankzugriff und Streaming mit Backpressure.
+summary: Wie SymphonAI aufgebaut ist – ein Binary mit Daten- und Steuerebene, ein Konfigurations-Snapshot im Speicher, ein heißer Pfad ohne Datenbankzugriff und Streaming mit Backpressure.
 toc: ja
 ---
 ## Ziele {#ziele}
 
-ai-gw soll im heißen Pfad möglichst wenig kosten und im Betrieb einfach bleiben. Die
+SymphonAI soll im heißen Pfad möglichst wenig kosten und im Betrieb einfach bleiben. Die
 Qualitätsziele der ersten Version:
 
 | Ziel | Zielwert |
@@ -28,7 +28,7 @@ Das Binary `aigw` öffnet zwei Listener, die sich auf einen Port zusammenlegen l
   `/metrics`, `/healthz` und `/readyz`.
 
 Die Trennung erlaubt, die Steuerebene nur im Verwaltungsnetz zu veröffentlichen. Laufzeit ist
-tokio mit hyper (HTTP/1.1 und HTTP/2) und rustls; zu den Anbietern hält ai-gw je Endpunkt einen
+tokio mit hyper (HTTP/1.1 und HTTP/2) und rustls; zu den Anbietern hält SymphonAI je Endpunkt einen
 eigenen Verbindungspool mit Keep-Alive und HTTP/2.
 
 Für Agenten-Umgebungen kommt ein **dritter, optionaler Listener** hinzu (seit v0.2.1):
@@ -54,7 +54,7 @@ Schutzlinien statt einer.
 ::: html
 <figure class="diagram">
 <svg class="g" viewBox="0 0 760 250" role="img" aria-labelledby="pipe-t pipe-d">
-  <title id="pipe-t">Weg einer Anfrage durch ai-gw</title>
+  <title id="pipe-t">Weg einer Anfrage durch SymphonAI</title>
   <desc id="pipe-d">Eine Anfrage durchläuft Annahme, Anmeldung, Kontext mit Modellfreigabe, Reservierung der Limits, Plugins vor der Anfrage und Cache. Ein Cache-Treffer antwortet sofort. Sonst wählt das Routing ein Deployment, der Adapter übersetzt ins Anbieterformat und sendet an den Anbieter; bei Fehlern vor dem ersten Byte folgen Retry oder Fallback. Die Antwort fließt Chunk für Chunk durch Adapter und Stream-Plugins zum Client, danach werden Usage und Kosten abgerechnet und ein Log-Ereignis geschrieben.</desc>
   <defs><marker id="pp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="ah-acc" d="M0,0 L10,5 L0,10 z"/></marker></defs>
   <rect class="box" x="6" y="20" width="96" height="44" rx="5"/><text class="b" x="54" y="40" text-anchor="middle">Annahme</text><text class="s" x="54" y="55" text-anchor="middle">Header, Größe</text>
@@ -113,7 +113,7 @@ Plugin-Ketten). Laufende Anfragen behalten ihren Snapshot; neue sehen sofort den
 - Der Neubau ist **inkrementell**: Das Audit-Log dient als Änderungsjournal, nur betroffene
   Objekte werden neu geladen. Eine periodische Konsistenzprüfung vergleicht mit einem
   vollständigen Neubau.
-- Optional schreibt ai-gw den Snapshot **verschlüsselt** (AES-256-GCM mit dem Master-Key) auf
+- Optional schreibt SymphonAI den Snapshot **verschlüsselt** (AES-256-GCM mit dem Master-Key) auf
   Platte. Ist die Datenbank beim Start nicht erreichbar, startet der Gateway mit diesem Stand und
   meldet sich über `/readyz` als `degraded`.
 

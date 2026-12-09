@@ -1,5 +1,5 @@
 title: Quickstart
-summary: Install ai-gw from the release (binary, container image, Helm) or start it with Docker from source, open the admin UI, connect a provider and send the first request – plus Docker Compose with Postgres and Redis, Kubernetes and running without containers.
+summary: Install SymphonAI from the release (binary, container image, Helm) or start it with Docker from source, open the admin UI, connect a provider and send the first request – plus Docker Compose with Postgres and Redis, Kubernetes and running without containers.
 toc: ja
 de: schnellstart
 ---
@@ -57,7 +57,7 @@ helm install ai-gw ./deploy/helm/ai-gw -n aigw --set masterKey.existingSecret=ai
 > **Tokenizer tables.** Binary and image do not contain OpenAI's tiktoken rank tables.
 > `aigw tokenizer fetch` downloads them once and checks their SHA-256 sums (in a container:
 > `tokenizer fetch` with the data volume; in the Helm chart as an init container via the value
-> `tokenizer.fetch.enabled`). Without the tables ai-gw estimates tokens for GPT models
+> `tokenizer.fetch.enabled`). Without the tables SymphonAI estimates tokens for GPT models
 > heuristically.
 
 ## 1. Build from source and start {#starten}
@@ -193,14 +193,14 @@ and Redis for multiple replicas.
 
 ## Without containers {#binary}
 
-ai-gw is a single binary – ready-made for linux amd64 and arm64 from the
+SymphonAI is a single binary – ready-made for linux amd64 and arm64 from the
 [release](#release) or built yourself with the Rust toolchain pinned in the repository (build the
 admin UI with pnpm first); after that `aigw keygen`, `aigw config check` and `aigw serve` are all
 you need, ideally as a systemd service with a generous file-descriptor limit.
 
 ## Using with Claude Code {#claude-code}
 
-Since v0.2.1, Claude Code can run entirely through ai-gw: ai-gw as the
+Since v0.2.1, Claude Code can run entirely through SymphonAI: SymphonAI as the
 **LLM gateway**, a separate **tool gateway instance** for MCP with run ID, approvals and kill
 switch, the **egress proxy** for package registries and git – and a firewall that allows only
 these three destinations. Ready-made examples: `managed-mcp.json` with a `headersHelper` that

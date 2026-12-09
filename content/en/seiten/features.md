@@ -1,9 +1,9 @@
 title: Features
-summary: What ai-gw does today – endpoints and providers, routing, tenants and cost analysis, guardrails, cache, MCP gateway, egress proxy and run control for agents, agent identities, observability, GitOps and operations.
+summary: What SymphonAI does today – endpoints and providers, routing, tenants and cost analysis, guardrails, cache, MCP gateway, egress proxy and run control for agents, agent identities, observability, GitOps and operations.
 toc: ja
 de: funktionen
 ---
-ai-gw is an independent AI gateway modeled on well-known products such as LiteLLM, Kong AI
+SymphonAI is an independent AI gateway modeled on well-known products such as LiteLLM, Kong AI
 Gateway and Azure AI Gateway (API Management). The focus is a lean, fast hot path and a modern
 web administration. Everything runs in **one binary**: the data plane (default port 4000) and the
 control plane with admin API, admin UI and metrics (default port 4001), optionally an egress proxy
@@ -69,8 +69,8 @@ breakers, health checks) per provider and endpoint; the overview page also shows
   for example with prepaid credit, behind one model group: once an account is exhausted, routing
   skips it without an error for the client – **one after another** via priorities or **evenly
   distributed** with the `budget-balanced` strategy. If the provider itself reports an empty
-  balance or a reached spend limit, ai-gw also switches to the next account immediately. Only when
-  all are exhausted does ai-gw answer with `429 deployment_budget_exhausted`. Topping up means
+  balance or a reached spend limit, SymphonAI also switches to the next account immediately. Only when
+  all are exhausted does SymphonAI answer with `429 deployment_budget_exhausted`. Topping up means
   raising the amount, effective via hot reload. Consumption and forecast are shown in the admin UI
   and the admin API, plus webhook events (`budget.warning`, `budget.exhausted`) and metrics per
   deployment.
@@ -101,9 +101,9 @@ before they are applied. Details: [Guardrails & security](security.html).
 
 ## MCP gateway and tools {#mcp}
 
-ai-gw is an MCP server for clients and an MCP client for connected MCP servers. Through one
+SymphonAI is an MCP server for clients and an MCP client for connected MCP servers. Through one
 endpoint, clients see all tools, prompts and resources granted to their key; grants apply per
-team and key down to individual tools. In addition, ai-gw keeps an **inventory of all tools**
+team and key down to individual tools. In addition, SymphonAI keeps an **inventory of all tools**
 that applications send in their requests, detects changed descriptions and enforces **tool
 policies**. More: [MCP gateway](docs/mcp-gateway.html),
 [Tool inventory and tool policies](docs/tool-policies.html).
@@ -111,7 +111,7 @@ policies**. More: [MCP gateway](docs/mcp-gateway.html),
 ## Connecting agents under control {#agenten}
 
 Coding and research agents need more than a model: they read web pages, download packages and
-call tools. ai-gw becomes their **only way out** – the agent's sandbox is firewalled so that it
+call tools. SymphonAI becomes their **only way out** – the agent's sandbox is firewalled so that it
 can reach only the LLM gateway, the tool gateway and the egress proxy. These building blocks are
 available since release v0.2.1:
 
@@ -205,7 +205,7 @@ still reach the internet directly via the shell. Claude Code's sandbox applies t
 An approval is required by the tool policy `require-approval` or – in the `strict` profile – by
 the built-in rule “untrusted content read + writing tool”. The flow:
 
-1. **Request:** the agent calls the tool, ai-gw holds the call and creates a request – with run,
+1. **Request:** the agent calls the tool, SymphonAI holds the call and creates a request – with run,
    agent, principal, trigger, tool, classification, rule and the arguments in canonical form
    (JSON Canonicalization Scheme, RFC 8785) plus their SHA-256 hash. The agent receives
    “approval pending” with the request ID as the tool result. If it repeats the call unchanged,
@@ -217,7 +217,7 @@ the built-in rule “untrusted content read + writing tool”. The flow:
 3. **Decision:** on the “Approvals” page (or via the admin API) a human approves or rejects the
    request with a comment. The decision is recorded in the audit log and as an event in the
    run's timeline; the agent also sees a rejection and its comment.
-4. **Execution exactly once:** when the agent then repeats the **identical** call, ai-gw
+4. **Execution exactly once:** when the agent then repeats the **identical** call, SymphonAI
    executes it exactly once – with exactly the arguments the human saw. Changed arguments give a
    different hash and therefore a new request; so does another identical call after execution.
 
@@ -246,7 +246,7 @@ not implemented yet. Arguments in the webhook are deliberately not available.
 
 ## Agent and workload identities {#identitaeten}
 
-Besides API keys, ai-gw accepts signed access tokens (JWT) from trusted issuers – above all from
+Besides API keys, SymphonAI accepts signed access tokens (JWT) from trusted issuers – above all from
 **Microsoft Entra Agent ID**, but also from other OAuth 2.0 issuers. A token acts exactly like
 the key its identity is mapped to. More: [Workload and agent identities](docs/workload-identities.html).
 

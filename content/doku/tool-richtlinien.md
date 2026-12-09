@@ -1,5 +1,5 @@
 title: Tool-Inventar und Tool-Richtlinien
-summary: ai-gw erfasst jedes Tool, das Anwendungen in Modellanfragen mitschicken, erkennt geänderte oder verdächtige Beschreibungen und setzt Richtlinien durch – vom Entfernen einzelner Tools bis zur Freigabe im Einzelfall.
+summary: SymphonAI erfasst jedes Tool, das Anwendungen in Modellanfragen mitschicken, erkennt geänderte oder verdächtige Beschreibungen und setzt Richtlinien durch – vom Entfernen einzelner Tools bis zur Freigabe im Einzelfall.
 group: konzept
 order: 20
 quelle: Konzept 16 „Tool-Inventar und Tool-Richtlinien“
@@ -40,7 +40,7 @@ Anmeldung ─► Body ─► Modellfreigabe ─► [Tool-Richtlinien + Inventar]
 | Client | konfigurierbarer Header (z. B. `x-aigw-client`), sonst `User-Agent` |
 | Zuordnung | Organisation, Team, Key und Name – je Anwendung ein Eintrag |
 
-Für Beschreibung und Schema speichert ai-gw je einen Hash; das Schema wird dabei als JSON-Baum
+Für Beschreibung und Schema speichert SymphonAI je einen Hash; das Schema wird dabei als JSON-Baum
 gehasht, unabhängig von Leerzeichen und Schlüsselreihenfolge. Die **Inhalte** werden nur
 gespeichert, wenn die Payload-Richtlinie des Keys es erlaubt – vollständig oder maskiert. Geprüft
 wird die Beschreibung immer, im Speicher.
@@ -54,7 +54,7 @@ Anfragepfad. Mehrere Instanzen schreiben additiv in dieselben Einträge.
 
 - **Geändert:** Weicht ein Hash vom gespeicherten Stand ab, wird der Eintrag markiert, der
   Verlauf fortgeschrieben, ein Audit-Eintrag geschrieben und das Ereignis `tool.changed` an die
-  Ereignis-Webhooks gesendet. Auf Wunsch sperrt ai-gw das Tool für diesen Key automatisch, bis
+  Ereignis-Webhooks gesendet. Auf Wunsch sperrt SymphonAI das Tool für diesen Key automatisch, bis
   jemand die Änderung bestätigt.
 - **Verdächtig:** Die Prompt-Injection-Signale des `prompt-filter` laufen über jede neue oder
   geänderte Beschreibung. Treffer werden mit den Signalnamen gespeichert, auditiert und als
@@ -95,7 +95,7 @@ Tool im Kontext der Anfrage:
 | ablehnen (`block-reject`) | `403` mit Code `tool_blocked` im Format des Eingangs | – |
 
 Ruft ein Modell trotzdem ein nicht erlaubtes Tool auf – halluziniert, aus dem Verlauf oder als
-eingebautes Anbieter-Tool –, behandelt ai-gw das wie eine Ausgabe-Ablehnung der Guardrails:
+eingebautes Anbieter-Tool –, behandelt SymphonAI das wie eine Ausgabe-Ablehnung der Guardrails:
 `finish_reason: content_filter` bzw. `stop_reason: refusal` und Header
 `x-aigw-guardrail: tool-policy`. Im Stream werden ab diesem Aufruf keine Inhalte mehr
 weitergegeben; bereits gesendeter Text bleibt, die Usage wird abgerechnet.

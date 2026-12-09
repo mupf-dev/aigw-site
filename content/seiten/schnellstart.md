@@ -1,5 +1,5 @@
 title: Schnellstart
-summary: ai-gw aus dem Release installieren (Binary, Container-Image, Helm) oder mit Docker aus den Quellen starten, die Admin-UI öffnen, einen Anbieter anbinden und den ersten Request senden – dazu Docker Compose mit Postgres und Redis, Kubernetes und Betrieb ohne Container.
+summary: SymphonAI aus dem Release installieren (Binary, Container-Image, Helm) oder mit Docker aus den Quellen starten, die Admin-UI öffnen, einen Anbieter anbinden und den ersten Request senden – dazu Docker Compose mit Postgres und Redis, Kubernetes und Betrieb ohne Container.
 toc: ja
 ---
 > **Release v0.3.0** (2026-12-08) ist die aktuelle Version: alles Wesentliche in der Admin-UI
@@ -57,7 +57,7 @@ helm install ai-gw ./deploy/helm/ai-gw -n aigw --set masterKey.existingSecret=ai
 > **Tokenizer-Tabellen.** Binary und Image enthalten die tiktoken-Rangtabellen von OpenAI
 > nicht. `aigw tokenizer fetch` lädt sie einmalig und prüft ihre SHA-256-Summen (im Container:
 > `tokenizer fetch` mit dem Daten-Volume, im Helm-Chart per Wert `tokenizer.fetch.enabled` als
-> Init-Container). Ohne Tabellen schätzt ai-gw die Tokens für GPT-Modelle per Heuristik.
+> Init-Container). Ohne Tabellen schätzt SymphonAI die Tokens für GPT-Modelle per Heuristik.
 
 ## 1. Aus den Quellen bauen und starten {#starten}
 
@@ -193,15 +193,15 @@ Postgres und Redis verwenden.
 
 ## Ohne Container {#binary}
 
-ai-gw ist ein einzelnes Binary – fertig für linux amd64 und arm64 aus dem
+SymphonAI ist ein einzelnes Binary – fertig für linux amd64 und arm64 aus dem
 [Release](#release) oder selbst gebaut mit der Rust-Toolchain aus dem Repository (die
 Admin-UI vorher mit pnpm); danach genügen `aigw keygen`, `aigw config check` und `aigw serve`,
 gern als systemd-Dienst mit großzügigem Limit für Dateideskriptoren.
 
 ## Mit Claude Code nutzen {#claude-code}
 
-Seit v0.2.1 lässt sich Claude Code vollständig über ai-gw betreiben:
-ai-gw als **LLM-Gateway**, eine getrennte **Tool-Gateway-Instanz** für MCP mit Laufkennung,
+Seit v0.2.1 lässt sich Claude Code vollständig über SymphonAI betreiben:
+SymphonAI als **LLM-Gateway**, eine getrennte **Tool-Gateway-Instanz** für MCP mit Laufkennung,
 Freigaben und Not-Aus, der **Egress-Proxy** für Paketquellen und git – und eine Firewall, die nur
 diese drei Ziele zulässt. Fertige Beispiele: `managed-mcp.json` mit `headersHelper`, der über
 `aigw run-token` Key und Laufkennung liefert, `managed-settings.json` und die
