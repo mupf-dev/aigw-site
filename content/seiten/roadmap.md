@@ -19,6 +19,10 @@ Release-Lieferung mit Attestierungen hinzugekommen. Mit v0.2.1 ist Phase 16
 Wesentliche in der Admin-UI konfigurierbar ([siehe unten](#release)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
+> **Release v0.6.0 veröffentlicht (2026-12-09):** MCP-Freigaben global und je Organisation
+> (`allow`/`limit`), Stufe 1 der flexiblen Upstream-Anmeldung –
+> [Release v0.6.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.6.0).
+
 > **Release v0.5.0 veröffentlicht (2026-12-09):** Budgets für Organisationen, Teams, Keys und
 > Deployments vollständig in der Admin-UI –
 > [Release v0.5.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.5.0).
@@ -134,6 +138,10 @@ Damit ist die Phase vollständig umgesetzt und mit v0.2.1 veröffentlicht. Die B
 Proxy-URL; so hängt auch der übrige ausgehende Verkehr am Laufzustand.
 
 ## Als Nächstes {#naechstes}
+
+- **MCP: flexible Upstream-Anmeldung** in Stufen: Zugangsdaten je Ebene (Client-Credentials,
+  Managed Identity), Microsoft Entra On-Behalf-Of, OAuth je Nutzer mit Self-Service,
+  Microsoft Entra Agent ID – ohne Weiterreichen eingehender Tokens.
 
 - **Post-Quanten-Kryptografie:** hybrider Schlüsselaustausch (X25519MLKEM768) für eingehende und
   ausgehende TLS-Verbindungen, konfigurierbar per YAML, Umgebungsvariable und Admin-UI, mit Anzeige

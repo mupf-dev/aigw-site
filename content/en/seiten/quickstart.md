@@ -3,30 +3,30 @@ summary: Install SymphonAI from the release (binary, container image, Helm) or s
 toc: ja
 de: schnellstart
 ---
-> **Release v0.5.0** (2026-12-09) is the current version: budgets fully configurable in the admin UI
-> (previous: v0.4.0 with the new product name SymphonAI, v0.3.0 with configuration in the admin UI, v0.2.1 with run control for
+> **Release v0.6.0** (2026-12-09) is the current version: MCP grants globally and per organization
+> (previous: v0.5.0 with budgets in the admin UI, v0.4.0 with the new product name SymphonAI, v0.3.0 with configuration in the admin UI, v0.2.1 with run control for
 > agents, v0.1.0 of 2026-11-25). Until 1.0, configuration,
 > manifest format and admin API may change incompatibly – the
 > [changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) lists such changes.
 
 ## Installing from the release {#release}
 
-Every release on the [release page](https://github.com/mupf-dev/ai-gw/releases/tag/v0.5.0)
+Every release on the [release page](https://github.com/mupf-dev/ai-gw/releases/tag/v0.6.0)
 ships ready-made binaries, a container image and the Helm chart in the source tree of the tag.
 All artifacts are attested via Sigstore (SLSA build provenance and SBOM).
 
 | Artifact | Contents |
 |---|---|
-| `ai-gw-0.5.0-linux-amd64.tar.gz`, `ai-gw-0.5.0-linux-arm64.tar.gz` | binary `aigw` with embedded admin UI (glibc ≥ 2.34: Debian 12+, Ubuntu 22.04+, RHEL/Alma/Rocky 9+), example configuration `config/aigw.example.yaml`, license, third-party license overview, changelog |
-| container image | multi-arch (amd64 + arm64), distroless, non-root; tags `0.5.0`, `0.5` and `latest` |
+| `ai-gw-0.6.0-linux-amd64.tar.gz`, `ai-gw-0.6.0-linux-arm64.tar.gz` | binary `aigw` with embedded admin UI (glibc ≥ 2.34: Debian 12+, Ubuntu 22.04+, RHEL/Alma/Rocky 9+), example configuration `config/aigw.example.yaml`, license, third-party license overview, changelog |
+| container image | multi-arch (amd64 + arm64), distroless, non-root; tags `0.6.0`, `0.6` and `latest` |
 | `SHA256SUMS` | checksums of the archives and the SBOM |
-| `ai-gw-0.5.0.cdx.json` | SBOM (CycloneDX) |
-| `ai-gw-0.5.0.provenance.sigstore.json` | SLSA build provenance of the archives (Sigstore bundle) |
+| `ai-gw-0.6.0.cdx.json` | SBOM (CycloneDX) |
+| `ai-gw-0.6.0.provenance.sigstore.json` | SLSA build provenance of the archives (Sigstore bundle) |
 
 **Binary** (linux amd64 or arm64):
 
 ```sh
-V=0.5.0; A=amd64                                          # or arm64
+V=0.6.0; A=amd64                                          # or arm64
 curl -fLO https://github.com/mupf-dev/ai-gw/releases/download/v$V/ai-gw-$V-linux-$A.tar.gz
 curl -fLO https://github.com/mupf-dev/ai-gw/releases/download/v$V/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing && tar -xzf ai-gw-$V-linux-$A.tar.gz
@@ -48,7 +48,7 @@ installed from the source tree of the tag. It creates no secrets; the master key
 `aigw keygen --out master-key`) comes from an existing secret:
 
 ```sh
-git clone --branch v0.5.0 https://github.com/mupf-dev/ai-gw.git && cd ai-gw
+git clone --branch v0.6.0 https://github.com/mupf-dev/ai-gw.git && cd ai-gw
 kubectl create namespace aigw
 kubectl -n aigw create secret generic aigw-master-key --from-file=master-key=./master-key
 helm install ai-gw ./deploy/helm/ai-gw -n aigw --set masterKey.existingSecret=aigw-master-key
