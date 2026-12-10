@@ -19,6 +19,10 @@ Release-Lieferung mit Attestierungen hinzugekommen. Mit v0.2.1 ist Phase 16
 Wesentliche in der Admin-UI konfigurierbar ([siehe unten](#release)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
+> **Release v0.10.0 veröffentlicht (2026-12-10):** MCP-Anmeldung für Agenten mit Microsoft Entra
+> Agent ID (eigene Identität oder im Auftrag eines Nutzers, Ebene `agent`, Attribution), Stufe 5 –
+> die flexible Upstream-Anmeldung ist damit vollständig. [Release v0.10.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.10.0).
+
 > **Release v0.9.0 veröffentlicht (2026-12-09):** MCP-Verbindungen je Nutzer per OAuth
 > (Authorization Code + PKCE, Self-Service „Meine Verbindungen“, verschlüsselter Token-Speicher)
 > und eigene Tokens, Stufe 4 – [Release v0.9.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.9.0).
@@ -146,10 +150,6 @@ Damit ist die Phase vollständig umgesetzt und mit v0.2.1 veröffentlicht. Die B
 Proxy-URL; so hängt auch der übrige ausgehende Verkehr am Laufzustand.
 
 ## Als Nächstes {#naechstes}
-
-- **MCP: flexible Upstream-Anmeldung, letzte Stufe:** Microsoft Entra Agent ID – Agenten rufen
-  Upstreams mit eigener Identität oder im Auftrag eines Nutzers auf. Zugangsdaten je Ebene (v0.7.0),
-  Entra On-Behalf-Of (v0.8.0) und OAuth je Nutzer (v0.9.0) sind erschienen.
 
 - **Post-Quanten-Kryptografie:** hybrider Schlüsselaustausch (X25519MLKEM768) für eingehende und
   ausgehende TLS-Verbindungen, konfigurierbar per YAML, Umgebungsvariable und Admin-UI, mit Anzeige
