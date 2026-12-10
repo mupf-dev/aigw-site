@@ -19,6 +19,11 @@ Release-Lieferung mit Attestierungen hinzugekommen. Mit v0.2.1 ist Phase 16
 Wesentliche in der Admin-UI konfigurierbar ([siehe unten](#release)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
+> **Release v0.11.0 veröffentlicht (2026-12-10):** Post-Quanten-sicheres TLS (X25519MLKEM768,
+> ein- und ausgehend, wählbar per YAML/Umgebung/UI), OpenTelemetry nach GenAI- und
+> MCP-Semantic-Conventions mit OTLP-Metriken und Inhalten nur per Opt-in, MCP-Startwerte in der
+> Admin-UI – [Release v0.11.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.11.0).
+
 > **Release v0.10.0 veröffentlicht (2026-12-10):** MCP-Anmeldung für Agenten mit Microsoft Entra
 > Agent ID (eigene Identität oder im Auftrag eines Nutzers, Ebene `agent`, Attribution), Stufe 5 –
 > die flexible Upstream-Anmeldung ist damit vollständig. [Release v0.10.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.10.0).
@@ -151,12 +156,9 @@ Proxy-URL; so hängt auch der übrige ausgehende Verkehr am Laufzustand.
 
 ## Als Nächstes {#naechstes}
 
-- **Post-Quanten-Kryptografie:** hybrider Schlüsselaustausch (X25519MLKEM768) für eingehende und
-  ausgehende TLS-Verbindungen, konfigurierbar per YAML, Umgebungsvariable und Admin-UI, mit Anzeige
-  des ausgehandelten Verfahrens; Bewertung quantensicherer Signaturen.
-- **OpenTelemetry ausbauen:** GenAI-Semantic-Conventions (Modell, Anbieter, Token), Spans für
-  MCP-Werkzeuge, Trace-Weitergabe an Anbieter und MCP-Server, Metriken und Logs per OTLP;
-  Inhalte nur auf ausdrücklichen Wunsch.
+- **MCP-Anmeldung abrunden:** Abnahme gegen echte Tenants und Anbieter, eingebautes Werkzeug für
+  die eigenen Verbindungen, Verbinden direkt im Client (URL-Elicitation, MCP-Protokoll 2026-07-28).
+- **Post-Quanten-Signaturen (ML-DSA)**, sobald WebPKI, Identitätsanbieter und Sigstore sie anbieten.
 
 ## Danach {#danach}
 
@@ -164,8 +166,8 @@ Themen, die in den Konzepten als offen oder „später“ markiert sind – ohne
 
 - **MCP-Server für die Administration**, erzeugt aus der OpenAPI-Spezifikation, damit Admin-API,
   UI und MCP gleichwertig sind.
-- **MCP-Gateway:** Sessions über mehrere Instanzen, Wiederaufnahme von SSE-Strömen, OAuth zum
-  Upstream, Freigaben auf Ressourcen- und Prompt-Ebene.
+- **MCP-Gateway:** Sessions über mehrere Instanzen, Wiederaufnahme von SSE-Strömen, Freigaben auf
+  Ressourcen- und Prompt-Ebene.
 - **WASM-Plugins:** Sigstore-Prüfung auch für Rekor v2 und RFC-3161-Zeitstempel (TSA), weitere
   Host-Funktionen, asynchrone Ausführung.
 - **Budgets:** ein gemeinsames Budget je Anbieter-Account über mehrere Deployments hinweg (heute

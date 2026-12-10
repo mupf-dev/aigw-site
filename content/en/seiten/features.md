@@ -287,8 +287,13 @@ the key its identity is mapped to. More: [Workload and agent identities](docs/wo
 - **Request log** with model, deployment, tokens, cost, latency, cache status and fallback
   attempts; content only if configured, and then masked. Per-minute rollups for the dashboards,
   retention periods for raw data.
-- **Prometheus** at `/metrics`, **OpenTelemetry** traces and logs (OTLP/HTTP) with spans for
-  authentication, plugins, upstream and time to first token, export as JSON Lines and webhook.
+- **Prometheus** at `/metrics`, **OpenTelemetry** traces, metrics and logs (OTLP/HTTP) following
+  the GenAI and MCP semantic conventions: model, provider, request parameters, token usage including
+  cache and reasoning tokens, finish reasons, time to first token, and server and client spans for
+  every MCP tool call. Trace context (`traceparent`/`tracestate`) flows through to providers and MCP
+  servers; export also as JSON Lines and webhook.
+- **Content in telemetry only on opt-in** (`off`/`masked`/`full`), PII-masked if you choose and
+  never beyond your organisation's payload policy.
 - **Audit log** of every admin change with before/after and a hash chain, verifiable via API and
   UI.
 
@@ -330,6 +335,11 @@ losing its role. Both ways lead to the same resources and the same validation.
 
 ## Operations {#betrieb}
 
+- **Post-quantum TLS:** hybrid X25519MLKEM768 key exchange by default (ML-KEM-768 per FIPS 203
+  combined with X25519, RFC 10024) to model providers, MCP servers, webhooks and identity providers
+  and on the optional TLS listener – traffic recorded today stays protected against future quantum
+  computers. Choose hybrid-preferred, hybrid-only or classic via YAML, environment or admin UI;
+  metrics and the admin UI show the share of post-quantum connections.
 - **Storage:** SQLite by default, Postgres for multiple instances (changes via LISTEN/NOTIFY), an
   encrypted snapshot cache for starting without a database.
 - **Container image** distroless, non-root, with a read-only file system and health check, for

@@ -300,8 +300,13 @@ Token wirkt genau wie der Key, dem die Identität zugeordnet ist. Mehr:
 - **Request-Log** mit Modell, Deployment, Tokens, Kosten, Latenz, Cache-Status und
   Fallback-Versuchen; Inhalte nur, wenn konfiguriert, und dann maskiert. Minuten-Rollups für die
   Dashboards, Aufbewahrungsfristen für Rohdaten.
-- **Prometheus** unter `/metrics`, **OpenTelemetry**-Traces und -Logs (OTLP/HTTP) mit Spans für
-  Anmeldung, Plugins, Upstream und Time-to-first-token, Export als JSON-Lines und Webhook.
+- **Prometheus** unter `/metrics`, **OpenTelemetry**-Traces, -Metriken und -Logs (OTLP/HTTP) nach
+  den GenAI- und MCP-Semantic-Conventions: Modell, Anbieter, Parameter, Token-Verbrauch inklusive
+  Cache- und Reasoning-Tokens, Endgründe, Time-to-first-token sowie Server- und Client-Spans für
+  jeden MCP-Werkzeugaufruf. Der Trace-Kontext (`traceparent`/`tracestate`) läuft bis zu Anbietern
+  und MCP-Servern durch; Export auch als JSON-Lines und Webhook.
+- **Inhalte in der Telemetrie nur per Opt-in** (`off`/`masked`/`full`), auf Wunsch PII-maskiert
+  und nie über die Payload-Richtlinie der Organisation hinaus.
 - **Audit-Log** jeder Admin-Änderung mit Vorher/Nachher und Hash-Kette, prüfbar per API und UI.
 
 ## Administration und GitOps {#administration}
@@ -343,6 +348,12 @@ Code an Bedeutung verliert. Beide Wege führen zu denselben Ressourcen und derse
 
 ## Betrieb {#betrieb}
 
+- **Post-Quanten-sicheres TLS:** standardmäßig hybrider Schlüsselaustausch X25519MLKEM768
+  (ML-KEM-768 nach FIPS 203 plus X25519, RFC 10024) zu Modellanbietern, MCP-Servern, Webhooks und
+  Identitätsanbietern sowie am optionalen TLS-Listener – heute mitgeschnittener Verkehr bleibt auch
+  gegen künftige Quantenrechner geschützt. Wählbar per YAML, Umgebung oder Admin-UI: hybrid
+  bevorzugt, nur hybrid oder klassisch; Metriken und Admin-UI zeigen den Anteil post-quanten-sicherer
+  Verbindungen.
 - **Datenhaltung:** SQLite als Standard, Postgres für mehrere Instanzen (Änderungen per
   LISTEN/NOTIFY), verschlüsselter Snapshot-Cache für den Start ohne Datenbank.
 - **Container-Image** distroless, ohne Root, mit schreibgeschütztem Dateisystem und Healthcheck,

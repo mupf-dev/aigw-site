@@ -19,6 +19,11 @@ v0.2.1, phase 16 “run control” for agents has been released ([see below](#ph
 everything essential can be configured in the admin UI ([see below](#release)). The full
 [changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) is in the repository.
 
+> **Release v0.11.0 published (2026-12-10):** post-quantum TLS (X25519MLKEM768, incoming and
+> outgoing, selectable via YAML/environment/UI), OpenTelemetry following the GenAI and MCP semantic
+> conventions with OTLP metrics and content only on opt-in, MCP startup values in the admin UI –
+> [Release v0.11.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.11.0).
+
 > **Release v0.10.0 published (2026-12-10):** MCP authentication for agents with Microsoft Entra
 > Agent ID (own identity or on behalf of a user, level `agent`, attribution), stage 5 – flexible
 > upstream authentication is now complete. [Release v0.10.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.10.0).
@@ -149,12 +154,10 @@ URL, so the remaining outbound traffic also depends on the run state.
 
 ## Next {#naechstes}
 
-- **Post-quantum cryptography:** hybrid key exchange (X25519MLKEM768) for incoming and outgoing
-  TLS connections, configurable via YAML, environment variable and admin UI, showing the
-  negotiated scheme; assessment of quantum-safe signatures.
-- **Extend OpenTelemetry:** GenAI semantic conventions (model, provider, tokens), spans for MCP
-  tools, trace propagation to providers and MCP servers, metrics and logs via OTLP; content only
-  on explicit opt-in.
+- **Round off MCP authentication:** acceptance against real tenants and providers, a built-in tool
+  for your own connections, connecting directly in the client (URL elicitation, MCP protocol
+  2026-07-28).
+- **Post-quantum signatures (ML-DSA)** as soon as WebPKI, identity providers and Sigstore offer them.
 
 ## Afterwards {#danach}
 
@@ -162,8 +165,7 @@ Topics marked as open or “later” in the concept documents – in no fixed or
 
 - **MCP server for administration**, generated from the OpenAPI specification, so that admin API,
   UI and MCP are on par.
-- **MCP gateway:** sessions across multiple instances, resumption of SSE streams, OAuth to the
-  upstream, grants at resource and prompt level.
+- **MCP gateway:** sessions across multiple instances, resumption of SSE streams, grants at resource and prompt level.
 - **WASM plugins:** Sigstore verification for Rekor v2 and RFC 3161 timestamps (TSA) as well,
   more host functions, asynchronous execution.
 - **Budgets:** a shared budget per provider account across several deployments (today the budget
