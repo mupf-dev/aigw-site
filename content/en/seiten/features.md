@@ -14,18 +14,22 @@ for agents (default port 4003).
 | Endpoint | Purpose |
 |---|---|
 | `POST /v1/chat/completions` | OpenAI-compatible chat, with SSE streaming, tools and vision |
-| `POST /v1/messages` | Anthropic Messages API |
+| `POST /v1/messages`, `/v1/messages/count_tokens` | Anthropic Messages API, token counting (estimate) |
 | `POST /v1/responses` | OpenAI Responses (stateless) |
 | `POST /v1/embeddings` | embeddings |
 | `POST /v1/images/generations`, `/v1/audio/*` | images, transcription, translation, speech |
-| `GET /v1/models` | model groups the key may use |
+| `GET /v1/models`, `GET /model_group/info` | model groups the key may use, with capabilities (reasoning levels, vision, context size) |
 | `/mcp`, `/mcp/{server}` | MCP gateway (Streamable HTTP), including the built-in `aigw` server |
-| `GET /healthz`, `GET /readyz` | liveness and readiness (including a “degraded” state) |
+| `GET /healthz`, `GET /readyz` | liveness and readiness (including a “degraded” state), plus `/health/liveliness` and `/health/readiness` |
 
 Every request is translated into a shared intermediate representation and from there into the
 provider's format – including tools and function calling, images, streaming events and usage. An
 OpenAI client can therefore use a Claude model and vice versa; errors come back in the format of
-the incoming request.
+the incoming request. Model rules adapt requests to the specifics of new Claude and Gemini models
+(sampling, thinking, tool choice). Whenever the gateway changes a request – dropped parameters,
+removed or hidden tools, masked content – the application learns about it in the `x-aigw-notice`
+header (for MCP also in `_meta`). Complete responses carry their cost in the `x-aigw-cost` header;
+requests to deprecated models or endpoints get `Deprecation`/`Sunset`.
 
 ## Providers {#anbieter}
 
@@ -299,6 +303,7 @@ the key its identity is mapped to. More: [Workload and agent identities](docs/wo
   servers; export also as JSON Lines and webhook.
 - **Content in telemetry only on opt-in** (`off`/`masked`/`full`), PII-masked if you choose and
   never beyond your organisation's payload policy.
+- **Tags** from `metadata.tags` are stored in the request log and can be filtered and analysed by cost.
 - **Audit log** of every admin change with before/after and a hash chain, verifiable via API and
   UI.
 

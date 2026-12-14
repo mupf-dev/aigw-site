@@ -19,6 +19,11 @@ Release-Lieferung mit Attestierungen hinzugekommen. Mit v0.2.1 ist Phase 16
 Wesentliche in der Admin-UI konfigurierbar ([siehe unten](#release)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
+> **Release v0.13.0 veröffentlicht (2026-12-14):** Hinweise an die Anwendung (`x-aigw-notice`),
+> Anbieter-APIs Dezember 2026 (Claude-/Gemini-Modellregeln, Bedrock JSON-Schema, Gemini `store: false`,
+> `count_tokens`, Abkündigungs-Header, Preise), Modell-Fähigkeiten, Kosten-Header und Tags –
+> [Release v0.13.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.13.0).
+
 > **Release v0.12.0 veröffentlicht (2026-12-14):** Tools der MCP-Server automatisch im
 > Tool-Inventar, Freigeben/Sperren wirkt auf `/mcp`, automatische Läufe je Session (`runs.auto`),
 > Tools und Läufe live in der Admin-UI – [Release v0.12.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.12.0).

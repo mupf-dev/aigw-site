@@ -13,18 +13,22 @@ optional ein Egress-Proxy für Agenten (Standard-Port 4003).
 | Endpunkt | Zweck |
 |---|---|
 | `POST /v1/chat/completions` | OpenAI-kompatibler Chat, mit SSE-Streaming, Tools und Vision |
-| `POST /v1/messages` | Anthropic-Messages-API |
+| `POST /v1/messages`, `/v1/messages/count_tokens` | Anthropic-Messages-API, Token-Zählung (Schätzung) |
 | `POST /v1/responses` | OpenAI Responses (zustandslos) |
 | `POST /v1/embeddings` | Embeddings |
 | `POST /v1/images/generations`, `/v1/audio/*` | Bilder, Transkription, Übersetzung, Sprachausgabe |
-| `GET /v1/models` | für den Key freigegebene Modellgruppen |
+| `GET /v1/models`, `GET /model_group/info` | für den Key freigegebene Modellgruppen mit Fähigkeiten (Reasoning-Stufen, Vision, Kontextgröße) |
 | `/mcp`, `/mcp/{server}` | MCP-Gateway (Streamable HTTP), inklusive eingebautem Server `aigw` |
-| `GET /healthz`, `GET /readyz` | Liveness und Readiness (auch Zustand „degraded“) |
+| `GET /healthz`, `GET /readyz` | Liveness und Readiness (auch Zustand „degraded“), zusätzlich `/health/liveliness` und `/health/readiness` |
 
 Jede Anfrage wird in eine gemeinsame Zwischendarstellung übersetzt und von dort in das Format
 des Anbieters – Tools und Function Calling, Bilder, Streaming-Ereignisse und Usage eingeschlossen.
 Ein OpenAI-Client kann so ein Claude-Modell nutzen und umgekehrt; Fehler kommen im Format des
-Eingangs zurück.
+Eingangs zurück. Modellregeln passen Anfragen an die Eigenheiten neuer Claude- und Gemini-Modelle an
+(Sampling, Thinking, Tool-Wahl). Jede Änderung, die das Gateway an einer Anfrage vornimmt – verworfene
+Parameter, entfernte oder ausgeblendete Tools, maskierte Inhalte –, erfährt die Anwendung im Header
+`x-aigw-notice` (bei MCP zusätzlich in `_meta`). Vollständige Antworten tragen ihre Kosten im Header
+`x-aigw-cost`; Anfragen an abgekündigte Modelle oder Endpunkte bekommen `Deprecation`/`Sunset`.
 
 ## Anbieter {#anbieter}
 
@@ -312,6 +316,7 @@ Token wirkt genau wie der Key, dem die Identität zugeordnet ist. Mehr:
   und MCP-Servern durch; Export auch als JSON-Lines und Webhook.
 - **Inhalte in der Telemetrie nur per Opt-in** (`off`/`masked`/`full`), auf Wunsch PII-maskiert
   und nie über die Payload-Richtlinie der Organisation hinaus.
+- **Tags** aus `metadata.tags` landen im Request-Log und lassen sich filtern und nach Kosten auswerten.
 - **Audit-Log** jeder Admin-Änderung mit Vorher/Nachher und Hash-Kette, prüfbar per API und UI.
 
 ## Administration und GitOps {#administration}
