@@ -19,6 +19,10 @@ Release-Lieferung mit Attestierungen hinzugekommen. Mit v0.2.1 ist Phase 16
 Wesentliche in der Admin-UI konfigurierbar ([siehe unten](#release)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
+> **Release v0.12.0 veröffentlicht (2026-12-14):** Tools der MCP-Server automatisch im
+> Tool-Inventar, Freigeben/Sperren wirkt auf `/mcp`, automatische Läufe je Session (`runs.auto`),
+> Tools und Läufe live in der Admin-UI – [Release v0.12.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.12.0).
+
 > **Release v0.11.0 veröffentlicht (2026-12-10):** Post-Quanten-sicheres TLS (X25519MLKEM768,
 > ein- und ausgehend, wählbar per YAML/Umgebung/UI), OpenTelemetry nach GenAI- und
 > MCP-Semantic-Conventions mit OTLP-Metriken und Inhalten nur per Opt-in, MCP-Startwerte in der

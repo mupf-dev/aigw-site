@@ -138,8 +138,10 @@ Startkonfiguration freigibt; eingehende Tokens werden nie weitergereicht. Reques
 die Zeitleiste eines Laufs zeigen, welcher Agent aufgerufen hat und als wer das Gateway gehandelt
 hat. „Wirksam für …“ lässt sich für einen Key und einen Agenten auswerten.
 
-Zusätzlich führt SymphonAI ein **Inventar aller Tools**, die
-Anwendungen in ihren Anfragen mitschicken, erkennt Änderungen an Beschreibungen und setzt
+Zusätzlich führt SymphonAI ein **Inventar aller Tools** – der Tools, die
+Anwendungen in ihren Anfragen mitschicken, und seit v0.12.0 auch der Tools, die MCP-Server hinter
+`/mcp` anbieten. Neue Tools erscheinen live in der Admin-UI und lassen sich mit einem Klick freigeben
+oder sperren; gesperrte MCP-Tools fehlen dann in `tools/list`. Das Inventar erkennt Änderungen an Beschreibungen und setzt
 **Tool-Richtlinien** durch. Mehr: [MCP-Gateway](doku/mcp-gateway.html),
 [Tool-Inventar und Tool-Richtlinien](doku/tool-richtlinien.html).
 
@@ -176,6 +178,9 @@ Darauf baut die **Lauf-Kontrolle** auf – ebenfalls seit v0.2.1. Sie
 entscheidet über jeden Tool-Aufruf deterministisch nach Metadaten (Werkzeug, Einstufung,
 Laufzustand), nie nach Inhalten:
 
+- **Automatische Läufe je Session (seit v0.12.0):** Auch ohne Laufkennung legt das Gateway für
+  jede MCP-Session bzw. jedes Gespräch einen beobachteten Lauf an, mit Zeitleiste aus
+  Tool-Aufrufen, LLM-Anfragen und Ablehnungen, live in der Admin-UI (`runs.auto`, abschaltbar).
 - **Laufkennung je Agentenlauf:** `POST /v1/runs` stellt eine kurzlebige, signierte Kennung aus
   (Agent, Auftraggeber, Auslöser wie Ticket oder Mail, Gültigkeit). Der Agent sendet sie im
   Header `x-aigw-run` an `/mcp` und die LLM-Endpunkte sowie als Passwort an den Egress-Proxy;

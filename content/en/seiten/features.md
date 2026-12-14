@@ -135,8 +135,10 @@ configuration; incoming tokens are never passed through. The request log, traces
 of a run show which agent called and as whom the gateway acted. “Effective for …” can be evaluated
 for a key and an agent.
 
-In addition, SymphonAI keeps an **inventory of all tools**
-that applications send in their requests, detects changed descriptions and enforces **tool
+In addition, SymphonAI keeps an **inventory of all tools** – the tools
+applications send in their requests and, since v0.12.0, the tools MCP servers behind `/mcp` offer.
+New tools appear live in the admin UI and can be allowed or blocked with one click; blocked MCP
+tools are then missing from `tools/list`. The inventory detects changed descriptions and enforces **tool
 policies**. More: [MCP gateway](docs/mcp-gateway.html),
 [Tool inventory and tool policies](docs/tool-policies.html).
 
@@ -172,6 +174,9 @@ On top of this sits **run control** – also since v0.2.1. It decides on every
 tool call deterministically based on metadata (tool, classification, run state), never on
 content:
 
+- **Automatic runs per session (since v0.12.0):** even without a run ID, the gateway creates an
+  observed run for every MCP session or conversation, with a timeline of tool calls, LLM requests
+  and denials, live in the admin UI (`runs.auto`, can be turned off).
 - **Run ID per agent run:** `POST /v1/runs` issues a short-lived, signed run ID (agent, principal,
   trigger such as a ticket or mail, validity). The agent sends it in the `x-aigw-run` header to
   `/mcp` and the LLM endpoints, and as the password to the egress proxy; every instance verifies

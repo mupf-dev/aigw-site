@@ -19,6 +19,10 @@ v0.2.1, phase 16 “run control” for agents has been released ([see below](#ph
 everything essential can be configured in the admin UI ([see below](#release)). The full
 [changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) is in the repository.
 
+> **Release v0.12.0 published (2026-12-14):** tools of MCP servers automatically in the
+> tool inventory, allow/block applies to `/mcp`, automatic runs per session (`runs.auto`), tools
+> and runs live in the admin UI – [Release v0.12.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.12.0).
+
 > **Release v0.11.0 published (2026-12-10):** post-quantum TLS (X25519MLKEM768, incoming and
 > outgoing, selectable via YAML/environment/UI), OpenTelemetry following the GenAI and MCP semantic
 > conventions with OTLP metrics and content only on opt-in, MCP startup values in the admin UI –
