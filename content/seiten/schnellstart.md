@@ -3,7 +3,7 @@ summary: SymphonAI aus dem Release installieren (Binary, Container-Image, Helm) 
 toc: ja
 ---
 > **Release v0.14.0** (2026-12-15) ist die aktuelle Version: Budgets je Nutzer, LiteLLM-kompatible Admin-API und weitere Anbieter für KI-Desktops
-> (Vorgänger: v0.14.0 mit Hinweisen an die Anwendung und Anbieter-APIs Dezember 2026, v0.12.0 mit Tools der MCP-Server im Inventar und automatischen Läufen, v0.11.0 mit Post-Quanten-TLS und OpenTelemetry nach GenAI-Standard, v0.10.0 mit MCP-Anmeldung für Agenten (Entra Agent ID), v0.9.0 mit MCP-Verbindungen je Nutzer per OAuth, v0.8.0 mit MCP-Anmeldung per Entra On-Behalf-Of, v0.7.0 mit MCP-Upstream-Anmeldung mit Profilen, v0.6.0 mit MCP-Freigaben global und je Organisation, v0.5.0 mit Budgets in der Admin-UI, v0.4.0 mit dem neuen Produktnamen SymphonAI, v0.3.0 mit der Konfiguration in der Admin-UI, v0.2.1 mit der Lauf-Kontrolle
+> (Vorgänger: v0.13.0 mit Hinweisen an die Anwendung und Anbieter-APIs Dezember 2026, v0.12.0 mit Tools der MCP-Server im Inventar und automatischen Läufen, v0.11.0 mit Post-Quanten-TLS und OpenTelemetry nach GenAI-Standard, v0.10.0 mit MCP-Anmeldung für Agenten (Entra Agent ID), v0.9.0 mit MCP-Verbindungen je Nutzer per OAuth, v0.8.0 mit MCP-Anmeldung per Entra On-Behalf-Of, v0.7.0 mit MCP-Upstream-Anmeldung mit Profilen, v0.6.0 mit MCP-Freigaben global und je Organisation, v0.5.0 mit Budgets in der Admin-UI, v0.4.0 mit dem neuen Produktnamen SymphonAI, v0.3.0 mit der Konfiguration in der Admin-UI, v0.2.1 mit der Lauf-Kontrolle
 > für Agenten, v0.1.0 vom 2026-11-25). Bis 1.0 können sich
 > Konfiguration, Manifest-Format und Admin-API inkompatibel ändern – das
 > [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) nennt solche Änderungen.

@@ -4,7 +4,7 @@ toc: ja
 de: schnellstart
 ---
 > **Release v0.14.0** (2026-12-15) is the current version: per-user budgets, a LiteLLM-compatible admin API and more providers for AI desktops
-> (previous: v0.14.0 with notices to the application and provider APIs December 2026, v0.12.0 with tools of MCP servers in the inventory and automatic runs, v0.11.0 with post-quantum TLS and GenAI-native OpenTelemetry, v0.10.0 with MCP authentication for agents (Entra Agent ID), v0.9.0 with MCP connections per user via OAuth, v0.8.0 with MCP authentication via Entra on-behalf-of, v0.7.0 with MCP upstream authentication with profiles, v0.6.0 with MCP grants globally and per organization, v0.5.0 with budgets in the admin UI, v0.4.0 with the new product name SymphonAI, v0.3.0 with configuration in the admin UI, v0.2.1 with run control for
+> (previous: v0.13.0 with notices to the application and provider APIs December 2026, v0.12.0 with tools of MCP servers in the inventory and automatic runs, v0.11.0 with post-quantum TLS and GenAI-native OpenTelemetry, v0.10.0 with MCP authentication for agents (Entra Agent ID), v0.9.0 with MCP connections per user via OAuth, v0.8.0 with MCP authentication via Entra on-behalf-of, v0.7.0 with MCP upstream authentication with profiles, v0.6.0 with MCP grants globally and per organization, v0.5.0 with budgets in the admin UI, v0.4.0 with the new product name SymphonAI, v0.3.0 with configuration in the admin UI, v0.2.1 with run control for
 > agents, v0.1.0 of 2026-11-25). Until 1.0, configuration,
 > manifest format and admin API may change incompatibly – the
 > [changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) lists such changes.
