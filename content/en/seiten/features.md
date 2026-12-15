@@ -83,7 +83,7 @@ breakers, health checks) per provider and endpoint; the overview page also shows
   form; "Limits & Budgets" shows the spend of every level with Edit per row. The same fields work
   via YAML/GitOps; the Admin API validates both paths alike.
 - **Team boundaries:** team admins manage keys and budgets within their team's limits.
-- **Per-user budgets (in progress, main):** budget, limits and model access apply across all keys
+- **Per-user budgets (since v0.14.0):** budget, limits and model access apply across all keys
   of a user. An optional LiteLLM-compatible admin API (`/key/*`, `/user/*`, `/team/*`) lets tools
   that manage LiteLLM today switch over without changes.
 

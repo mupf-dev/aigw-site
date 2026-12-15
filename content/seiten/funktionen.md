@@ -82,7 +82,7 @@ Zustand (Circuit Breaker, Health Checks); die Übersichtsseite zeigt zusätzlich
   Objekts bearbeiten; „Limits & Budgets“ zeigt den Verbrauch aller Ebenen mit „Bearbeiten“ je
   Zeile. Gleiche Felder per YAML/GitOps; die Admin-API prüft beide Wege gleich.
 - **Team-Grenzen:** Team-Admins verwalten Keys und Budgets im Rahmen ihres Teams.
-- **Budgets je Nutzer (in Arbeit, main):** Budget, Limits und Modellfreigabe gelten für alle Keys
+- **Budgets je Nutzer (seit v0.14.0):** Budget, Limits und Modellfreigabe gelten für alle Keys
   eines Nutzers. Eine abschaltbare LiteLLM-kompatible Admin-API (`/key/*`, `/user/*`, `/team/*`)
   erlaubt Werkzeugen, die bisher LiteLLM verwalten, den Umstieg ohne eigene Anpassung.
 

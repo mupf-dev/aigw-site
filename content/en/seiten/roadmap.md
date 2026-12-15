@@ -19,8 +19,10 @@ v0.2.1, phase 16 “run control” for agents has been released ([see below](#ph
 everything essential can be configured in the admin UI ([see below](#release)). The full
 [changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) is in the repository.
 
-> **In progress (main):** per-user budgets, limits and model access plus an optional
-> LiteLLM-compatible admin API for keys, users and teams.
+> **Release v0.14.0 published (2026-12-15):** per-user budgets, limits and model access,
+> an optional LiteLLM-compatible admin API for keys, users and teams, Claude via Vertex AI,
+> model capabilities for Gemini, reasoning for Claude on Bedrock –
+> [Release v0.14.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.14.0).
 
 > **Release v0.13.0 published (2026-12-14):** notices to the application (`x-aigw-notice`),
 > provider APIs December 2026 (Claude/Gemini model rules, Bedrock JSON schema, Gemini `store: false`,
