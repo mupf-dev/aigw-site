@@ -87,6 +87,10 @@ breakers, health checks) per provider and endpoint; the overview page also shows
   of a user. An optional LiteLLM-compatible admin API (`/key/*`, `/user/*`, `/team/*`) lets tools
   that manage LiteLLM today switch over without changes. In the admin UI the user form manages
   models, teams, limits and budget; "Limits & Budgets" shows the spend per user.
+- **Cost and usage per user:** cost analysis, forecasts, chargeback export and the request log
+  break down by user, and every user has a detail page. When an application signs in with a
+  delegated token on behalf of a user (for example a hub or agent with a shared key), budget,
+  limits and cost count for that user.
 
 ## Guardrails and plugins {#guardrails}
 

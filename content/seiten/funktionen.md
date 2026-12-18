@@ -87,6 +87,10 @@ Zustand (Circuit Breaker, Health Checks); die Übersichtsseite zeigt zusätzlich
   erlaubt Werkzeugen, die bisher LiteLLM verwalten, den Umstieg ohne eigene Anpassung. In der
   Admin-UI pflegt das Nutzerformular Modelle, Teams, Limits und Budget; „Limits & Budgets“ zeigt
   den Verbrauch je Nutzer.
+- **Kosten und Nutzung je Nutzer:** Kostenanalyse, Prognose, Chargeback-Export und Log-Explorer
+  schlüsseln nach Nutzer auf, jeder Nutzer hat eine eigene Detailseite. Meldet sich eine Anwendung
+  mit einem delegierten Token im Namen eines Nutzers an (etwa ein Hub oder Agent mit geteiltem
+  Key), zählen Budget, Limits und Kosten für diesen Nutzer.
 
 ## Guardrails und Plugins {#guardrails}
 
