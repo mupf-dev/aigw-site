@@ -19,6 +19,11 @@ Release-Lieferung mit Attestierungen hinzugekommen. Mit v0.2.1 ist Phase 16
 Wesentliche in der Admin-UI konfigurierbar ([siehe unten](#release)). Das vollständige
 [Changelog](https://github.com/mupf-dev/ai-gw/blob/main/CHANGELOG.md) steht im Repository.
 
+> **Release v0.15.0 veröffentlicht (2026-12-18):** Kosten und Nutzung je Nutzer (Kostenanalyse,
+> Prognose, Chargeback-Export, Log-Explorer), Nutzer-Detailseite, Nutzerbudgets in der Admin-UI,
+> wirksamer Nutzer bei delegierten Anmeldungen. Das Update braucht eine kurze Unterbrechung
+> (Migration 0029) – [Release v0.15.0](https://github.com/mupf-dev/ai-gw/releases/tag/v0.15.0).
+
 > **Release v0.14.0 veröffentlicht (2026-12-15):** Budgets, Limits und Modellfreigabe je Nutzer,
 > abschaltbare LiteLLM-kompatible Admin-API für Keys, Nutzer und Teams, Claude über Vertex AI,
 > Modell-Fähigkeiten für Gemini, Reasoning für Claude auf Bedrock –
