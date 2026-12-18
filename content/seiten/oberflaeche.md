@@ -52,7 +52,7 @@ Virtuelle API-Keys für Anwendungen, mit Team, freigegebenen Modellen, Budget, R
 
 ## Budgets in der UI {#budgets}
 
-Budgets für Organisationen, Teams, Keys und Deployments lassen sich vollständig in der Oberfläche pflegen: Betrag, Zeitraum (Tag, Woche, Monat oder gesamt), beliebige Warnschwellen in Prozent, harte Grenze oder nur Warnung und die Durchsetzung – **strict** reserviert die geschätzten Kosten vor jedem Aufruf, **soft** prüft nur den bisherigen Verbrauch. Beim Speichern bleiben alle übrigen Felder erhalten. Die Seite „Limits & Budgets“ zeigt den Verbrauch aller Ebenen im laufenden Zeitraum; „Bearbeiten“ führt direkt zum Formular des Objekts. Wer Budgets lieber als YAML oder per GitOps pflegt, schreibt dieselben Felder in `spec.budget`.
+Budgets für Organisationen, Teams, Nutzer, Keys und Deployments lassen sich vollständig in der Oberfläche pflegen: Betrag, Zeitraum (Tag, Woche, Monat oder gesamt), beliebige Warnschwellen in Prozent, harte Grenze oder nur Warnung und die Durchsetzung – **strict** reserviert die geschätzten Kosten vor jedem Aufruf, **soft** prüft nur den bisherigen Verbrauch. Beim Speichern bleiben alle übrigen Felder erhalten. Die Seite „Limits & Budgets“ zeigt den Verbrauch aller Ebenen im laufenden Zeitraum; „Bearbeiten“ führt direkt zum Formular des Objekts. Ein Nutzerbudget gilt über alle Keys des Nutzers; das Nutzerformular pflegt dazu Modellfreigabe, Teams und Limits, das Nutzerpanel zeigt den laufenden Verbrauch. Wer Budgets lieber als YAML oder per GitOps pflegt, schreibt dieselben Felder in `spec.budget`.
 
 ::: html
 <figure class="shot">

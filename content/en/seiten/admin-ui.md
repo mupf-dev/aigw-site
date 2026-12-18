@@ -53,7 +53,7 @@ Virtual API keys for applications, with team, allowed models, budget, rate limit
 
 ## Budgets in the UI {#budgets}
 
-Budgets for organizations, teams, keys and deployments can be fully managed in the UI: amount, period (day, week, month or total), any number of warning thresholds in percent, hard limit or warning only, and enforcement – **strict** reserves the estimated cost before each call, **soft** only checks the spend so far. Saving keeps all other fields intact. The "Limits & Budgets" page shows the spend of every level in the current period; "Edit" opens the object's form directly. If you prefer YAML or GitOps, write the same fields to `spec.budget`.
+Budgets for organizations, teams, users, keys and deployments can be fully managed in the UI: amount, period (day, week, month or total), any number of warning thresholds in percent, hard limit or warning only, and enforcement – **strict** reserves the estimated cost before each call, **soft** only checks the spend so far. Saving keeps all other fields intact. The "Limits & Budgets" page shows the spend of every level in the current period; "Edit" opens the object's form directly. A user budget applies across all of the user's keys; the user form also manages model access, teams and limits, and the user panel shows the current spend. If you prefer YAML or GitOps, write the same fields to `spec.budget`.
 
 ::: html
 <figure class="shot">

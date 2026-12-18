@@ -84,7 +84,9 @@ Zustand (Circuit Breaker, Health Checks); die Übersichtsseite zeigt zusätzlich
 - **Team-Grenzen:** Team-Admins verwalten Keys und Budgets im Rahmen ihres Teams.
 - **Budgets je Nutzer (seit v0.14.0):** Budget, Limits und Modellfreigabe gelten für alle Keys
   eines Nutzers. Eine abschaltbare LiteLLM-kompatible Admin-API (`/key/*`, `/user/*`, `/team/*`)
-  erlaubt Werkzeugen, die bisher LiteLLM verwalten, den Umstieg ohne eigene Anpassung.
+  erlaubt Werkzeugen, die bisher LiteLLM verwalten, den Umstieg ohne eigene Anpassung. In der
+  Admin-UI pflegt das Nutzerformular Modelle, Teams, Limits und Budget; „Limits & Budgets“ zeigt
+  den Verbrauch je Nutzer.
 
 ## Guardrails und Plugins {#guardrails}
 

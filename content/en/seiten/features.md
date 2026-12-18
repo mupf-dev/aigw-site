@@ -85,7 +85,8 @@ breakers, health checks) per provider and endpoint; the overview page also shows
 - **Team boundaries:** team admins manage keys and budgets within their team's limits.
 - **Per-user budgets (since v0.14.0):** budget, limits and model access apply across all keys
   of a user. An optional LiteLLM-compatible admin API (`/key/*`, `/user/*`, `/team/*`) lets tools
-  that manage LiteLLM today switch over without changes.
+  that manage LiteLLM today switch over without changes. In the admin UI the user form manages
+  models, teams, limits and budget; "Limits & Budgets" shows the spend per user.
 
 ## Guardrails and plugins {#guardrails}
 
